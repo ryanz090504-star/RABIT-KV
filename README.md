@@ -37,6 +37,14 @@ To see where the change mattered, I replayed attention on fixed BF16 inputs acro
 
 That leaves a concrete design choice. Excluding unused slots fixes how a group’s range is calculated. Spending extra bits on its minimum helped Qwen, but on Llama it reduced capacity from **5.28× to 5.08× BF16** without a demonstrated quality benefit. Both changes were tested as research patches; the released engine retains the original configuration.
 
+## Latest experiments (December 2026)
+
+- **Llama prefill:** on one 8,192-token prompt, splitting prefill into two chunks added about **21.5 s** to time to first token with RABIT-KV and almost nothing with BF16.
+- **Where that time goes:** nearly all of it is spent in the second chunk. In instrumented runs, four cache-update and tail-attention code ranges took **93.9%** of the second chunk's host time window.
+- **Qwen held-out questions:** on 100 HotpotQA questions not used during development, the padding-fix patch scored **3.79 F1 points** below BF16 (95% interval −7.80 to −0.24). Against the pre-registered 3-point margin, the result is inconclusive.
+
+One timing attempt (a4) was not valid. It is recorded but not used. [Results index with configurations, data and recomputation](docs/research/RESULTS_INDEX_2026_12.md)
+
 [Full results and limitations](docs/RESULTS.md) · [November research report](docs/research/KV_CACHE_UPDATE_QWEN_LLAMA.md) · [Tables and statistical reproduction](results/experiments/kv_cache_2026_11/) · [Supplement](paper/v2/appendix.pdf)
 
 Original RABIT-KV code by Ryan Zhang is licensed under [Apache-2.0](LICENSE). See [licensing scope](docs/LICENSING.md) and [citation metadata](CITATION.cff).

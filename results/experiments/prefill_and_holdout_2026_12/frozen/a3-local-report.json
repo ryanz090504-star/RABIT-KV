@@ -1,0 +1,159 @@
+{
+ "control_leg": "DCTL",
+ "definitions": {
+  "exec_env": "the record written by the process that executed the chunks, under its own pid, on its first execute_model; a record of any other process (e.g. a parent's import record) never satisfies it",
+  "host_ms": "perf_counter around the original Worker.execute_model of that chunk step (host side; returns when the step returns)",
+  "scope": "descriptive timing of cell D: TTFT of every request in an uninstrumented control process and in the timed process; per chunk of the timed process: host time around Worker.execute_model and the CUDA-event span on the main stream",
+  "stream_span_ms": "elapsed time between two CUDA events recorded on the current stream immediately before and after the original call; read later without waiting; includes stream idle time while the host launches work; not GPU busy time",
+  "ttft_delta": "median measured TTFT (reps 0..9) of DTIM minus DCTL; one process each, fixed order DCTL then DTIM: this is the hook's overhead plus process-to-process and order effects, not separable in this run"
+ },
+ "note": "descriptive only; one process per leg in fixed order (control first); no inference",
+ "requests": [
+  {
+   "chunk1_host_ms": 143.329,
+   "chunk1_stream_span_ms": 145.631,
+   "chunk2_host_ms": 21231.646,
+   "chunk2_stream_span_ms": 21231.771,
+   "phase": "warmup",
+   "rep": null,
+   "ttft_ms_control": 32151.309490203857,
+   "ttft_ms_timed": 21446.4008808136,
+   "vllm_request_id_timed": "0-bfc30ead",
+   "worker_index": 0
+  },
+  {
+   "chunk1_host_ms": 142.279,
+   "chunk1_stream_span_ms": 144.616,
+   "chunk2_host_ms": 21197.397,
+   "chunk2_stream_span_ms": 21197.199,
+   "phase": "measured",
+   "rep": 0,
+   "ttft_ms_control": 21491.434335708618,
+   "ttft_ms_timed": 21372.670888900757,
+   "vllm_request_id_timed": "1-84519eff",
+   "worker_index": 1
+  },
+  {
+   "chunk1_host_ms": 142.355,
+   "chunk1_stream_span_ms": 144.686,
+   "chunk2_host_ms": 21261.479,
+   "chunk2_stream_span_ms": 21261.322,
+   "phase": "measured",
+   "rep": 1,
+   "ttft_ms_control": 21451.585292816162,
+   "ttft_ms_timed": 21436.949014663696,
+   "vllm_request_id_timed": "2-a833c427",
+   "worker_index": 2
+  },
+  {
+   "chunk1_host_ms": 141.919,
+   "chunk1_stream_span_ms": 144.263,
+   "chunk2_host_ms": 21174.524,
+   "chunk2_stream_span_ms": 21174.416,
+   "phase": "measured",
+   "rep": 2,
+   "ttft_ms_control": 21425.76241493225,
+   "ttft_ms_timed": 21350.019931793213,
+   "vllm_request_id_timed": "3-8278a11b",
+   "worker_index": 3
+  },
+  {
+   "chunk1_host_ms": 142.136,
+   "chunk1_stream_span_ms": 144.502,
+   "chunk2_host_ms": 21101.426,
+   "chunk2_stream_span_ms": 21101.217,
+   "phase": "measured",
+   "rep": 3,
+   "ttft_ms_control": 21371.222734451294,
+   "ttft_ms_timed": 21277.10223197937,
+   "vllm_request_id_timed": "4-998c1bdf",
+   "worker_index": 4
+  },
+  {
+   "chunk1_host_ms": 143.281,
+   "chunk1_stream_span_ms": 145.58,
+   "chunk2_host_ms": 21130.311,
+   "chunk2_stream_span_ms": 21130.641,
+   "phase": "measured",
+   "rep": 4,
+   "ttft_ms_control": 21217.617988586426,
+   "ttft_ms_timed": 21306.27989768982,
+   "vllm_request_id_timed": "5-9a5ed3f5",
+   "worker_index": 5
+  },
+  {
+   "chunk1_host_ms": 142.276,
+   "chunk1_stream_span_ms": 144.594,
+   "chunk2_host_ms": 21291.075,
+   "chunk2_stream_span_ms": 21290.979,
+   "phase": "measured",
+   "rep": 5,
+   "ttft_ms_control": 21440.34719467163,
+   "ttft_ms_timed": 21465.599060058594,
+   "vllm_request_id_timed": "6-9cb4f180",
+   "worker_index": 6
+  },
+  {
+   "chunk1_host_ms": 143.337,
+   "chunk1_stream_span_ms": 145.624,
+   "chunk2_host_ms": 22020.378,
+   "chunk2_stream_span_ms": 22020.746,
+   "phase": "measured",
+   "rep": 6,
+   "ttft_ms_control": 21367.88558959961,
+   "ttft_ms_timed": 22195.97840309143,
+   "vllm_request_id_timed": "7-bee75d7f",
+   "worker_index": 7
+  },
+  {
+   "chunk1_host_ms": 142.22,
+   "chunk1_stream_span_ms": 144.563,
+   "chunk2_host_ms": 21319.106,
+   "chunk2_stream_span_ms": 21319.062,
+   "phase": "measured",
+   "rep": 7,
+   "ttft_ms_control": 21238.37900161743,
+   "ttft_ms_timed": 21491.33014678955,
+   "vllm_request_id_timed": "8-b0f1ba5a",
+   "worker_index": 8
+  },
+  {
+   "chunk1_host_ms": 142.322,
+   "chunk1_stream_span_ms": 144.661,
+   "chunk2_host_ms": 21391.999,
+   "chunk2_stream_span_ms": 21391.873,
+   "phase": "measured",
+   "rep": 8,
+   "ttft_ms_control": 21294.244050979614,
+   "ttft_ms_timed": 21565.58609008789,
+   "vllm_request_id_timed": "9-871bdc38",
+   "worker_index": 9
+  },
+  {
+   "chunk1_host_ms": 142.331,
+   "chunk1_stream_span_ms": 144.658,
+   "chunk2_host_ms": 21216.063,
+   "chunk2_stream_span_ms": 21216.061,
+   "phase": "measured",
+   "rep": 9,
+   "ttft_ms_control": 21179.415702819824,
+   "ttft_ms_timed": 21388.253211975098,
+   "vllm_request_id_timed": "10-b89564e5",
+   "worker_index": 10
+  }
+ ],
+ "run_valid": true,
+ "status": "result",
+ "summary_measured_reps": {
+  "median_chunk1_host_ms": 142.3005,
+  "median_chunk1_plus_chunk2_stream_span_share_of_timed_ttft": 0.9986,
+  "median_chunk1_stream_span_ms": 144.637,
+  "median_chunk2_host_ms": 21238.771,
+  "median_chunk2_stream_span_ms": 21238.6915,
+  "median_ttft_ms_control": 21369.55416202545,
+  "median_ttft_ms_timed": 21412.601113319397,
+  "ttft_delta_ms": 43.047,
+  "ttft_ratio": 1.00201
+ },
+ "timed_leg": "DTIM"
+}
