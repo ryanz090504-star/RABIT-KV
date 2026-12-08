@@ -1,0 +1,1721 @@
+{
+ "container_overall": "valid",
+ "container_reason": null,
+ "environment_all_pass": true,
+ "environment_failed": [],
+ "overall": "valid",
+ "verdict": {
+  "agrees_with_container": true,
+  "failed": [],
+  "legs": {
+   "DCTLA": {
+    "checks": {
+     "capacity": {
+      "observed": {
+       "capacity_tokens": 2129472,
+       "needed": 8224,
+       "probe_capacity_tokens": 2129472
+      },
+      "pass": true
+     },
+     "engine": {
+      "observed": {
+       "compilation_mode": "NONE",
+       "cudagraph_mode": "NONE",
+       "effective_differs_from_probe": [],
+       "engine_cache_dtype": "rabit_kv2",
+       "requested_equal": true
+      },
+      "pass": true
+     },
+     "isolation": {
+      "observed": {
+       "PREFILL_AB_IDS_PLAN": null,
+       "PREFILL_AB_TIMING_PLAN": null,
+       "PYTHONPATH": null,
+       "TRITON_CACHE_DIR": "/root/g2-triton-cache",
+       "credential_vars": [],
+       "dry_actual": null,
+       "gpu_clean": true,
+       "hook_files": [
+        "g2_hook/sitecustomize.py"
+       ],
+       "profiler_env": {
+        "CUDA_LAUNCH_BLOCKING": null,
+        "KINETO_CONFIG": null,
+        "KINETO_LOG_LEVEL": null,
+        "KINETO_USE_DAEMON": null,
+        "PREFILL_AB_PROBE_EVENTS": null,
+        "PREFILL_AB_PROFILE_PLAN": null,
+        "TORCH_PROFILER_ENABLED": null,
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+        "VLLM_RABIT2_STAGE3C_PROFILE": null,
+        "VLLM_TORCH_PROFILER_DIR": null
+       },
+       "vllm_rabit2_vars": [],
+       "worker": "/root/prefill_ab_g2/prefill_ab_worker.py"
+      },
+      "pass": true
+     },
+     "leg": {
+      "observed": {
+       "context_point": 8192,
+       "kv_cache_dtype": "rabit_kv2",
+       "leg": "DCTLA",
+       "prompt_tokens": 8192,
+       "role": "measured"
+      },
+      "pass": true
+     },
+     "no_profiler": {
+      "observed": {
+       "cupti_lines": 0,
+       "kineto_lines": 0,
+       "max_gpu_buffer_lines": 0
+      },
+      "pass": true
+     },
+     "no_timed_jit": {
+      "observed": {
+       "changed_during_init_and_warmup": [
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/sampling/.ninja_deps",
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/sampling/.ninja_log",
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/sampling/build.ninja",
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/sampling/csrc_flashinfer_sampling_binding.cuda.o",
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/sampling/csrc_renorm.cuda.o",
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/sampling/csrc_sampling.cuda.o",
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/sampling/sampling.so",
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/tmp/sampling.lock",
+        "/root/.cache/flashinfer/0.6.13/90a/flashinfer_jit.log",
+        "/root/.cache/vllm/modelinfos/vllm-model_executor-models-llama-LlamaForCausalLM.json",
+        "/root/g2-triton-cache/2DXRTJWQ57E2Y5RDNJLPBENL7WCFQTNECGLCHBZDKLEXTHH5FS4A/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/2YZU3L5MMAJW5ZHG5GBYFCTACOH25AXJWDM2EA6IQJHZ5LJ4V3TQ/__grp___rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/2YZU3L5MMAJW5ZHG5GBYFCTACOH25AXJWDM2EA6IQJHZ5LJ4V3TQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.cubin",
+        "/root/g2-triton-cache/2YZU3L5MMAJW5ZHG5GBYFCTACOH25AXJWDM2EA6IQJHZ5LJ4V3TQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/2YZU3L5MMAJW5ZHG5GBYFCTACOH25AXJWDM2EA6IQJHZ5LJ4V3TQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.llir",
+        "/root/g2-triton-cache/2YZU3L5MMAJW5ZHG5GBYFCTACOH25AXJWDM2EA6IQJHZ5LJ4V3TQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ptx",
+        "/root/g2-triton-cache/2YZU3L5MMAJW5ZHG5GBYFCTACOH25AXJWDM2EA6IQJHZ5LJ4V3TQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.source",
+        "/root/g2-triton-cache/2YZU3L5MMAJW5ZHG5GBYFCTACOH25AXJWDM2EA6IQJHZ5LJ4V3TQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttgir",
+        "/root/g2-triton-cache/2YZU3L5MMAJW5ZHG5GBYFCTACOH25AXJWDM2EA6IQJHZ5LJ4V3TQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttir",
+        "/root/g2-triton-cache/375N7T5T4BSAY2O6N6XE6HWO4S4SFIF3SUSHVGXYF5VOAJOUB6FA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/37O4LNJIJOD7J2KYTO4PF5RZVNEMSLS2LHETVUEMMDO73554I7CA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/3L5SUHAV7URK4SOPO34WTG3F7HRNBUMOAGRG5NPXGLO75SOTJBFA/__grp___rabit2_final_shift_recent_kernel.json",
+        "/root/g2-triton-cache/3L5SUHAV7URK4SOPO34WTG3F7HRNBUMOAGRG5NPXGLO75SOTJBFA/_rabit2_final_shift_recent_kernel.cubin",
+        "/root/g2-triton-cache/3L5SUHAV7URK4SOPO34WTG3F7HRNBUMOAGRG5NPXGLO75SOTJBFA/_rabit2_final_shift_recent_kernel.json",
+        "/root/g2-triton-cache/3L5SUHAV7URK4SOPO34WTG3F7HRNBUMOAGRG5NPXGLO75SOTJBFA/_rabit2_final_shift_recent_kernel.llir",
+        "/root/g2-triton-cache/3L5SUHAV7URK4SOPO34WTG3F7HRNBUMOAGRG5NPXGLO75SOTJBFA/_rabit2_final_shift_recent_kernel.ptx",
+        "/root/g2-triton-cache/3L5SUHAV7URK4SOPO34WTG3F7HRNBUMOAGRG5NPXGLO75SOTJBFA/_rabit2_final_shift_recent_kernel.source",
+        "/root/g2-triton-cache/3L5SUHAV7URK4SOPO34WTG3F7HRNBUMOAGRG5NPXGLO75SOTJBFA/_rabit2_final_shift_recent_kernel.ttgir",
+        "/root/g2-triton-cache/3L5SUHAV7URK4SOPO34WTG3F7HRNBUMOAGRG5NPXGLO75SOTJBFA/_rabit2_final_shift_recent_kernel.ttir",
+        "/root/g2-triton-cache/44LX5ICH2OYVYJAK7SJ4WJD7I3FT3NU6LKCY7K2FRBSRNQRVDUFQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/4DAQEJNTXXTNCQQXQNZ4W2BDXBZVLUMRZ5Z2WMIMB2JNW3JU3DBQ/__grp___rabit2_final_shift_recent_kernel.json",
+        "/root/g2-triton-cache/4DAQEJNTXXTNCQQXQNZ4W2BDXBZVLUMRZ5Z2WMIMB2JNW3JU3DBQ/_rabit2_final_shift_recent_kernel.cubin",
+        "/root/g2-triton-cache/4DAQEJNTXXTNCQQXQNZ4W2BDXBZVLUMRZ5Z2WMIMB2JNW3JU3DBQ/_rabit2_final_shift_recent_kernel.json",
+        "/root/g2-triton-cache/4DAQEJNTXXTNCQQXQNZ4W2BDXBZVLUMRZ5Z2WMIMB2JNW3JU3DBQ/_rabit2_final_shift_recent_kernel.llir",
+        "/root/g2-triton-cache/4DAQEJNTXXTNCQQXQNZ4W2BDXBZVLUMRZ5Z2WMIMB2JNW3JU3DBQ/_rabit2_final_shift_recent_kernel.ptx",
+        "/root/g2-triton-cache/4DAQEJNTXXTNCQQXQNZ4W2BDXBZVLUMRZ5Z2WMIMB2JNW3JU3DBQ/_rabit2_final_shift_recent_kernel.source",
+        "/root/g2-triton-cache/4DAQEJNTXXTNCQQXQNZ4W2BDXBZVLUMRZ5Z2WMIMB2JNW3JU3DBQ/_rabit2_final_shift_recent_kernel.ttgir",
+        "/root/g2-triton-cache/4DAQEJNTXXTNCQQXQNZ4W2BDXBZVLUMRZ5Z2WMIMB2JNW3JU3DBQ/_rabit2_final_shift_recent_kernel.ttir",
+        "/root/g2-triton-cache/4M3OLXNPRAQQD5FMSD55PAYF2KSYDDTATRUU2G6K6UH7YCGIPWZA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/4TL5EPKSRGFPOBMKJ5URJ3WNPFYULFMBMH2DGUFZSUKZILPQBNFA/__grp___rabit2_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/4TL5EPKSRGFPOBMKJ5URJ3WNPFYULFMBMH2DGUFZSUKZILPQBNFA/_rabit2_reduce_partials_kernel.cubin",
+        "/root/g2-triton-cache/4TL5EPKSRGFPOBMKJ5URJ3WNPFYULFMBMH2DGUFZSUKZILPQBNFA/_rabit2_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/4TL5EPKSRGFPOBMKJ5URJ3WNPFYULFMBMH2DGUFZSUKZILPQBNFA/_rabit2_reduce_partials_kernel.llir",
+        "/root/g2-triton-cache/4TL5EPKSRGFPOBMKJ5URJ3WNPFYULFMBMH2DGUFZSUKZILPQBNFA/_rabit2_reduce_partials_kernel.ptx",
+        "/root/g2-triton-cache/4TL5EPKSRGFPOBMKJ5URJ3WNPFYULFMBMH2DGUFZSUKZILPQBNFA/_rabit2_reduce_partials_kernel.source",
+        "/root/g2-triton-cache/4TL5EPKSRGFPOBMKJ5URJ3WNPFYULFMBMH2DGUFZSUKZILPQBNFA/_rabit2_reduce_partials_kernel.ttgir",
+        "/root/g2-triton-cache/4TL5EPKSRGFPOBMKJ5URJ3WNPFYULFMBMH2DGUFZSUKZILPQBNFA/_rabit2_reduce_partials_kernel.ttir",
+        "/root/g2-triton-cache/5U3Q4ZFPS6ULLTWKWVAOTQX3P6J5ZBBD6QRS3U3O5TVHC5XYFKVQ/__grp___compute_slot_mappings_kernel.json",
+        "/root/g2-triton-cache/5U3Q4ZFPS6ULLTWKWVAOTQX3P6J5ZBBD6QRS3U3O5TVHC5XYFKVQ/_compute_slot_mappings_kernel.cubin",
+        "/root/g2-triton-cache/5U3Q4ZFPS6ULLTWKWVAOTQX3P6J5ZBBD6QRS3U3O5TVHC5XYFKVQ/_compute_slot_mappings_kernel.json",
+        "/root/g2-triton-cache/5U3Q4ZFPS6ULLTWKWVAOTQX3P6J5ZBBD6QRS3U3O5TVHC5XYFKVQ/_compute_slot_mappings_kernel.llir",
+        "/root/g2-triton-cache/5U3Q4ZFPS6ULLTWKWVAOTQX3P6J5ZBBD6QRS3U3O5TVHC5XYFKVQ/_compute_slot_mappings_kernel.ptx",
+        "/root/g2-triton-cache/5U3Q4ZFPS6ULLTWKWVAOTQX3P6J5ZBBD6QRS3U3O5TVHC5XYFKVQ/_compute_slot_mappings_kernel.source",
+        "/root/g2-triton-cache/5U3Q4ZFPS6ULLTWKWVAOTQX3P6J5ZBBD6QRS3U3O5TVHC5XYFKVQ/_compute_slot_mappings_kernel.ttgir",
+        "/root/g2-triton-cache/5U3Q4ZFPS6ULLTWKWVAOTQX3P6J5ZBBD6QRS3U3O5TVHC5XYFKVQ/_compute_slot_mappings_kernel.ttir",
+        "/root/g2-triton-cache/5XADJYNJI6U7YQQFXTNIM4B7JSI4XO5H5MDPMJ4FLY2HJ3A254JQ/__grp___rabit2_tile32_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/5XADJYNJI6U7YQQFXTNIM4B7JSI4XO5H5MDPMJ4FLY2HJ3A254JQ/_rabit2_tile32_reduce_partials_kernel.cubin",
+        "/root/g2-triton-cache/5XADJYNJI6U7YQQFXTNIM4B7JSI4XO5H5MDPMJ4FLY2HJ3A254JQ/_rabit2_tile32_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/5XADJYNJI6U7YQQFXTNIM4B7JSI4XO5H5MDPMJ4FLY2HJ3A254JQ/_rabit2_tile32_reduce_partials_kernel.llir",
+        "/root/g2-triton-cache/5XADJYNJI6U7YQQFXTNIM4B7JSI4XO5H5MDPMJ4FLY2HJ3A254JQ/_rabit2_tile32_reduce_partials_kernel.ptx",
+        "/root/g2-triton-cache/5XADJYNJI6U7YQQFXTNIM4B7JSI4XO5H5MDPMJ4FLY2HJ3A254JQ/_rabit2_tile32_reduce_partials_kernel.source",
+        "/root/g2-triton-cache/5XADJYNJI6U7YQQFXTNIM4B7JSI4XO5H5MDPMJ4FLY2HJ3A254JQ/_rabit2_tile32_reduce_partials_kernel.ttgir",
+        "/root/g2-triton-cache/5XADJYNJI6U7YQQFXTNIM4B7JSI4XO5H5MDPMJ4FLY2HJ3A254JQ/_rabit2_tile32_reduce_partials_kernel.ttir",
+        "/root/g2-triton-cache/77NNNEUZ3IJOQFHAPQOAH2TMPI6XDVGAVLSETB3SUTUUIDAWX3OA/cuda_utils.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/7MNH4OLHJCBKOVTVFCVM7SJ3OWCX5S5V7DQNN5SM62NXO7M6GLBA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/A3H54OVSOP4J2S3G4FKRUWVDRYTXSV4GSKREWCOEU7OOKEKMDH3A/__grp___gumbel_sample_kernel.json",
+        "/root/g2-triton-cache/A3H54OVSOP4J2S3G4FKRUWVDRYTXSV4GSKREWCOEU7OOKEKMDH3A/_gumbel_sample_kernel.cubin",
+        "/root/g2-triton-cache/A3H54OVSOP4J2S3G4FKRUWVDRYTXSV4GSKREWCOEU7OOKEKMDH3A/_gumbel_sample_kernel.json",
+        "/root/g2-triton-cache/A3H54OVSOP4J2S3G4FKRUWVDRYTXSV4GSKREWCOEU7OOKEKMDH3A/_gumbel_sample_kernel.llir",
+        "/root/g2-triton-cache/A3H54OVSOP4J2S3G4FKRUWVDRYTXSV4GSKREWCOEU7OOKEKMDH3A/_gumbel_sample_kernel.ptx",
+        "/root/g2-triton-cache/A3H54OVSOP4J2S3G4FKRUWVDRYTXSV4GSKREWCOEU7OOKEKMDH3A/_gumbel_sample_kernel.source",
+        "/root/g2-triton-cache/A3H54OVSOP4J2S3G4FKRUWVDRYTXSV4GSKREWCOEU7OOKEKMDH3A/_gumbel_sample_kernel.ttgir",
+        "/root/g2-triton-cache/A3H54OVSOP4J2S3G4FKRUWVDRYTXSV4GSKREWCOEU7OOKEKMDH3A/_gumbel_sample_kernel.ttir",
+        "/root/g2-triton-cache/AY6U4BAHBK6UM7BC657FR2XXC4VRWS44CG7VBYIDGRITQDLVS4IQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/B2URLQ4PVJTF64U6LA4OHB5JJMV3J4WVXVUQPUYOHQKUMBD2CDHA/__grp___fwd_kernel.json",
+        "/root/g2-triton-cache/B2URLQ4PVJTF64U6LA4OHB5JJMV3J4WVXVUQPUYOHQKUMBD2CDHA/_fwd_kernel.cubin",
+        "/root/g2-triton-cache/B2URLQ4PVJTF64U6LA4OHB5JJMV3J4WVXVUQPUYOHQKUMBD2CDHA/_fwd_kernel.json",
+        "/root/g2-triton-cache/B2URLQ4PVJTF64U6LA4OHB5JJMV3J4WVXVUQPUYOHQKUMBD2CDHA/_fwd_kernel.llir",
+        "/root/g2-triton-cache/B2URLQ4PVJTF64U6LA4OHB5JJMV3J4WVXVUQPUYOHQKUMBD2CDHA/_fwd_kernel.ptx",
+        "/root/g2-triton-cache/B2URLQ4PVJTF64U6LA4OHB5JJMV3J4WVXVUQPUYOHQKUMBD2CDHA/_fwd_kernel.source",
+        "/root/g2-triton-cache/B2URLQ4PVJTF64U6LA4OHB5JJMV3J4WVXVUQPUYOHQKUMBD2CDHA/_fwd_kernel.ttgir",
+        "/root/g2-triton-cache/B2URLQ4PVJTF64U6LA4OHB5JJMV3J4WVXVUQPUYOHQKUMBD2CDHA/_fwd_kernel.ttir",
+        "/root/g2-triton-cache/BDLKDK6MUPRW4N36Z6S6BEPRYSRTSCSRBTVQ4JS37MDZW5YBI2CA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/BOI5F6XO45JENEAJXFQETLP23GNRK2BVXQOTPPIFAKG4E3QBP3MQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/BR774LKWKCUZAYMUHSXZBLNDY7PCW2M6MLYCKENR3G6GMS546Z4Q/__grp___rabit2_final_v2_age_kernel.json",
+        "/root/g2-triton-cache/BR774LKWKCUZAYMUHSXZBLNDY7PCW2M6MLYCKENR3G6GMS546Z4Q/_rabit2_final_v2_age_kernel.cubin",
+        "/root/g2-triton-cache/BR774LKWKCUZAYMUHSXZBLNDY7PCW2M6MLYCKENR3G6GMS546Z4Q/_rabit2_final_v2_age_kernel.json",
+        "/root/g2-triton-cache/BR774LKWKCUZAYMUHSXZBLNDY7PCW2M6MLYCKENR3G6GMS546Z4Q/_rabit2_final_v2_age_kernel.llir",
+        "/root/g2-triton-cache/BR774LKWKCUZAYMUHSXZBLNDY7PCW2M6MLYCKENR3G6GMS546Z4Q/_rabit2_final_v2_age_kernel.ptx",
+        "/root/g2-triton-cache/BR774LKWKCUZAYMUHSXZBLNDY7PCW2M6MLYCKENR3G6GMS546Z4Q/_rabit2_final_v2_age_kernel.source",
+        "/root/g2-triton-cache/BR774LKWKCUZAYMUHSXZBLNDY7PCW2M6MLYCKENR3G6GMS546Z4Q/_rabit2_final_v2_age_kernel.ttgir",
+        "/root/g2-triton-cache/BR774LKWKCUZAYMUHSXZBLNDY7PCW2M6MLYCKENR3G6GMS546Z4Q/_rabit2_final_v2_age_kernel.ttir",
+        "/root/g2-triton-cache/CMV5BKPXUJRIRRTUZM7ZXO46BDFYNKT7GSLXMST3RAAPOMYAR24A/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/CPZGPDTYSDCFJ5EPM44H3EE63GR4XGFOMORTQWJ33V6V3T53SJRQ/__grp___rabit2_stage4b3_gqa4_closed_page_partial_kernel.json",
+        "/root/g2-triton-cache/CPZGPDTYSDCFJ5EPM44H3EE63GR4XGFOMORTQWJ33V6V3T53SJRQ/_rabit2_stage4b3_gqa4_closed_page_partial_kernel.cubin",
+        "/root/g2-triton-cache/CPZGPDTYSDCFJ5EPM44H3EE63GR4XGFOMORTQWJ33V6V3T53SJRQ/_rabit2_stage4b3_gqa4_closed_page_partial_kernel.json",
+        "/root/g2-triton-cache/CPZGPDTYSDCFJ5EPM44H3EE63GR4XGFOMORTQWJ33V6V3T53SJRQ/_rabit2_stage4b3_gqa4_closed_page_partial_kernel.llir",
+        "/root/g2-triton-cache/CPZGPDTYSDCFJ5EPM44H3EE63GR4XGFOMORTQWJ33V6V3T53SJRQ/_rabit2_stage4b3_gqa4_closed_page_partial_kernel.ptx",
+        "/root/g2-triton-cache/CPZGPDTYSDCFJ5EPM44H3EE63GR4XGFOMORTQWJ33V6V3T53SJRQ/_rabit2_stage4b3_gqa4_closed_page_partial_kernel.source",
+        "/root/g2-triton-cache/CPZGPDTYSDCFJ5EPM44H3EE63GR4XGFOMORTQWJ33V6V3T53SJRQ/_rabit2_stage4b3_gqa4_closed_page_partial_kernel.ttgir",
+        "/root/g2-triton-cache/CPZGPDTYSDCFJ5EPM44H3EE63GR4XGFOMORTQWJ33V6V3T53SJRQ/_rabit2_stage4b3_gqa4_closed_page_partial_kernel.ttir",
+        "/root/g2-triton-cache/CR2ZM46JGFHQ5AHXUBB3Z2GBJW4S4XCPRE7JZVNW5OX5MGURN4SA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/CRY7CPWASG6SV2RSAIZUA6ZLNTXFAUC5TXNJKOQEGS3LCX3REAFA/__grp___get_num_sampled_and_rejected_kernel.json",
+        "/root/g2-triton-cache/CRY7CPWASG6SV2RSAIZUA6ZLNTXFAUC5TXNJKOQEGS3LCX3REAFA/_get_num_sampled_and_rejected_kernel.cubin",
+        "/root/g2-triton-cache/CRY7CPWASG6SV2RSAIZUA6ZLNTXFAUC5TXNJKOQEGS3LCX3REAFA/_get_num_sampled_and_rejected_kernel.json",
+        "/root/g2-triton-cache/CRY7CPWASG6SV2RSAIZUA6ZLNTXFAUC5TXNJKOQEGS3LCX3REAFA/_get_num_sampled_and_rejected_kernel.llir",
+        "/root/g2-triton-cache/CRY7CPWASG6SV2RSAIZUA6ZLNTXFAUC5TXNJKOQEGS3LCX3REAFA/_get_num_sampled_and_rejected_kernel.ptx",
+        "/root/g2-triton-cache/CRY7CPWASG6SV2RSAIZUA6ZLNTXFAUC5TXNJKOQEGS3LCX3REAFA/_get_num_sampled_and_rejected_kernel.source",
+        "/root/g2-triton-cache/CRY7CPWASG6SV2RSAIZUA6ZLNTXFAUC5TXNJKOQEGS3LCX3REAFA/_get_num_sampled_and_rejected_kernel.ttgir",
+        "/root/g2-triton-cache/CRY7CPWASG6SV2RSAIZUA6ZLNTXFAUC5TXNJKOQEGS3LCX3REAFA/_get_num_sampled_and_rejected_kernel.ttir",
+        "/root/g2-triton-cache/CZW5SUOVJ2E3BJFOMPRN4TYEU4LJYJ3WEE5KKSVPQB5TIDYCJEUA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/DGUVQGXVBPXNGWXFIMNCPAJSJXJFTWZAVQMJZZX3GRFOBJ5KSL5Q/__grp___rabit2_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/DGUVQGXVBPXNGWXFIMNCPAJSJXJFTWZAVQMJZZX3GRFOBJ5KSL5Q/_rabit2_reduce_partials_kernel.cubin",
+        "/root/g2-triton-cache/DGUVQGXVBPXNGWXFIMNCPAJSJXJFTWZAVQMJZZX3GRFOBJ5KSL5Q/_rabit2_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/DGUVQGXVBPXNGWXFIMNCPAJSJXJFTWZAVQMJZZX3GRFOBJ5KSL5Q/_rabit2_reduce_partials_kernel.llir",
+        "/root/g2-triton-cache/DGUVQGXVBPXNGWXFIMNCPAJSJXJFTWZAVQMJZZX3GRFOBJ5KSL5Q/_rabit2_reduce_partials_kernel.ptx",
+        "/root/g2-triton-cache/DGUVQGXVBPXNGWXFIMNCPAJSJXJFTWZAVQMJZZX3GRFOBJ5KSL5Q/_rabit2_reduce_partials_kernel.source",
+        "/root/g2-triton-cache/DGUVQGXVBPXNGWXFIMNCPAJSJXJFTWZAVQMJZZX3GRFOBJ5KSL5Q/_rabit2_reduce_partials_kernel.ttgir",
+        "/root/g2-triton-cache/DGUVQGXVBPXNGWXFIMNCPAJSJXJFTWZAVQMJZZX3GRFOBJ5KSL5Q/_rabit2_reduce_partials_kernel.ttir",
+        "/root/g2-triton-cache/E66GZ2QOE5XMMXB3JI67LK7MDVDZS624GTVSF6R5EXC5CBHWF5TQ/__grp___temperature_kernel.json",
+        "/root/g2-triton-cache/E66GZ2QOE5XMMXB3JI67LK7MDVDZS624GTVSF6R5EXC5CBHWF5TQ/_temperature_kernel.cubin",
+        "/root/g2-triton-cache/E66GZ2QOE5XMMXB3JI67LK7MDVDZS624GTVSF6R5EXC5CBHWF5TQ/_temperature_kernel.json",
+        "/root/g2-triton-cache/E66GZ2QOE5XMMXB3JI67LK7MDVDZS624GTVSF6R5EXC5CBHWF5TQ/_temperature_kernel.llir",
+        "/root/g2-triton-cache/E66GZ2QOE5XMMXB3JI67LK7MDVDZS624GTVSF6R5EXC5CBHWF5TQ/_temperature_kernel.ptx",
+        "/root/g2-triton-cache/E66GZ2QOE5XMMXB3JI67LK7MDVDZS624GTVSF6R5EXC5CBHWF5TQ/_temperature_kernel.source",
+        "/root/g2-triton-cache/E66GZ2QOE5XMMXB3JI67LK7MDVDZS624GTVSF6R5EXC5CBHWF5TQ/_temperature_kernel.ttgir",
+        "/root/g2-triton-cache/E66GZ2QOE5XMMXB3JI67LK7MDVDZS624GTVSF6R5EXC5CBHWF5TQ/_temperature_kernel.ttir",
+        "/root/g2-triton-cache/EJ2KUG2SQEM3AXJWLZNOXSDZRVZ3C3FEY5OC6RBO3XNYIEHWTYSA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/EJVYM57GPVCFMAMUAIOKA55AL6BZKOJ7H3UOOM4VEIOEMV6HMUKA/__grp___apply_grammar_bitmask_kernel.json",
+        "/root/g2-triton-cache/EJVYM57GPVCFMAMUAIOKA55AL6BZKOJ7H3UOOM4VEIOEMV6HMUKA/_apply_grammar_bitmask_kernel.cubin",
+        "/root/g2-triton-cache/EJVYM57GPVCFMAMUAIOKA55AL6BZKOJ7H3UOOM4VEIOEMV6HMUKA/_apply_grammar_bitmask_kernel.json",
+        "/root/g2-triton-cache/EJVYM57GPVCFMAMUAIOKA55AL6BZKOJ7H3UOOM4VEIOEMV6HMUKA/_apply_grammar_bitmask_kernel.llir",
+        "/root/g2-triton-cache/EJVYM57GPVCFMAMUAIOKA55AL6BZKOJ7H3UOOM4VEIOEMV6HMUKA/_apply_grammar_bitmask_kernel.ptx",
+        "/root/g2-triton-cache/EJVYM57GPVCFMAMUAIOKA55AL6BZKOJ7H3UOOM4VEIOEMV6HMUKA/_apply_grammar_bitmask_kernel.source",
+        "/root/g2-triton-cache/EJVYM57GPVCFMAMUAIOKA55AL6BZKOJ7H3UOOM4VEIOEMV6HMUKA/_apply_grammar_bitmask_kernel.ttgir",
+        "/root/g2-triton-cache/EJVYM57GPVCFMAMUAIOKA55AL6BZKOJ7H3UOOM4VEIOEMV6HMUKA/_apply_grammar_bitmask_kernel.ttir",
+        "/root/g2-triton-cache/FQZUNA53Y2DUK2GNWTPPWW2F4TUWACG6L6ZNXQ3PJB22CX57W3KA/__grp___rabit2_stage4d3_4_pack_k3_kernel.json",
+        "/root/g2-triton-cache/FQZUNA53Y2DUK2GNWTPPWW2F4TUWACG6L6ZNXQ3PJB22CX57W3KA/_rabit2_stage4d3_4_pack_k3_kernel.cubin",
+        "/root/g2-triton-cache/FQZUNA53Y2DUK2GNWTPPWW2F4TUWACG6L6ZNXQ3PJB22CX57W3KA/_rabit2_stage4d3_4_pack_k3_kernel.json",
+        "/root/g2-triton-cache/FQZUNA53Y2DUK2GNWTPPWW2F4TUWACG6L6ZNXQ3PJB22CX57W3KA/_rabit2_stage4d3_4_pack_k3_kernel.llir",
+        "/root/g2-triton-cache/FQZUNA53Y2DUK2GNWTPPWW2F4TUWACG6L6ZNXQ3PJB22CX57W3KA/_rabit2_stage4d3_4_pack_k3_kernel.ptx",
+        "/root/g2-triton-cache/FQZUNA53Y2DUK2GNWTPPWW2F4TUWACG6L6ZNXQ3PJB22CX57W3KA/_rabit2_stage4d3_4_pack_k3_kernel.source",
+        "/root/g2-triton-cache/FQZUNA53Y2DUK2GNWTPPWW2F4TUWACG6L6ZNXQ3PJB22CX57W3KA/_rabit2_stage4d3_4_pack_k3_kernel.ttgir",
+        "/root/g2-triton-cache/FQZUNA53Y2DUK2GNWTPPWW2F4TUWACG6L6ZNXQ3PJB22CX57W3KA/_rabit2_stage4d3_4_pack_k3_kernel.ttir",
+        "/root/g2-triton-cache/FW2I2CIKEA6CAABNTMYL65NYMNVHOKA2MD43SLKXRM2DZZFIJLSQ/__grp___rabit2_stage4d3_4_meta64_kernel.json",
+        "/root/g2-triton-cache/FW2I2CIKEA6CAABNTMYL65NYMNVHOKA2MD43SLKXRM2DZZFIJLSQ/_rabit2_stage4d3_4_meta64_kernel.cubin",
+        "/root/g2-triton-cache/FW2I2CIKEA6CAABNTMYL65NYMNVHOKA2MD43SLKXRM2DZZFIJLSQ/_rabit2_stage4d3_4_meta64_kernel.json",
+        "/root/g2-triton-cache/FW2I2CIKEA6CAABNTMYL65NYMNVHOKA2MD43SLKXRM2DZZFIJLSQ/_rabit2_stage4d3_4_meta64_kernel.llir",
+        "/root/g2-triton-cache/FW2I2CIKEA6CAABNTMYL65NYMNVHOKA2MD43SLKXRM2DZZFIJLSQ/_rabit2_stage4d3_4_meta64_kernel.ptx",
+        "/root/g2-triton-cache/FW2I2CIKEA6CAABNTMYL65NYMNVHOKA2MD43SLKXRM2DZZFIJLSQ/_rabit2_stage4d3_4_meta64_kernel.source",
+        "/root/g2-triton-cache/FW2I2CIKEA6CAABNTMYL65NYMNVHOKA2MD43SLKXRM2DZZFIJLSQ/_rabit2_stage4d3_4_meta64_kernel.ttgir",
+        "/root/g2-triton-cache/FW2I2CIKEA6CAABNTMYL65NYMNVHOKA2MD43SLKXRM2DZZFIJLSQ/_rabit2_stage4d3_4_meta64_kernel.ttir",
+        "/root/g2-triton-cache/GBNQ2RPXL5Q534FVF4ZU3KWIVOUSSCFBU56J62YP4A36IBSG7RNA/__grp___rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/GBNQ2RPXL5Q534FVF4ZU3KWIVOUSSCFBU56J62YP4A36IBSG7RNA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.cubin",
+        "/root/g2-triton-cache/GBNQ2RPXL5Q534FVF4ZU3KWIVOUSSCFBU56J62YP4A36IBSG7RNA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/GBNQ2RPXL5Q534FVF4ZU3KWIVOUSSCFBU56J62YP4A36IBSG7RNA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.llir",
+        "/root/g2-triton-cache/GBNQ2RPXL5Q534FVF4ZU3KWIVOUSSCFBU56J62YP4A36IBSG7RNA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ptx",
+        "/root/g2-triton-cache/GBNQ2RPXL5Q534FVF4ZU3KWIVOUSSCFBU56J62YP4A36IBSG7RNA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.source",
+        "/root/g2-triton-cache/GBNQ2RPXL5Q534FVF4ZU3KWIVOUSSCFBU56J62YP4A36IBSG7RNA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttgir",
+        "/root/g2-triton-cache/GBNQ2RPXL5Q534FVF4ZU3KWIVOUSSCFBU56J62YP4A36IBSG7RNA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttir",
+        "/root/g2-triton-cache/HCYS6HZPNLYSC6T6PJU5HWTCFBLSDLLO3HXOV56R7GXVCXMX4HQA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/HOUOI3LDWAJKA5VOPTDEMEJJJMNZ2JIPKGLI5R2MDHNBAMKKZBIQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/IF4FXAC7TF7HPXVNCTSATFFICZORQEURMXLIQUYTOUBFFRFYYDYA/__grp___topk_log_softmax_kernel.json",
+        "/root/g2-triton-cache/IF4FXAC7TF7HPXVNCTSATFFICZORQEURMXLIQUYTOUBFFRFYYDYA/_topk_log_softmax_kernel.cubin",
+        "/root/g2-triton-cache/IF4FXAC7TF7HPXVNCTSATFFICZORQEURMXLIQUYTOUBFFRFYYDYA/_topk_log_softmax_kernel.json",
+        "/root/g2-triton-cache/IF4FXAC7TF7HPXVNCTSATFFICZORQEURMXLIQUYTOUBFFRFYYDYA/_topk_log_softmax_kernel.llir",
+        "/root/g2-triton-cache/IF4FXAC7TF7HPXVNCTSATFFICZORQEURMXLIQUYTOUBFFRFYYDYA/_topk_log_softmax_kernel.ptx",
+        "/root/g2-triton-cache/IF4FXAC7TF7HPXVNCTSATFFICZORQEURMXLIQUYTOUBFFRFYYDYA/_topk_log_softmax_kernel.source",
+        "/root/g2-triton-cache/IF4FXAC7TF7HPXVNCTSATFFICZORQEURMXLIQUYTOUBFFRFYYDYA/_topk_log_softmax_kernel.ttgir",
+        "/root/g2-triton-cache/IF4FXAC7TF7HPXVNCTSATFFICZORQEURMXLIQUYTOUBFFRFYYDYA/_topk_log_softmax_kernel.ttir",
+        "/root/g2-triton-cache/IZH7YXDQGYAYZ5AJMBMW46VTYLP7WO5XWN3GC6WPTIUP5C2ENKQQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/J62WU7XY5ZTRI5UPVA7M2MN5UUVYSJMGWGMRILHETCZ7XJKRZKHA/__grp___rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/J62WU7XY5ZTRI5UPVA7M2MN5UUVYSJMGWGMRILHETCZ7XJKRZKHA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.cubin",
+        "/root/g2-triton-cache/J62WU7XY5ZTRI5UPVA7M2MN5UUVYSJMGWGMRILHETCZ7XJKRZKHA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/J62WU7XY5ZTRI5UPVA7M2MN5UUVYSJMGWGMRILHETCZ7XJKRZKHA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.llir",
+        "/root/g2-triton-cache/J62WU7XY5ZTRI5UPVA7M2MN5UUVYSJMGWGMRILHETCZ7XJKRZKHA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ptx",
+        "/root/g2-triton-cache/J62WU7XY5ZTRI5UPVA7M2MN5UUVYSJMGWGMRILHETCZ7XJKRZKHA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.source",
+        "/root/g2-triton-cache/J62WU7XY5ZTRI5UPVA7M2MN5UUVYSJMGWGMRILHETCZ7XJKRZKHA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttgir",
+        "/root/g2-triton-cache/J62WU7XY5ZTRI5UPVA7M2MN5UUVYSJMGWGMRILHETCZ7XJKRZKHA/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttir",
+        "/root/g2-triton-cache/J65ICCOI5ZX23UR5RZJQL24ZIGXZ2P6WYH4OTH37SQFYHOJK4W6A/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/JPSGQOYJGTYEDRNO6RACVDSTWU5UO5DZYYFII3DBGL42OUZYUX6A/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/JRFOYQEJ6P3JCYMNMSKNDKQQAAQAUERIIHED2PW7XFQ63RGJVMAQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/KUIR736KWFWE4BFLW5WL6G3FB43VYPA2W7NLYGDD3TFGHPWTUGPQ/__grp___rabit2_stage4d3_4_k_stats_codes_kernel.json",
+        "/root/g2-triton-cache/KUIR736KWFWE4BFLW5WL6G3FB43VYPA2W7NLYGDD3TFGHPWTUGPQ/_rabit2_stage4d3_4_k_stats_codes_kernel.cubin",
+        "/root/g2-triton-cache/KUIR736KWFWE4BFLW5WL6G3FB43VYPA2W7NLYGDD3TFGHPWTUGPQ/_rabit2_stage4d3_4_k_stats_codes_kernel.json",
+        "/root/g2-triton-cache/KUIR736KWFWE4BFLW5WL6G3FB43VYPA2W7NLYGDD3TFGHPWTUGPQ/_rabit2_stage4d3_4_k_stats_codes_kernel.llir",
+        "/root/g2-triton-cache/KUIR736KWFWE4BFLW5WL6G3FB43VYPA2W7NLYGDD3TFGHPWTUGPQ/_rabit2_stage4d3_4_k_stats_codes_kernel.ptx",
+        "/root/g2-triton-cache/KUIR736KWFWE4BFLW5WL6G3FB43VYPA2W7NLYGDD3TFGHPWTUGPQ/_rabit2_stage4d3_4_k_stats_codes_kernel.source",
+        "/root/g2-triton-cache/KUIR736KWFWE4BFLW5WL6G3FB43VYPA2W7NLYGDD3TFGHPWTUGPQ/_rabit2_stage4d3_4_k_stats_codes_kernel.ttgir",
+        "/root/g2-triton-cache/KUIR736KWFWE4BFLW5WL6G3FB43VYPA2W7NLYGDD3TFGHPWTUGPQ/_rabit2_stage4d3_4_k_stats_codes_kernel.ttir",
+        "/root/g2-triton-cache/KUJAO6YOV3EFQ23TUGVEPM3SHYUOCPQY67WI3AFCLPMYLC4BNA2A/__grp___apply_write_kernel.json",
+        "/root/g2-triton-cache/KUJAO6YOV3EFQ23TUGVEPM3SHYUOCPQY67WI3AFCLPMYLC4BNA2A/_apply_write_kernel.cubin",
+        "/root/g2-triton-cache/KUJAO6YOV3EFQ23TUGVEPM3SHYUOCPQY67WI3AFCLPMYLC4BNA2A/_apply_write_kernel.json",
+        "/root/g2-triton-cache/KUJAO6YOV3EFQ23TUGVEPM3SHYUOCPQY67WI3AFCLPMYLC4BNA2A/_apply_write_kernel.llir",
+        "/root/g2-triton-cache/KUJAO6YOV3EFQ23TUGVEPM3SHYUOCPQY67WI3AFCLPMYLC4BNA2A/_apply_write_kernel.ptx",
+        "/root/g2-triton-cache/KUJAO6YOV3EFQ23TUGVEPM3SHYUOCPQY67WI3AFCLPMYLC4BNA2A/_apply_write_kernel.source",
+        "/root/g2-triton-cache/KUJAO6YOV3EFQ23TUGVEPM3SHYUOCPQY67WI3AFCLPMYLC4BNA2A/_apply_write_kernel.ttgir",
+        "/root/g2-triton-cache/KUJAO6YOV3EFQ23TUGVEPM3SHYUOCPQY67WI3AFCLPMYLC4BNA2A/_apply_write_kernel.ttir",
+        "/root/g2-triton-cache/LBQY5F7BXP4DMP2L4URVV32C5BWQWNDCLOCL4BLKGE3BDG5BQUEA/__grp___apply_write_kernel.json",
+        "/root/g2-triton-cache/LBQY5F7BXP4DMP2L4URVV32C5BWQWNDCLOCL4BLKGE3BDG5BQUEA/_apply_write_kernel.cubin",
+        "/root/g2-triton-cache/LBQY5F7BXP4DMP2L4URVV32C5BWQWNDCLOCL4BLKGE3BDG5BQUEA/_apply_write_kernel.json",
+        "/root/g2-triton-cache/LBQY5F7BXP4DMP2L4URVV32C5BWQWNDCLOCL4BLKGE3BDG5BQUEA/_apply_write_kernel.llir",
+        "/root/g2-triton-cache/LBQY5F7BXP4DMP2L4URVV32C5BWQWNDCLOCL4BLKGE3BDG5BQUEA/_apply_write_kernel.ptx",
+        "/root/g2-triton-cache/LBQY5F7BXP4DMP2L4URVV32C5BWQWNDCLOCL4BLKGE3BDG5BQUEA/_apply_write_kernel.source",
+        "/root/g2-triton-cache/LBQY5F7BXP4DMP2L4URVV32C5BWQWNDCLOCL4BLKGE3BDG5BQUEA/_apply_write_kernel.ttgir",
+        "/root/g2-triton-cache/LBQY5F7BXP4DMP2L4URVV32C5BWQWNDCLOCL4BLKGE3BDG5BQUEA/_apply_write_kernel.ttir",
+        "/root/g2-triton-cache/LCEGNPKSZMZKHORXGQNKKNNV4EQD54IDV7MP3OCMUL5KAZB4O6QA/__grp___rabit2_tile32_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/LCEGNPKSZMZKHORXGQNKKNNV4EQD54IDV7MP3OCMUL5KAZB4O6QA/_rabit2_tile32_reduce_partials_kernel.cubin",
+        "/root/g2-triton-cache/LCEGNPKSZMZKHORXGQNKKNNV4EQD54IDV7MP3OCMUL5KAZB4O6QA/_rabit2_tile32_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/LCEGNPKSZMZKHORXGQNKKNNV4EQD54IDV7MP3OCMUL5KAZB4O6QA/_rabit2_tile32_reduce_partials_kernel.llir",
+        "/root/g2-triton-cache/LCEGNPKSZMZKHORXGQNKKNNV4EQD54IDV7MP3OCMUL5KAZB4O6QA/_rabit2_tile32_reduce_partials_kernel.ptx",
+        "/root/g2-triton-cache/LCEGNPKSZMZKHORXGQNKKNNV4EQD54IDV7MP3OCMUL5KAZB4O6QA/_rabit2_tile32_reduce_partials_kernel.source",
+        "/root/g2-triton-cache/LCEGNPKSZMZKHORXGQNKKNNV4EQD54IDV7MP3OCMUL5KAZB4O6QA/_rabit2_tile32_reduce_partials_kernel.ttgir",
+        "/root/g2-triton-cache/LCEGNPKSZMZKHORXGQNKKNNV4EQD54IDV7MP3OCMUL5KAZB4O6QA/_rabit2_tile32_reduce_partials_kernel.ttir",
+        "/root/g2-triton-cache/LMNMUZB4AXVJXETVADM3ZEJA5DYMCV772OPONST6RKEFLTWD3E3A/__grp___rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/LMNMUZB4AXVJXETVADM3ZEJA5DYMCV772OPONST6RKEFLTWD3E3A/_rabit2_stage4b1_exactmeta_tail_partial_kernel.cubin",
+        "/root/g2-triton-cache/LMNMUZB4AXVJXETVADM3ZEJA5DYMCV772OPONST6RKEFLTWD3E3A/_rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/LMNMUZB4AXVJXETVADM3ZEJA5DYMCV772OPONST6RKEFLTWD3E3A/_rabit2_stage4b1_exactmeta_tail_partial_kernel.llir",
+        "/root/g2-triton-cache/LMNMUZB4AXVJXETVADM3ZEJA5DYMCV772OPONST6RKEFLTWD3E3A/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ptx",
+        "/root/g2-triton-cache/LMNMUZB4AXVJXETVADM3ZEJA5DYMCV772OPONST6RKEFLTWD3E3A/_rabit2_stage4b1_exactmeta_tail_partial_kernel.source",
+        "/root/g2-triton-cache/LMNMUZB4AXVJXETVADM3ZEJA5DYMCV772OPONST6RKEFLTWD3E3A/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttgir",
+        "/root/g2-triton-cache/LMNMUZB4AXVJXETVADM3ZEJA5DYMCV772OPONST6RKEFLTWD3E3A/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttir",
+        "/root/g2-triton-cache/LN7AMVR2U3YNG4VQNZF6AL5O74FNGBMJQK2VZ2VWBLABVHGIZ2BA/__grp___rabit2_shared_decode_closed_page_partial_kernel.json",
+        "/root/g2-triton-cache/LN7AMVR2U3YNG4VQNZF6AL5O74FNGBMJQK2VZ2VWBLABVHGIZ2BA/_rabit2_shared_decode_closed_page_partial_kernel.cubin",
+        "/root/g2-triton-cache/LN7AMVR2U3YNG4VQNZF6AL5O74FNGBMJQK2VZ2VWBLABVHGIZ2BA/_rabit2_shared_decode_closed_page_partial_kernel.json",
+        "/root/g2-triton-cache/LN7AMVR2U3YNG4VQNZF6AL5O74FNGBMJQK2VZ2VWBLABVHGIZ2BA/_rabit2_shared_decode_closed_page_partial_kernel.llir",
+        "/root/g2-triton-cache/LN7AMVR2U3YNG4VQNZF6AL5O74FNGBMJQK2VZ2VWBLABVHGIZ2BA/_rabit2_shared_decode_closed_page_partial_kernel.ptx",
+        "/root/g2-triton-cache/LN7AMVR2U3YNG4VQNZF6AL5O74FNGBMJQK2VZ2VWBLABVHGIZ2BA/_rabit2_shared_decode_closed_page_partial_kernel.source",
+        "/root/g2-triton-cache/LN7AMVR2U3YNG4VQNZF6AL5O74FNGBMJQK2VZ2VWBLABVHGIZ2BA/_rabit2_shared_decode_closed_page_partial_kernel.ttgir",
+        "/root/g2-triton-cache/LN7AMVR2U3YNG4VQNZF6AL5O74FNGBMJQK2VZ2VWBLABVHGIZ2BA/_rabit2_shared_decode_closed_page_partial_kernel.ttir",
+        "/root/g2-triton-cache/LV4AIGP5KQWEKDIFDUQLXLIBVDUXAV3SERAVMHSUEKWBQEXVRYOA/__grp___rabit2_tail_partial_kernel.json",
+        "/root/g2-triton-cache/LV4AIGP5KQWEKDIFDUQLXLIBVDUXAV3SERAVMHSUEKWBQEXVRYOA/_rabit2_tail_partial_kernel.cubin",
+        "/root/g2-triton-cache/LV4AIGP5KQWEKDIFDUQLXLIBVDUXAV3SERAVMHSUEKWBQEXVRYOA/_rabit2_tail_partial_kernel.json",
+        "/root/g2-triton-cache/LV4AIGP5KQWEKDIFDUQLXLIBVDUXAV3SERAVMHSUEKWBQEXVRYOA/_rabit2_tail_partial_kernel.llir",
+        "/root/g2-triton-cache/LV4AIGP5KQWEKDIFDUQLXLIBVDUXAV3SERAVMHSUEKWBQEXVRYOA/_rabit2_tail_partial_kernel.ptx",
+        "/root/g2-triton-cache/LV4AIGP5KQWEKDIFDUQLXLIBVDUXAV3SERAVMHSUEKWBQEXVRYOA/_rabit2_tail_partial_kernel.source",
+        "/root/g2-triton-cache/LV4AIGP5KQWEKDIFDUQLXLIBVDUXAV3SERAVMHSUEKWBQEXVRYOA/_rabit2_tail_partial_kernel.ttgir",
+        "/root/g2-triton-cache/LV4AIGP5KQWEKDIFDUQLXLIBVDUXAV3SERAVMHSUEKWBQEXVRYOA/_rabit2_tail_partial_kernel.ttir",
+        "/root/g2-triton-cache/LVK6FFDBZEBMQTE7GCIP7I3PJNC43IXGS52FM3QIB7UEEWPYHVZQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/LX45SA4A23IRD7RYFGNW3U5WENYCXNDKNQPTE34EIQUQPWCJURMQ/__grp___rabit2_final_v2_age_kernel.json",
+        "/root/g2-triton-cache/LX45SA4A23IRD7RYFGNW3U5WENYCXNDKNQPTE34EIQUQPWCJURMQ/_rabit2_final_v2_age_kernel.cubin",
+        "/root/g2-triton-cache/LX45SA4A23IRD7RYFGNW3U5WENYCXNDKNQPTE34EIQUQPWCJURMQ/_rabit2_final_v2_age_kernel.json",
+        "/root/g2-triton-cache/LX45SA4A23IRD7RYFGNW3U5WENYCXNDKNQPTE34EIQUQPWCJURMQ/_rabit2_final_v2_age_kernel.llir",
+        "/root/g2-triton-cache/LX45SA4A23IRD7RYFGNW3U5WENYCXNDKNQPTE34EIQUQPWCJURMQ/_rabit2_final_v2_age_kernel.ptx",
+        "/root/g2-triton-cache/LX45SA4A23IRD7RYFGNW3U5WENYCXNDKNQPTE34EIQUQPWCJURMQ/_rabit2_final_v2_age_kernel.source",
+        "/root/g2-triton-cache/LX45SA4A23IRD7RYFGNW3U5WENYCXNDKNQPTE34EIQUQPWCJURMQ/_rabit2_final_v2_age_kernel.ttgir",
+        "/root/g2-triton-cache/LX45SA4A23IRD7RYFGNW3U5WENYCXNDKNQPTE34EIQUQPWCJURMQ/_rabit2_final_v2_age_kernel.ttir",
+        "/root/g2-triton-cache/MAPRVAG3EUUD567GG2RLTTU3AYDKQBIAJQQF3TDZY5TXV3HGW2LA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/MGJC4P2DXXDOCUZG7D2L75NSA5MB3BOURKAORB4WXASXJPHHE3WQ/__grp___combine_sampled_and_draft_tokens_kernel.json",
+        "/root/g2-triton-cache/MGJC4P2DXXDOCUZG7D2L75NSA5MB3BOURKAORB4WXASXJPHHE3WQ/_combine_sampled_and_draft_tokens_kernel.cubin",
+        "/root/g2-triton-cache/MGJC4P2DXXDOCUZG7D2L75NSA5MB3BOURKAORB4WXASXJPHHE3WQ/_combine_sampled_and_draft_tokens_kernel.json",
+        "/root/g2-triton-cache/MGJC4P2DXXDOCUZG7D2L75NSA5MB3BOURKAORB4WXASXJPHHE3WQ/_combine_sampled_and_draft_tokens_kernel.llir",
+        "/root/g2-triton-cache/MGJC4P2DXXDOCUZG7D2L75NSA5MB3BOURKAORB4WXASXJPHHE3WQ/_combine_sampled_and_draft_tokens_kernel.ptx",
+        "/root/g2-triton-cache/MGJC4P2DXXDOCUZG7D2L75NSA5MB3BOURKAORB4WXASXJPHHE3WQ/_combine_sampled_and_draft_tokens_kernel.source",
+        "/root/g2-triton-cache/MGJC4P2DXXDOCUZG7D2L75NSA5MB3BOURKAORB4WXASXJPHHE3WQ/_combine_sampled_and_draft_tokens_kernel.ttgir",
+        "/root/g2-triton-cache/MGJC4P2DXXDOCUZG7D2L75NSA5MB3BOURKAORB4WXASXJPHHE3WQ/_combine_sampled_and_draft_tokens_kernel.ttir",
+        "/root/g2-triton-cache/MQU2N2TYD7R3TFUKU4SV2VWN2C66BLIAOJYBM66DDCFLITA2ZTYA/__grp___post_update_kernel.json",
+        "/root/g2-triton-cache/MQU2N2TYD7R3TFUKU4SV2VWN2C66BLIAOJYBM66DDCFLITA2ZTYA/_post_update_kernel.cubin",
+        "/root/g2-triton-cache/MQU2N2TYD7R3TFUKU4SV2VWN2C66BLIAOJYBM66DDCFLITA2ZTYA/_post_update_kernel.json",
+        "/root/g2-triton-cache/MQU2N2TYD7R3TFUKU4SV2VWN2C66BLIAOJYBM66DDCFLITA2ZTYA/_post_update_kernel.llir",
+        "/root/g2-triton-cache/MQU2N2TYD7R3TFUKU4SV2VWN2C66BLIAOJYBM66DDCFLITA2ZTYA/_post_update_kernel.ptx",
+        "/root/g2-triton-cache/MQU2N2TYD7R3TFUKU4SV2VWN2C66BLIAOJYBM66DDCFLITA2ZTYA/_post_update_kernel.source",
+        "/root/g2-triton-cache/MQU2N2TYD7R3TFUKU4SV2VWN2C66BLIAOJYBM66DDCFLITA2ZTYA/_post_update_kernel.ttgir",
+        "/root/g2-triton-cache/MQU2N2TYD7R3TFUKU4SV2VWN2C66BLIAOJYBM66DDCFLITA2ZTYA/_post_update_kernel.ttir",
+        "/root/g2-triton-cache/MSLE3HDCGVUA42ZI2OWX42QQBTTVGQXAIY6PT6LIPOHTR7NNCNMQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/NUACMDUSB3XFDN4US3EI2ZS3DD4E5HN5W3F6B77INPQEZGR3IQUQ/__grp___penalties_kernel.json",
+        "/root/g2-triton-cache/NUACMDUSB3XFDN4US3EI2ZS3DD4E5HN5W3F6B77INPQEZGR3IQUQ/_penalties_kernel.cubin",
+        "/root/g2-triton-cache/NUACMDUSB3XFDN4US3EI2ZS3DD4E5HN5W3F6B77INPQEZGR3IQUQ/_penalties_kernel.json",
+        "/root/g2-triton-cache/NUACMDUSB3XFDN4US3EI2ZS3DD4E5HN5W3F6B77INPQEZGR3IQUQ/_penalties_kernel.llir",
+        "/root/g2-triton-cache/NUACMDUSB3XFDN4US3EI2ZS3DD4E5HN5W3F6B77INPQEZGR3IQUQ/_penalties_kernel.ptx",
+        "/root/g2-triton-cache/NUACMDUSB3XFDN4US3EI2ZS3DD4E5HN5W3F6B77INPQEZGR3IQUQ/_penalties_kernel.source",
+        "/root/g2-triton-cache/NUACMDUSB3XFDN4US3EI2ZS3DD4E5HN5W3F6B77INPQEZGR3IQUQ/_penalties_kernel.ttgir",
+        "/root/g2-triton-cache/NUACMDUSB3XFDN4US3EI2ZS3DD4E5HN5W3F6B77INPQEZGR3IQUQ/_penalties_kernel.ttir",
+        "/root/g2-triton-cache/O2TZIBT4QXOB2FXS4CGIOUOW2Q3QQHO2EZZKHZBNG4NQ4GO2D3EQ/__grp___bias_kernel.json",
+        "/root/g2-triton-cache/O2TZIBT4QXOB2FXS4CGIOUOW2Q3QQHO2EZZKHZBNG4NQ4GO2D3EQ/_bias_kernel.cubin",
+        "/root/g2-triton-cache/O2TZIBT4QXOB2FXS4CGIOUOW2Q3QQHO2EZZKHZBNG4NQ4GO2D3EQ/_bias_kernel.json",
+        "/root/g2-triton-cache/O2TZIBT4QXOB2FXS4CGIOUOW2Q3QQHO2EZZKHZBNG4NQ4GO2D3EQ/_bias_kernel.llir",
+        "/root/g2-triton-cache/O2TZIBT4QXOB2FXS4CGIOUOW2Q3QQHO2EZZKHZBNG4NQ4GO2D3EQ/_bias_kernel.ptx",
+        "/root/g2-triton-cache/O2TZIBT4QXOB2FXS4CGIOUOW2Q3QQHO2EZZKHZBNG4NQ4GO2D3EQ/_bias_kernel.source",
+        "/root/g2-triton-cache/O2TZIBT4QXOB2FXS4CGIOUOW2Q3QQHO2EZZKHZBNG4NQ4GO2D3EQ/_bias_kernel.ttgir",
+        "/root/g2-triton-cache/O2TZIBT4QXOB2FXS4CGIOUOW2Q3QQHO2EZZKHZBNG4NQ4GO2D3EQ/_bias_kernel.ttir",
+        "/root/g2-triton-cache/O3K5LVSGCDVBZAVF3V5F3Q737DMJTAKOYXQ34RHSHOCDGNOTFJQA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/ODH7ZEVMMHONX64OJCGRP7MFXHMC7OQLHUV3AQG5GWLL2IA4B2PQ/__grp___prompt_logprobs_token_ids_kernel.json",
+        "/root/g2-triton-cache/ODH7ZEVMMHONX64OJCGRP7MFXHMC7OQLHUV3AQG5GWLL2IA4B2PQ/_prompt_logprobs_token_ids_kernel.cubin",
+        "/root/g2-triton-cache/ODH7ZEVMMHONX64OJCGRP7MFXHMC7OQLHUV3AQG5GWLL2IA4B2PQ/_prompt_logprobs_token_ids_kernel.json",
+        "/root/g2-triton-cache/ODH7ZEVMMHONX64OJCGRP7MFXHMC7OQLHUV3AQG5GWLL2IA4B2PQ/_prompt_logprobs_token_ids_kernel.llir",
+        "/root/g2-triton-cache/ODH7ZEVMMHONX64OJCGRP7MFXHMC7OQLHUV3AQG5GWLL2IA4B2PQ/_prompt_logprobs_token_ids_kernel.ptx",
+        "/root/g2-triton-cache/ODH7ZEVMMHONX64OJCGRP7MFXHMC7OQLHUV3AQG5GWLL2IA4B2PQ/_prompt_logprobs_token_ids_kernel.source",
+        "/root/g2-triton-cache/ODH7ZEVMMHONX64OJCGRP7MFXHMC7OQLHUV3AQG5GWLL2IA4B2PQ/_prompt_logprobs_token_ids_kernel.ttgir",
+        "/root/g2-triton-cache/ODH7ZEVMMHONX64OJCGRP7MFXHMC7OQLHUV3AQG5GWLL2IA4B2PQ/_prompt_logprobs_token_ids_kernel.ttir",
+        "/root/g2-triton-cache/OHNBD76FDQGLPHNSLP3YM4VELYSMZ7MYBWD6BYC54S6FP47NMIVQ/__grp___rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/OHNBD76FDQGLPHNSLP3YM4VELYSMZ7MYBWD6BYC54S6FP47NMIVQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.cubin",
+        "/root/g2-triton-cache/OHNBD76FDQGLPHNSLP3YM4VELYSMZ7MYBWD6BYC54S6FP47NMIVQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/OHNBD76FDQGLPHNSLP3YM4VELYSMZ7MYBWD6BYC54S6FP47NMIVQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.llir",
+        "/root/g2-triton-cache/OHNBD76FDQGLPHNSLP3YM4VELYSMZ7MYBWD6BYC54S6FP47NMIVQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ptx",
+        "/root/g2-triton-cache/OHNBD76FDQGLPHNSLP3YM4VELYSMZ7MYBWD6BYC54S6FP47NMIVQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.source",
+        "/root/g2-triton-cache/OHNBD76FDQGLPHNSLP3YM4VELYSMZ7MYBWD6BYC54S6FP47NMIVQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttgir",
+        "/root/g2-triton-cache/OHNBD76FDQGLPHNSLP3YM4VELYSMZ7MYBWD6BYC54S6FP47NMIVQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttir",
+        "/root/g2-triton-cache/OPAAILCYIWSCF6MVVGBZIKGJOIEI3MIHRTX7LZJQSCERR2PVW25A/__grp___rabit2_final_v2_age_kernel.json",
+        "/root/g2-triton-cache/OPAAILCYIWSCF6MVVGBZIKGJOIEI3MIHRTX7LZJQSCERR2PVW25A/_rabit2_final_v2_age_kernel.cubin",
+        "/root/g2-triton-cache/OPAAILCYIWSCF6MVVGBZIKGJOIEI3MIHRTX7LZJQSCERR2PVW25A/_rabit2_final_v2_age_kernel.json",
+        "/root/g2-triton-cache/OPAAILCYIWSCF6MVVGBZIKGJOIEI3MIHRTX7LZJQSCERR2PVW25A/_rabit2_final_v2_age_kernel.llir",
+        "/root/g2-triton-cache/OPAAILCYIWSCF6MVVGBZIKGJOIEI3MIHRTX7LZJQSCERR2PVW25A/_rabit2_final_v2_age_kernel.ptx",
+        "/root/g2-triton-cache/OPAAILCYIWSCF6MVVGBZIKGJOIEI3MIHRTX7LZJQSCERR2PVW25A/_rabit2_final_v2_age_kernel.source",
+        "/root/g2-triton-cache/OPAAILCYIWSCF6MVVGBZIKGJOIEI3MIHRTX7LZJQSCERR2PVW25A/_rabit2_final_v2_age_kernel.ttgir",
+        "/root/g2-triton-cache/OPAAILCYIWSCF6MVVGBZIKGJOIEI3MIHRTX7LZJQSCERR2PVW25A/_rabit2_final_v2_age_kernel.ttir",
+        "/root/g2-triton-cache/OQQHNVXP7KYXA2YVAUHPOMTOZQ57DQ2VUIEJJ7BYIDAMHJCGBIXA/__grp___bincount_kernel.json",
+        "/root/g2-triton-cache/OQQHNVXP7KYXA2YVAUHPOMTOZQ57DQ2VUIEJJ7BYIDAMHJCGBIXA/_bincount_kernel.cubin",
+        "/root/g2-triton-cache/OQQHNVXP7KYXA2YVAUHPOMTOZQ57DQ2VUIEJJ7BYIDAMHJCGBIXA/_bincount_kernel.json",
+        "/root/g2-triton-cache/OQQHNVXP7KYXA2YVAUHPOMTOZQ57DQ2VUIEJJ7BYIDAMHJCGBIXA/_bincount_kernel.llir",
+        "/root/g2-triton-cache/OQQHNVXP7KYXA2YVAUHPOMTOZQ57DQ2VUIEJJ7BYIDAMHJCGBIXA/_bincount_kernel.ptx",
+        "/root/g2-triton-cache/OQQHNVXP7KYXA2YVAUHPOMTOZQ57DQ2VUIEJJ7BYIDAMHJCGBIXA/_bincount_kernel.source",
+        "/root/g2-triton-cache/OQQHNVXP7KYXA2YVAUHPOMTOZQ57DQ2VUIEJJ7BYIDAMHJCGBIXA/_bincount_kernel.ttgir",
+        "/root/g2-triton-cache/OQQHNVXP7KYXA2YVAUHPOMTOZQ57DQ2VUIEJJ7BYIDAMHJCGBIXA/_bincount_kernel.ttir",
+        "/root/g2-triton-cache/P2UNR2HTUI26LPNET6B7TJMCEVDQTI6X32SJ2V7ERZYG3VKFZU7A/__grp___rabit2_tail_partial_kernel.json",
+        "/root/g2-triton-cache/P2UNR2HTUI26LPNET6B7TJMCEVDQTI6X32SJ2V7ERZYG3VKFZU7A/_rabit2_tail_partial_kernel.cubin",
+        "/root/g2-triton-cache/P2UNR2HTUI26LPNET6B7TJMCEVDQTI6X32SJ2V7ERZYG3VKFZU7A/_rabit2_tail_partial_kernel.json",
+        "/root/g2-triton-cache/P2UNR2HTUI26LPNET6B7TJMCEVDQTI6X32SJ2V7ERZYG3VKFZU7A/_rabit2_tail_partial_kernel.llir",
+        "/root/g2-triton-cache/P2UNR2HTUI26LPNET6B7TJMCEVDQTI6X32SJ2V7ERZYG3VKFZU7A/_rabit2_tail_partial_kernel.ptx",
+        "/root/g2-triton-cache/P2UNR2HTUI26LPNET6B7TJMCEVDQTI6X32SJ2V7ERZYG3VKFZU7A/_rabit2_tail_partial_kernel.source",
+        "/root/g2-triton-cache/P2UNR2HTUI26LPNET6B7TJMCEVDQTI6X32SJ2V7ERZYG3VKFZU7A/_rabit2_tail_partial_kernel.ttgir",
+        "/root/g2-triton-cache/P2UNR2HTUI26LPNET6B7TJMCEVDQTI6X32SJ2V7ERZYG3VKFZU7A/_rabit2_tail_partial_kernel.ttir",
+        "/root/g2-triton-cache/PF7V3EAZHEQNHXAIPGQKCMNDTSRAMXPX2YSFWH3CFZLZQ2XM6E4Q/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/PM66CMTC6CV433IWADYSDOHOYBZKGZUBGCHU6FPIXE3BQAMROTYA/__grp___apply_write_kernel.json",
+        "/root/g2-triton-cache/PM66CMTC6CV433IWADYSDOHOYBZKGZUBGCHU6FPIXE3BQAMROTYA/_apply_write_kernel.cubin",
+        "/root/g2-triton-cache/PM66CMTC6CV433IWADYSDOHOYBZKGZUBGCHU6FPIXE3BQAMROTYA/_apply_write_kernel.json",
+        "/root/g2-triton-cache/PM66CMTC6CV433IWADYSDOHOYBZKGZUBGCHU6FPIXE3BQAMROTYA/_apply_write_kernel.llir",
+        "/root/g2-triton-cache/PM66CMTC6CV433IWADYSDOHOYBZKGZUBGCHU6FPIXE3BQAMROTYA/_apply_write_kernel.ptx",
+        "/root/g2-triton-cache/PM66CMTC6CV433IWADYSDOHOYBZKGZUBGCHU6FPIXE3BQAMROTYA/_apply_write_kernel.source",
+        "/root/g2-triton-cache/PM66CMTC6CV433IWADYSDOHOYBZKGZUBGCHU6FPIXE3BQAMROTYA/_apply_write_kernel.ttgir",
+        "/root/g2-triton-cache/PM66CMTC6CV433IWADYSDOHOYBZKGZUBGCHU6FPIXE3BQAMROTYA/_apply_write_kernel.ttir",
+        "/root/g2-triton-cache/PRAW7PX4HTNADVIU4LF7S6GNBUKAXKY6SLRMIMQ7IR6RTDNPWCZA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/PWIUW4N6G235JKPX2XAJFD3SATBIYZAUT765BPWSUBZIO7KMQYNQ/__grp___topk_log_softmax_kernel.json",
+        "/root/g2-triton-cache/PWIUW4N6G235JKPX2XAJFD3SATBIYZAUT765BPWSUBZIO7KMQYNQ/_topk_log_softmax_kernel.cubin",
+        "/root/g2-triton-cache/PWIUW4N6G235JKPX2XAJFD3SATBIYZAUT765BPWSUBZIO7KMQYNQ/_topk_log_softmax_kernel.json",
+        "/root/g2-triton-cache/PWIUW4N6G235JKPX2XAJFD3SATBIYZAUT765BPWSUBZIO7KMQYNQ/_topk_log_softmax_kernel.llir",
+        "/root/g2-triton-cache/PWIUW4N6G235JKPX2XAJFD3SATBIYZAUT765BPWSUBZIO7KMQYNQ/_topk_log_softmax_kernel.ptx",
+        "/root/g2-triton-cache/PWIUW4N6G235JKPX2XAJFD3SATBIYZAUT765BPWSUBZIO7KMQYNQ/_topk_log_softmax_kernel.source",
+        "/root/g2-triton-cache/PWIUW4N6G235JKPX2XAJFD3SATBIYZAUT765BPWSUBZIO7KMQYNQ/_topk_log_softmax_kernel.ttgir",
+        "/root/g2-triton-cache/PWIUW4N6G235JKPX2XAJFD3SATBIYZAUT765BPWSUBZIO7KMQYNQ/_topk_log_softmax_kernel.ttir",
+        "/root/g2-triton-cache/PY4B5V6UROKKJCGJLRTO2BTJWC67B3JLMOUMK6JTDXRFMJTKL3RQ/__grp___rabit2_final_shift_recent_kernel.json",
+        "/root/g2-triton-cache/PY4B5V6UROKKJCGJLRTO2BTJWC67B3JLMOUMK6JTDXRFMJTKL3RQ/_rabit2_final_shift_recent_kernel.cubin",
+        "/root/g2-triton-cache/PY4B5V6UROKKJCGJLRTO2BTJWC67B3JLMOUMK6JTDXRFMJTKL3RQ/_rabit2_final_shift_recent_kernel.json",
+        "/root/g2-triton-cache/PY4B5V6UROKKJCGJLRTO2BTJWC67B3JLMOUMK6JTDXRFMJTKL3RQ/_rabit2_final_shift_recent_kernel.llir",
+        "/root/g2-triton-cache/PY4B5V6UROKKJCGJLRTO2BTJWC67B3JLMOUMK6JTDXRFMJTKL3RQ/_rabit2_final_shift_recent_kernel.ptx",
+        "/root/g2-triton-cache/PY4B5V6UROKKJCGJLRTO2BTJWC67B3JLMOUMK6JTDXRFMJTKL3RQ/_rabit2_final_shift_recent_kernel.source",
+        "/root/g2-triton-cache/PY4B5V6UROKKJCGJLRTO2BTJWC67B3JLMOUMK6JTDXRFMJTKL3RQ/_rabit2_final_shift_recent_kernel.ttgir",
+        "/root/g2-triton-cache/PY4B5V6UROKKJCGJLRTO2BTJWC67B3JLMOUMK6JTDXRFMJTKL3RQ/_rabit2_final_shift_recent_kernel.ttir",
+        "/root/g2-triton-cache/PZ5JOAW4EM2B7NQFJ2X3TVXQUDGW7E5TXWXNQTTVUPJD6LLANFFQ/__grp___ranks_kernel.json",
+        "/root/g2-triton-cache/PZ5JOAW4EM2B7NQFJ2X3TVXQUDGW7E5TXWXNQTTVUPJD6LLANFFQ/_ranks_kernel.cubin",
+        "/root/g2-triton-cache/PZ5JOAW4EM2B7NQFJ2X3TVXQUDGW7E5TXWXNQTTVUPJD6LLANFFQ/_ranks_kernel.json",
+        "/root/g2-triton-cache/PZ5JOAW4EM2B7NQFJ2X3TVXQUDGW7E5TXWXNQTTVUPJD6LLANFFQ/_ranks_kernel.llir",
+        "/root/g2-triton-cache/PZ5JOAW4EM2B7NQFJ2X3TVXQUDGW7E5TXWXNQTTVUPJD6LLANFFQ/_ranks_kernel.ptx",
+        "/root/g2-triton-cache/PZ5JOAW4EM2B7NQFJ2X3TVXQUDGW7E5TXWXNQTTVUPJD6LLANFFQ/_ranks_kernel.source",
+        "/root/g2-triton-cache/PZ5JOAW4EM2B7NQFJ2X3TVXQUDGW7E5TXWXNQTTVUPJD6LLANFFQ/_ranks_kernel.ttgir",
+        "/root/g2-triton-cache/PZ5JOAW4EM2B7NQFJ2X3TVXQUDGW7E5TXWXNQTTVUPJD6LLANFFQ/_ranks_kernel.ttir",
+        "/root/g2-triton-cache/Q5LMJZ6YP7UGV2G3D7SC7WHMPRI5P555RFFGZF5PSFGUOYOEIHCQ/__grp___gather_block_tables_kernel.json",
+        "/root/g2-triton-cache/Q5LMJZ6YP7UGV2G3D7SC7WHMPRI5P555RFFGZF5PSFGUOYOEIHCQ/_gather_block_tables_kernel.cubin",
+        "/root/g2-triton-cache/Q5LMJZ6YP7UGV2G3D7SC7WHMPRI5P555RFFGZF5PSFGUOYOEIHCQ/_gather_block_tables_kernel.json",
+        "/root/g2-triton-cache/Q5LMJZ6YP7UGV2G3D7SC7WHMPRI5P555RFFGZF5PSFGUOYOEIHCQ/_gather_block_tables_kernel.llir",
+        "/root/g2-triton-cache/Q5LMJZ6YP7UGV2G3D7SC7WHMPRI5P555RFFGZF5PSFGUOYOEIHCQ/_gather_block_tables_kernel.ptx",
+        "/root/g2-triton-cache/Q5LMJZ6YP7UGV2G3D7SC7WHMPRI5P555RFFGZF5PSFGUOYOEIHCQ/_gather_block_tables_kernel.source",
+        "/root/g2-triton-cache/Q5LMJZ6YP7UGV2G3D7SC7WHMPRI5P555RFFGZF5PSFGUOYOEIHCQ/_gather_block_tables_kernel.ttgir",
+        "/root/g2-triton-cache/Q5LMJZ6YP7UGV2G3D7SC7WHMPRI5P555RFFGZF5PSFGUOYOEIHCQ/_gather_block_tables_kernel.ttir",
+        "/root/g2-triton-cache/QR4L7QPBRUCZ4X2WQXPHR4A7NH23FHWGQ2PJXWDQOFAXVTEX7WGQ/__grp___rabit2_tile32_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/QR4L7QPBRUCZ4X2WQXPHR4A7NH23FHWGQ2PJXWDQOFAXVTEX7WGQ/_rabit2_tile32_reduce_partials_kernel.cubin",
+        "/root/g2-triton-cache/QR4L7QPBRUCZ4X2WQXPHR4A7NH23FHWGQ2PJXWDQOFAXVTEX7WGQ/_rabit2_tile32_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/QR4L7QPBRUCZ4X2WQXPHR4A7NH23FHWGQ2PJXWDQOFAXVTEX7WGQ/_rabit2_tile32_reduce_partials_kernel.llir",
+        "/root/g2-triton-cache/QR4L7QPBRUCZ4X2WQXPHR4A7NH23FHWGQ2PJXWDQOFAXVTEX7WGQ/_rabit2_tile32_reduce_partials_kernel.ptx",
+        "/root/g2-triton-cache/QR4L7QPBRUCZ4X2WQXPHR4A7NH23FHWGQ2PJXWDQOFAXVTEX7WGQ/_rabit2_tile32_reduce_partials_kernel.source",
+        "/root/g2-triton-cache/QR4L7QPBRUCZ4X2WQXPHR4A7NH23FHWGQ2PJXWDQOFAXVTEX7WGQ/_rabit2_tile32_reduce_partials_kernel.ttgir",
+        "/root/g2-triton-cache/QR4L7QPBRUCZ4X2WQXPHR4A7NH23FHWGQ2PJXWDQOFAXVTEX7WGQ/_rabit2_tile32_reduce_partials_kernel.ttir",
+        "/root/g2-triton-cache/QWDSDY2ZEENK6NUIEF5K3RZOKBEOS6H2O3T5GBEHSC2VLT7N2ITQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/R5ZTVML7BXFLA2OS6HO2BFRD4UYCFJIG5HWLBBGNHZF2KDVSUAJA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/REVYLPB6Z3CVFE73LFQ56SS66IMHNXUBU6WY764VY5EG6K6UD2XA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/SMVEINP6UIM6SVR3JNW3JIW7GN5VO2IULDNAUFBZFHCHTZGTS5MA/__grp___apply_write_kernel.json",
+        "/root/g2-triton-cache/SMVEINP6UIM6SVR3JNW3JIW7GN5VO2IULDNAUFBZFHCHTZGTS5MA/_apply_write_kernel.cubin",
+        "/root/g2-triton-cache/SMVEINP6UIM6SVR3JNW3JIW7GN5VO2IULDNAUFBZFHCHTZGTS5MA/_apply_write_kernel.json",
+        "/root/g2-triton-cache/SMVEINP6UIM6SVR3JNW3JIW7GN5VO2IULDNAUFBZFHCHTZGTS5MA/_apply_write_kernel.llir",
+        "/root/g2-triton-cache/SMVEINP6UIM6SVR3JNW3JIW7GN5VO2IULDNAUFBZFHCHTZGTS5MA/_apply_write_kernel.ptx",
+        "/root/g2-triton-cache/SMVEINP6UIM6SVR3JNW3JIW7GN5VO2IULDNAUFBZFHCHTZGTS5MA/_apply_write_kernel.source",
+        "/root/g2-triton-cache/SMVEINP6UIM6SVR3JNW3JIW7GN5VO2IULDNAUFBZFHCHTZGTS5MA/_apply_write_kernel.ttgir",
+        "/root/g2-triton-cache/SMVEINP6UIM6SVR3JNW3JIW7GN5VO2IULDNAUFBZFHCHTZGTS5MA/_apply_write_kernel.ttir",
+        "/root/g2-triton-cache/SSZ7W2RABUUCNDEYXFZI7CLHLGH4J6FISQCFHVLQVNDNN24BAE3A/__grp___rabit2_stage4d3_4_k_stats_codes_kernel.json",
+        "/root/g2-triton-cache/SSZ7W2RABUUCNDEYXFZI7CLHLGH4J6FISQCFHVLQVNDNN24BAE3A/_rabit2_stage4d3_4_k_stats_codes_kernel.cubin",
+        "/root/g2-triton-cache/SSZ7W2RABUUCNDEYXFZI7CLHLGH4J6FISQCFHVLQVNDNN24BAE3A/_rabit2_stage4d3_4_k_stats_codes_kernel.json",
+        "/root/g2-triton-cache/SSZ7W2RABUUCNDEYXFZI7CLHLGH4J6FISQCFHVLQVNDNN24BAE3A/_rabit2_stage4d3_4_k_stats_codes_kernel.llir",
+        "/root/g2-triton-cache/SSZ7W2RABUUCNDEYXFZI7CLHLGH4J6FISQCFHVLQVNDNN24BAE3A/_rabit2_stage4d3_4_k_stats_codes_kernel.ptx",
+        "/root/g2-triton-cache/SSZ7W2RABUUCNDEYXFZI7CLHLGH4J6FISQCFHVLQVNDNN24BAE3A/_rabit2_stage4d3_4_k_stats_codes_kernel.source",
+        "/root/g2-triton-cache/SSZ7W2RABUUCNDEYXFZI7CLHLGH4J6FISQCFHVLQVNDNN24BAE3A/_rabit2_stage4d3_4_k_stats_codes_kernel.ttgir",
+        "/root/g2-triton-cache/SSZ7W2RABUUCNDEYXFZI7CLHLGH4J6FISQCFHVLQVNDNN24BAE3A/_rabit2_stage4d3_4_k_stats_codes_kernel.ttir",
+        "/root/g2-triton-cache/T7OBDNNR5WHH2N3IYEBIZZYCTCU3UI7B6OPHOOTYH4VQDSGT4RVQ/__grp___min_p_kernel.json",
+        "/root/g2-triton-cache/T7OBDNNR5WHH2N3IYEBIZZYCTCU3UI7B6OPHOOTYH4VQDSGT4RVQ/_min_p_kernel.cubin",
+        "/root/g2-triton-cache/T7OBDNNR5WHH2N3IYEBIZZYCTCU3UI7B6OPHOOTYH4VQDSGT4RVQ/_min_p_kernel.json",
+        "/root/g2-triton-cache/T7OBDNNR5WHH2N3IYEBIZZYCTCU3UI7B6OPHOOTYH4VQDSGT4RVQ/_min_p_kernel.llir",
+        "/root/g2-triton-cache/T7OBDNNR5WHH2N3IYEBIZZYCTCU3UI7B6OPHOOTYH4VQDSGT4RVQ/_min_p_kernel.ptx",
+        "/root/g2-triton-cache/T7OBDNNR5WHH2N3IYEBIZZYCTCU3UI7B6OPHOOTYH4VQDSGT4RVQ/_min_p_kernel.source",
+        "/root/g2-triton-cache/T7OBDNNR5WHH2N3IYEBIZZYCTCU3UI7B6OPHOOTYH4VQDSGT4RVQ/_min_p_kernel.ttgir",
+        "/root/g2-triton-cache/T7OBDNNR5WHH2N3IYEBIZZYCTCU3UI7B6OPHOOTYH4VQDSGT4RVQ/_min_p_kernel.ttir",
+        "/root/g2-triton-cache/TJYXIUBI2BNKZQI3P4R7S6YWQMPV6GVD77CIBHW34YRDWNZRBQKA/__grp___prepare_pos_seq_lens_kernel.json",
+        "/root/g2-triton-cache/TJYXIUBI2BNKZQI3P4R7S6YWQMPV6GVD77CIBHW34YRDWNZRBQKA/_prepare_pos_seq_lens_kernel.cubin",
+        "/root/g2-triton-cache/TJYXIUBI2BNKZQI3P4R7S6YWQMPV6GVD77CIBHW34YRDWNZRBQKA/_prepare_pos_seq_lens_kernel.json",
+        "/root/g2-triton-cache/TJYXIUBI2BNKZQI3P4R7S6YWQMPV6GVD77CIBHW34YRDWNZRBQKA/_prepare_pos_seq_lens_kernel.llir",
+        "/root/g2-triton-cache/TJYXIUBI2BNKZQI3P4R7S6YWQMPV6GVD77CIBHW34YRDWNZRBQKA/_prepare_pos_seq_lens_kernel.ptx",
+        "/root/g2-triton-cache/TJYXIUBI2BNKZQI3P4R7S6YWQMPV6GVD77CIBHW34YRDWNZRBQKA/_prepare_pos_seq_lens_kernel.source",
+        "/root/g2-triton-cache/TJYXIUBI2BNKZQI3P4R7S6YWQMPV6GVD77CIBHW34YRDWNZRBQKA/_prepare_pos_seq_lens_kernel.ttgir",
+        "/root/g2-triton-cache/TJYXIUBI2BNKZQI3P4R7S6YWQMPV6GVD77CIBHW34YRDWNZRBQKA/_prepare_pos_seq_lens_kernel.ttir",
+        "/root/g2-triton-cache/TZV7BMKSE2PKLXTFAS3YT6HH33M3UHAINCYXZBIFST2PE3JPF4VA/__grp___bad_words_kernel.json",
+        "/root/g2-triton-cache/TZV7BMKSE2PKLXTFAS3YT6HH33M3UHAINCYXZBIFST2PE3JPF4VA/_bad_words_kernel.cubin",
+        "/root/g2-triton-cache/TZV7BMKSE2PKLXTFAS3YT6HH33M3UHAINCYXZBIFST2PE3JPF4VA/_bad_words_kernel.json",
+        "/root/g2-triton-cache/TZV7BMKSE2PKLXTFAS3YT6HH33M3UHAINCYXZBIFST2PE3JPF4VA/_bad_words_kernel.llir",
+        "/root/g2-triton-cache/TZV7BMKSE2PKLXTFAS3YT6HH33M3UHAINCYXZBIFST2PE3JPF4VA/_bad_words_kernel.ptx",
+        "/root/g2-triton-cache/TZV7BMKSE2PKLXTFAS3YT6HH33M3UHAINCYXZBIFST2PE3JPF4VA/_bad_words_kernel.source",
+        "/root/g2-triton-cache/TZV7BMKSE2PKLXTFAS3YT6HH33M3UHAINCYXZBIFST2PE3JPF4VA/_bad_words_kernel.ttgir",
+        "/root/g2-triton-cache/TZV7BMKSE2PKLXTFAS3YT6HH33M3UHAINCYXZBIFST2PE3JPF4VA/_bad_words_kernel.ttir",
+        "/root/g2-triton-cache/USWG6QBMODAAC5ZKJJVNYFUZPZKMR26OIR32QZZWZ27EEEGLWTOQ/__grp___rabit2_stage4d3_4_k_stats_codes_kernel.json",
+        "/root/g2-triton-cache/USWG6QBMODAAC5ZKJJVNYFUZPZKMR26OIR32QZZWZ27EEEGLWTOQ/_rabit2_stage4d3_4_k_stats_codes_kernel.cubin",
+        "/root/g2-triton-cache/USWG6QBMODAAC5ZKJJVNYFUZPZKMR26OIR32QZZWZ27EEEGLWTOQ/_rabit2_stage4d3_4_k_stats_codes_kernel.json",
+        "/root/g2-triton-cache/USWG6QBMODAAC5ZKJJVNYFUZPZKMR26OIR32QZZWZ27EEEGLWTOQ/_rabit2_stage4d3_4_k_stats_codes_kernel.llir",
+        "/root/g2-triton-cache/USWG6QBMODAAC5ZKJJVNYFUZPZKMR26OIR32QZZWZ27EEEGLWTOQ/_rabit2_stage4d3_4_k_stats_codes_kernel.ptx",
+        "/root/g2-triton-cache/USWG6QBMODAAC5ZKJJVNYFUZPZKMR26OIR32QZZWZ27EEEGLWTOQ/_rabit2_stage4d3_4_k_stats_codes_kernel.source",
+        "/root/g2-triton-cache/USWG6QBMODAAC5ZKJJVNYFUZPZKMR26OIR32QZZWZ27EEEGLWTOQ/_rabit2_stage4d3_4_k_stats_codes_kernel.ttgir",
+        "/root/g2-triton-cache/USWG6QBMODAAC5ZKJJVNYFUZPZKMR26OIR32QZZWZ27EEEGLWTOQ/_rabit2_stage4d3_4_k_stats_codes_kernel.ttir",
+        "/root/g2-triton-cache/VYVLNSIDR5QXN53DHKGJ7C5BPR3MXHIJOGE5ECFPOLOHH2DBDHZQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/W4BNJ24NY2GIT4UXR5P7QDQP44V6QNRNJKJPNX2RUTJKXE3E5TDA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/WKGLWXBTDOAOIKELIBBQMAYHSLECQZTLMGYKM2FNNJL5JCEHU7FA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/WP26FJB6KUE3CJX4VAXO2W6Y6ZQM3XBGXZCEZHPBZXNKFDHZ2LWQ/__grp___rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/WP26FJB6KUE3CJX4VAXO2W6Y6ZQM3XBGXZCEZHPBZXNKFDHZ2LWQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.cubin",
+        "/root/g2-triton-cache/WP26FJB6KUE3CJX4VAXO2W6Y6ZQM3XBGXZCEZHPBZXNKFDHZ2LWQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.json",
+        "/root/g2-triton-cache/WP26FJB6KUE3CJX4VAXO2W6Y6ZQM3XBGXZCEZHPBZXNKFDHZ2LWQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.llir",
+        "/root/g2-triton-cache/WP26FJB6KUE3CJX4VAXO2W6Y6ZQM3XBGXZCEZHPBZXNKFDHZ2LWQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ptx",
+        "/root/g2-triton-cache/WP26FJB6KUE3CJX4VAXO2W6Y6ZQM3XBGXZCEZHPBZXNKFDHZ2LWQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.source",
+        "/root/g2-triton-cache/WP26FJB6KUE3CJX4VAXO2W6Y6ZQM3XBGXZCEZHPBZXNKFDHZ2LWQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttgir",
+        "/root/g2-triton-cache/WP26FJB6KUE3CJX4VAXO2W6Y6ZQM3XBGXZCEZHPBZXNKFDHZ2LWQ/_rabit2_stage4b1_exactmeta_tail_partial_kernel.ttir",
+        "/root/g2-triton-cache/WSMRMDEXQOMKOHMEY55DTBEOMJTPIFUG6HO2E2OCC37L4RMT42TA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/X3VR2DACKZDIWIRZSLMIB4F7VNFU4NTMR2T26IWQQQ6KRRHITCFA/__grp___rabit2_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/X3VR2DACKZDIWIRZSLMIB4F7VNFU4NTMR2T26IWQQQ6KRRHITCFA/_rabit2_reduce_partials_kernel.cubin",
+        "/root/g2-triton-cache/X3VR2DACKZDIWIRZSLMIB4F7VNFU4NTMR2T26IWQQQ6KRRHITCFA/_rabit2_reduce_partials_kernel.json",
+        "/root/g2-triton-cache/X3VR2DACKZDIWIRZSLMIB4F7VNFU4NTMR2T26IWQQQ6KRRHITCFA/_rabit2_reduce_partials_kernel.llir",
+        "/root/g2-triton-cache/X3VR2DACKZDIWIRZSLMIB4F7VNFU4NTMR2T26IWQQQ6KRRHITCFA/_rabit2_reduce_partials_kernel.ptx",
+        "/root/g2-triton-cache/X3VR2DACKZDIWIRZSLMIB4F7VNFU4NTMR2T26IWQQQ6KRRHITCFA/_rabit2_reduce_partials_kernel.source",
+        "/root/g2-triton-cache/X3VR2DACKZDIWIRZSLMIB4F7VNFU4NTMR2T26IWQQQ6KRRHITCFA/_rabit2_reduce_partials_kernel.ttgir",
+        "/root/g2-triton-cache/X3VR2DACKZDIWIRZSLMIB4F7VNFU4NTMR2T26IWQQQ6KRRHITCFA/_rabit2_reduce_partials_kernel.ttir",
+        "/root/g2-triton-cache/XKW4JETNH2Y5IB5WNTFIOQATZ2SHPHZXZDGVLXSL6TTF2U7XFAAA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/XSI2MS64UKASLKHHDWEQQAS4GI56VDLXXD5BLQRQACJPHP2O7LLQ/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/Y6Q3U3U7FQQJHYGWHYCWSQONEV5GP546WEOYNGE5EAEXSPZNWXXA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/YXNVFPKN4VNZOZDTIOAWPYGXDIMQWPDDXW72AA6NA2EIHMNLLFRA/__grp___prepare_prefill_inputs_kernel.json",
+        "/root/g2-triton-cache/YXNVFPKN4VNZOZDTIOAWPYGXDIMQWPDDXW72AA6NA2EIHMNLLFRA/_prepare_prefill_inputs_kernel.cubin",
+        "/root/g2-triton-cache/YXNVFPKN4VNZOZDTIOAWPYGXDIMQWPDDXW72AA6NA2EIHMNLLFRA/_prepare_prefill_inputs_kernel.json",
+        "/root/g2-triton-cache/YXNVFPKN4VNZOZDTIOAWPYGXDIMQWPDDXW72AA6NA2EIHMNLLFRA/_prepare_prefill_inputs_kernel.llir",
+        "/root/g2-triton-cache/YXNVFPKN4VNZOZDTIOAWPYGXDIMQWPDDXW72AA6NA2EIHMNLLFRA/_prepare_prefill_inputs_kernel.ptx",
+        "/root/g2-triton-cache/YXNVFPKN4VNZOZDTIOAWPYGXDIMQWPDDXW72AA6NA2EIHMNLLFRA/_prepare_prefill_inputs_kernel.source",
+        "/root/g2-triton-cache/YXNVFPKN4VNZOZDTIOAWPYGXDIMQWPDDXW72AA6NA2EIHMNLLFRA/_prepare_prefill_inputs_kernel.ttgir",
+        "/root/g2-triton-cache/YXNVFPKN4VNZOZDTIOAWPYGXDIMQWPDDXW72AA6NA2EIHMNLLFRA/_prepare_prefill_inputs_kernel.ttir",
+        "/root/g2-triton-cache/Z3ZEILJI7SRUAVSH3ZWZRNB3GHSXOLO3F5OV3HCPE6HUJEBWNCLA/__triton_launcher.cpython-311-x86_64-linux-gnu.so",
+        "/root/g2-triton-cache/ZE3D2PWLXRYMIVLS7PLCI3XXXDBQ4NKHF6W2VG4QAWTV25XP36IQ/__grp___rabit2_shared_decode_closed_page_partial_kernel.json",
+        "/root/g2-triton-cache/ZE3D2PWLXRYMIVLS7PLCI3XXXDBQ4NKHF6W2VG4QAWTV25XP36IQ/_rabit2_shared_decode_closed_page_partial_kernel.cubin",
+        "/root/g2-triton-cache/ZE3D2PWLXRYMIVLS7PLCI3XXXDBQ4NKHF6W2VG4QAWTV25XP36IQ/_rabit2_shared_decode_closed_page_partial_kernel.json",
+        "/root/g2-triton-cache/ZE3D2PWLXRYMIVLS7PLCI3XXXDBQ4NKHF6W2VG4QAWTV25XP36IQ/_rabit2_shared_decode_closed_page_partial_kernel.llir",
+        "/root/g2-triton-cache/ZE3D2PWLXRYMIVLS7PLCI3XXXDBQ4NKHF6W2VG4QAWTV25XP36IQ/_rabit2_shared_decode_closed_page_partial_kernel.ptx",
+        "/root/g2-triton-cache/ZE3D2PWLXRYMIVLS7PLCI3XXXDBQ4NKHF6W2VG4QAWTV25XP36IQ/_rabit2_shared_decode_closed_page_partial_kernel.source",
+        "/root/g2-triton-cache/ZE3D2PWLXRYMIVLS7PLCI3XXXDBQ4NKHF6W2VG4QAWTV25XP36IQ/_rabit2_shared_decode_closed_page_partial_kernel.ttgir",
+        "/root/g2-triton-cache/ZE3D2PWLXRYMIVLS7PLCI3XXXDBQ4NKHF6W2VG4QAWTV25XP36IQ/_rabit2_shared_decode_closed_page_partial_kernel.ttir"
+       ],
+       "changed_during_measurement": [],
+       "files_at_measurement_end": 463
+      },
+      "pass": true
+     },
+     "outputs": {
+      "observed": {
+       "hashes": [
+        "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+       ],
+       "n": 11,
+       "want": "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+      },
+      "pass": true
+     },
+     "process": {
+      "observed": {
+       "elapsed_s": 295.208,
+       "group_processes_remaining": [],
+       "markers": [
+        "EXP5_WARMUP_BEGIN",
+        "EXP5_WARMUP_END",
+        "EXP5_MEASUREMENT_BEGIN",
+        "EXP5_MEASUREMENT_END",
+        "EXP5_WORKER_COMPLETE"
+       ],
+       "returncode": 0,
+       "timed_out": false,
+       "workload_failure": null
+      },
+      "pass": true
+     },
+     "rabit_markers": {
+      "observed": {
+       "_RABIT2_FINAL_FAST_DECODE_APPEND": true,
+       "_RABIT2_STAGE4D3_4_TRITON_TAILPREP": true,
+       "stage4d3_4_dispatch_active": true
+      },
+      "pass": true
+     },
+     "requests": {
+      "observed": {
+       "info_output_equals_exp5_8192": true,
+       "info_output_equals_probe_cell": true,
+       "output_hashes": [
+        "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+       ],
+       "reps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "samples": 10,
+       "warmups": 1
+      },
+      "pass": true
+     },
+     "stage3c": {
+      "observed": {
+       "applicable": true,
+       "effective_impl": "shared_decode",
+       "effective_query_block": 32,
+       "env": {
+        "VLLM_RABIT2_SHARED_DECODE_QUERY_BLOCK": "32",
+        "VLLM_RABIT2_STAGE3C_IMPL": "shared_decode"
+       },
+       "profiling_env": {
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+        "VLLM_RABIT2_STAGE3C_PROFILE": null
+       },
+       "requested_impl": "shared_decode",
+       "requested_query_block": 32,
+       "shared_decode_module_sha256": "dda5dd48011f539b5b7d51213d641d476afd41bdf1aebb0164fc7aceb2f0ff87"
+      },
+      "pass": true
+     },
+     "uninstrumented": {
+      "observed": {
+       "events_file_after_leg": null,
+       "pab_ids_lines": 0,
+       "pab_t_lines": 0
+      },
+      "pass": true
+     },
+     "workload": {
+      "observed": {
+       "context_point": 8192,
+       "ignore_eos": true,
+       "max_tokens": 32,
+       "output_tokens": 32,
+       "prompt_token_ids_sha256": "dd6ce033df55442c9996b2bcfbf1d5b66ee42a93b8670478255bd0f6ea928747",
+       "prompt_tokens": 8192,
+       "reps": 10,
+       "role": "measured",
+       "temperature": 0.0,
+       "warmups": 1
+      },
+      "pass": true
+     }
+    },
+    "failed": [],
+    "leg": "DCTLA",
+    "no_timed_jit_cause": {
+     "cause": "none"
+    },
+    "verdict": "valid"
+   },
+   "DCTLB": {
+    "checks": {
+     "capacity": {
+      "observed": {
+       "capacity_tokens": 2129472,
+       "needed": 8224,
+       "probe_capacity_tokens": 2129472
+      },
+      "pass": true
+     },
+     "engine": {
+      "observed": {
+       "compilation_mode": "NONE",
+       "cudagraph_mode": "NONE",
+       "effective_differs_from_probe": [],
+       "engine_cache_dtype": "rabit_kv2",
+       "requested_equal": true
+      },
+      "pass": true
+     },
+     "isolation": {
+      "observed": {
+       "PREFILL_AB_IDS_PLAN": null,
+       "PREFILL_AB_TIMING_PLAN": null,
+       "PYTHONPATH": null,
+       "TRITON_CACHE_DIR": "/root/g2-triton-cache",
+       "credential_vars": [],
+       "dry_actual": null,
+       "gpu_clean": true,
+       "hook_files": [
+        "g2_hook/sitecustomize.py"
+       ],
+       "profiler_env": {
+        "CUDA_LAUNCH_BLOCKING": null,
+        "KINETO_CONFIG": null,
+        "KINETO_LOG_LEVEL": null,
+        "KINETO_USE_DAEMON": null,
+        "PREFILL_AB_PROBE_EVENTS": null,
+        "PREFILL_AB_PROFILE_PLAN": null,
+        "TORCH_PROFILER_ENABLED": null,
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+        "VLLM_RABIT2_STAGE3C_PROFILE": null,
+        "VLLM_TORCH_PROFILER_DIR": null
+       },
+       "vllm_rabit2_vars": [],
+       "worker": "/root/prefill_ab_g2/prefill_ab_worker.py"
+      },
+      "pass": true
+     },
+     "leg": {
+      "observed": {
+       "context_point": 8192,
+       "kv_cache_dtype": "rabit_kv2",
+       "leg": "DCTLB",
+       "prompt_tokens": 8192,
+       "role": "measured"
+      },
+      "pass": true
+     },
+     "no_profiler": {
+      "observed": {
+       "cupti_lines": 0,
+       "kineto_lines": 0,
+       "max_gpu_buffer_lines": 0
+      },
+      "pass": true
+     },
+     "no_timed_jit": {
+      "observed": {
+       "changed_during_init_and_warmup": [
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/tmp/sampling.lock",
+        "/root/.cache/flashinfer/0.6.13/90a/flashinfer_jit.log"
+       ],
+       "changed_during_measurement": [],
+       "files_at_measurement_end": 463
+      },
+      "pass": true
+     },
+     "outputs": {
+      "observed": {
+       "hashes": [
+        "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+       ],
+       "n": 11,
+       "want": "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+      },
+      "pass": true
+     },
+     "process": {
+      "observed": {
+       "elapsed_s": 202.619,
+       "group_processes_remaining": [],
+       "markers": [
+        "EXP5_WARMUP_BEGIN",
+        "EXP5_WARMUP_END",
+        "EXP5_MEASUREMENT_BEGIN",
+        "EXP5_MEASUREMENT_END",
+        "EXP5_WORKER_COMPLETE"
+       ],
+       "returncode": 0,
+       "timed_out": false,
+       "workload_failure": null
+      },
+      "pass": true
+     },
+     "rabit_markers": {
+      "observed": {
+       "_RABIT2_FINAL_FAST_DECODE_APPEND": true,
+       "_RABIT2_STAGE4D3_4_TRITON_TAILPREP": true,
+       "stage4d3_4_dispatch_active": true
+      },
+      "pass": true
+     },
+     "requests": {
+      "observed": {
+       "info_output_equals_exp5_8192": true,
+       "info_output_equals_probe_cell": true,
+       "output_hashes": [
+        "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+       ],
+       "reps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "samples": 10,
+       "warmups": 1
+      },
+      "pass": true
+     },
+     "stage3c": {
+      "observed": {
+       "applicable": true,
+       "effective_impl": "shared_decode",
+       "effective_query_block": 32,
+       "env": {
+        "VLLM_RABIT2_SHARED_DECODE_QUERY_BLOCK": "32",
+        "VLLM_RABIT2_STAGE3C_IMPL": "shared_decode"
+       },
+       "profiling_env": {
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+        "VLLM_RABIT2_STAGE3C_PROFILE": null
+       },
+       "requested_impl": "shared_decode",
+       "requested_query_block": 32,
+       "shared_decode_module_sha256": "dda5dd48011f539b5b7d51213d641d476afd41bdf1aebb0164fc7aceb2f0ff87"
+      },
+      "pass": true
+     },
+     "uninstrumented": {
+      "observed": {
+       "events_file_after_leg": null,
+       "pab_ids_lines": 0,
+       "pab_t_lines": 0
+      },
+      "pass": true
+     },
+     "workload": {
+      "observed": {
+       "context_point": 8192,
+       "ignore_eos": true,
+       "max_tokens": 32,
+       "output_tokens": 32,
+       "prompt_token_ids_sha256": "dd6ce033df55442c9996b2bcfbf1d5b66ee42a93b8670478255bd0f6ea928747",
+       "prompt_tokens": 8192,
+       "reps": 10,
+       "role": "measured",
+       "temperature": 0.0,
+       "warmups": 1
+      },
+      "pass": true
+     }
+    },
+    "failed": [],
+    "leg": "DCTLB",
+    "no_timed_jit_cause": {
+     "cause": "none"
+    },
+    "verdict": "valid"
+   },
+   "DG2A": {
+    "checks": {
+     "capacity": {
+      "observed": {
+       "capacity_tokens": 2129472,
+       "needed": 8224,
+       "probe_capacity_tokens": 2129472
+      },
+      "pass": true
+     },
+     "engine": {
+      "observed": {
+       "compilation_mode": "NONE",
+       "cudagraph_mode": "NONE",
+       "effective_differs_from_probe": [],
+       "engine_cache_dtype": "rabit_kv2",
+       "requested_equal": true
+      },
+      "pass": true
+     },
+     "exec_env": {
+      "observed": {
+       "env_names_missing_from_record": [],
+       "env_names_required_none": [
+        "CUDA_LAUNCH_BLOCKING",
+        "KINETO_CONFIG",
+        "KINETO_LOG_LEVEL",
+        "KINETO_USE_DAEMON",
+        "PREFILL_AB_PROBE_EVENTS",
+        "PREFILL_AB_PROFILE_PLAN",
+        "TORCH_PROFILER_ENABLED",
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE",
+        "VLLM_RABIT2_STAGE3C_PROFILE",
+        "VLLM_TORCH_PROFILER_DIR"
+       ],
+       "env_set": {},
+       "exec_env_records_of_executing_pid": 1,
+       "exec_env_records_of_other_pids": [],
+       "executing_pid": 962,
+       "other_process_records_not_counted": [
+        {
+         "argv0": "/root/prefill_ab_g2/prefill_ab_worker.py",
+         "env": {
+          "CUDA_LAUNCH_BLOCKING": null,
+          "KINETO_CONFIG": null,
+          "KINETO_LOG_LEVEL": null,
+          "KINETO_USE_DAEMON": null,
+          "PREFILL_AB_PROBE_EVENTS": null,
+          "PREFILL_AB_PROFILE_PLAN": null,
+          "TORCH_PROFILER_ENABLED": null,
+          "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+          "VLLM_RABIT2_STAGE3C_PROFILE": null,
+          "VLLM_TORCH_PROFILER_DIR": null
+         },
+         "pid": 944
+        },
+        {
+         "argv0": "/usr/local/lib/python3.11/site-packages/cpuinfo/cpuinfo.py",
+         "env": {
+          "CUDA_LAUNCH_BLOCKING": null,
+          "KINETO_CONFIG": null,
+          "KINETO_LOG_LEVEL": null,
+          "KINETO_USE_DAEMON": null,
+          "PREFILL_AB_PROBE_EVENTS": null,
+          "PREFILL_AB_PROFILE_PLAN": null,
+          "TORCH_PROFILER_ENABLED": null,
+          "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+          "VLLM_RABIT2_STAGE3C_PROFILE": null,
+          "VLLM_TORCH_PROFILER_DIR": null
+         },
+         "pid": 1002
+        }
+       ],
+       "patched_pids": [
+        962
+       ],
+       "record": {
+        "cuda_events": true,
+        "env": {
+         "CUDA_LAUNCH_BLOCKING": null,
+         "KINETO_CONFIG": null,
+         "KINETO_LOG_LEVEL": null,
+         "KINETO_USE_DAEMON": null,
+         "PREFILL_AB_PROBE_EVENTS": null,
+         "PREFILL_AB_PROFILE_PLAN": null,
+         "TORCH_PROFILER_ENABLED": null,
+         "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+         "VLLM_RABIT2_STAGE3C_PROFILE": null,
+         "VLLM_TORCH_PROFILER_DIR": null
+        },
+        "ev": "exec_env",
+        "forked_after_import": true,
+        "hook_plan_present": true,
+        "import_pid": 944,
+        "pid": 962,
+        "ppid": 944,
+        "profiler": {
+         "autograd_profiler_enabled": false,
+         "kineto_available": true,
+         "torch_loaded": true
+        },
+        "step": 1
+       },
+       "step_pids": [
+        962
+       ]
+      },
+      "pass": true
+     },
+     "g2": {
+      "observed": {
+       "bad": [],
+       "ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "other_pids": [],
+       "records": 11,
+       "wrap_cal": [
+        532.1,
+        535.5,
+        516.2
+       ]
+      },
+      "pass": true
+     },
+     "isolation": {
+      "observed": {
+       "PREFILL_AB_IDS_PLAN": null,
+       "PREFILL_AB_TIMING_PLAN": "{\"chunk_tokens\":4096,\"cuda_events\":true,\"events\":\"/root/qsp-out/LLAMA-PREFILL-AB-G2-D-RP/events-DG2A.jsonl\",\"g2\":true,\"profiler_env_names\":[\"CUDA_LAUNCH_BLOCKING\",\"KINETO_CONFIG\",\"KINETO_LOG_LEVEL\",\"KINETO_USE_DAEMON\",\"PREFILL_AB_PROBE_EVENTS\",\"PREFILL_AB_PROFILE_PLAN\",\"TORCH_PROFILER_ENABLED\",\"VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE\",\"VLLM_RABIT2_STAGE3C_PROFILE\",\"VLLM_TORCH_PROFILER_DIR\"]}",
+       "PYTHONPATH": "/root/prefill_ab_g2/g2_hook",
+       "TRITON_CACHE_DIR": "/root/g2-triton-cache",
+       "credential_vars": [],
+       "dry_actual": null,
+       "gpu_clean": true,
+       "hook_files": [
+        "g2_hook/sitecustomize.py"
+       ],
+       "profiler_env": {
+        "CUDA_LAUNCH_BLOCKING": null,
+        "KINETO_CONFIG": null,
+        "KINETO_LOG_LEVEL": null,
+        "KINETO_USE_DAEMON": null,
+        "PREFILL_AB_PROBE_EVENTS": null,
+        "PREFILL_AB_PROFILE_PLAN": null,
+        "TORCH_PROFILER_ENABLED": null,
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+        "VLLM_RABIT2_STAGE3C_PROFILE": null,
+        "VLLM_TORCH_PROFILER_DIR": null
+       },
+       "vllm_rabit2_vars": [],
+       "worker": "/root/prefill_ab_g2/prefill_ab_worker.py"
+      },
+      "pass": true
+     },
+     "leg": {
+      "observed": {
+       "context_point": 8192,
+       "kv_cache_dtype": "rabit_kv2",
+       "leg": "DG2A",
+       "prompt_tokens": 8192,
+       "role": "measured"
+      },
+      "pass": true
+     },
+     "log_binding": {
+      "observed": {
+       "exec_env_and_foreign_before_first_worker_line": true,
+       "exec_env_lines": 1,
+       "log_lines_equal_engine_records": true,
+       "pab_lines": 24,
+       "pab_lines_after_last_worker_line": 0,
+       "per_worker_line": [
+        {
+         "ids": [
+          "0-88fbbbe8"
+         ],
+         "ok": true,
+         "worker_line": 0
+        },
+        {
+         "ids": [
+          "1-b19daa9e"
+         ],
+         "ok": true,
+         "worker_line": 1
+        },
+        {
+         "ids": [
+          "2-8e12f62a"
+         ],
+         "ok": true,
+         "worker_line": 2
+        },
+        {
+         "ids": [
+          "3-b1023402"
+         ],
+         "ok": true,
+         "worker_line": 3
+        },
+        {
+         "ids": [
+          "4-beae621e"
+         ],
+         "ok": true,
+         "worker_line": 4
+        },
+        {
+         "ids": [
+          "5-95b65238"
+         ],
+         "ok": true,
+         "worker_line": 5
+        },
+        {
+         "ids": [
+          "6-a68102d1"
+         ],
+         "ok": true,
+         "worker_line": 6
+        },
+        {
+         "ids": [
+          "7-8d075a56"
+         ],
+         "ok": true,
+         "worker_line": 7
+        },
+        {
+         "ids": [
+          "8-828d26de"
+         ],
+         "ok": true,
+         "worker_line": 8
+        },
+        {
+         "ids": [
+          "9-84a54af6"
+         ],
+         "ok": true,
+         "worker_line": 9
+        },
+        {
+         "ids": [
+          "10-8b8c3abc"
+         ],
+         "ok": true,
+         "worker_line": 10
+        }
+       ],
+       "problems": [],
+       "unparseable": 0,
+       "worker_lines": 11
+      },
+      "pass": true
+     },
+     "no_per_token_records": {
+      "observed": {
+       "records": 449,
+       "steps": 388
+      },
+      "pass": true
+     },
+     "no_profiler": {
+      "observed": {
+       "cupti_lines": 0,
+       "kineto_lines": 0,
+       "max_gpu_buffer_lines": 0
+      },
+      "pass": true
+     },
+     "no_timed_jit": {
+      "observed": {
+       "changed_during_init_and_warmup": [
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/tmp/sampling.lock",
+        "/root/.cache/flashinfer/0.6.13/90a/flashinfer_jit.log"
+       ],
+       "changed_during_measurement": [],
+       "files_at_measurement_end": 463
+      },
+      "pass": true
+     },
+     "outputs": {
+      "observed": {
+       "hashes": [
+        "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+       ],
+       "n": 11,
+       "want": "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+      },
+      "pass": true
+     },
+     "process": {
+      "observed": {
+       "elapsed_s": 213.321,
+       "group_processes_remaining": [],
+       "markers": [
+        "EXP5_WARMUP_BEGIN",
+        "EXP5_WARMUP_END",
+        "EXP5_MEASUREMENT_BEGIN",
+        "EXP5_MEASUREMENT_END",
+        "EXP5_WORKER_COMPLETE"
+       ],
+       "returncode": 0,
+       "timed_out": false,
+       "workload_failure": null
+      },
+      "pass": true
+     },
+     "rabit_markers": {
+      "observed": {
+       "_RABIT2_FINAL_FAST_DECODE_APPEND": true,
+       "_RABIT2_STAGE4D3_4_TRITON_TAILPREP": true,
+       "stage4d3_4_dispatch_active": true
+      },
+      "pass": true
+     },
+     "requests": {
+      "observed": {
+       "info_output_equals_exp5_8192": true,
+       "info_output_equals_probe_cell": true,
+       "output_hashes": [
+        "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+       ],
+       "reps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "samples": 10,
+       "warmups": 1
+      },
+      "pass": true
+     },
+     "schedule": {
+      "observed": {
+       "duplicate_ordinal_records": [],
+       "first_real_step": 4,
+       "max_requests_per_step": 1,
+       "n_steps": 388,
+       "other_foreign_ids": [],
+       "real_first_schedule_order_prefixes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "requests_bad": {},
+       "startup_ids": {
+        "_warmup_0_": 1
+       },
+       "steps_contiguous": true,
+       "unplanned_ordinals": []
+      },
+      "pass": true
+     },
+     "stage3c": {
+      "observed": {
+       "applicable": true,
+       "effective_impl": "shared_decode",
+       "effective_query_block": 32,
+       "env": {
+        "VLLM_RABIT2_SHARED_DECODE_QUERY_BLOCK": "32",
+        "VLLM_RABIT2_STAGE3C_IMPL": "shared_decode"
+       },
+       "profiling_env": {
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+        "VLLM_RABIT2_STAGE3C_PROFILE": null
+       },
+       "requested_impl": "shared_decode",
+       "requested_query_block": 32,
+       "shared_decode_module_sha256": "dda5dd48011f539b5b7d51213d641d476afd41bdf1aebb0164fc7aceb2f0ff87"
+      },
+      "pass": true
+     },
+     "timing_records": {
+      "observed": {
+       "bad": [],
+       "duplicates": 0,
+       "missing": [],
+       "n": 22,
+       "other_pids": []
+      },
+      "pass": true
+     },
+     "workload": {
+      "observed": {
+       "context_point": 8192,
+       "ignore_eos": true,
+       "max_tokens": 32,
+       "output_tokens": 32,
+       "prompt_token_ids_sha256": "dd6ce033df55442c9996b2bcfbf1d5b66ee42a93b8670478255bd0f6ea928747",
+       "prompt_tokens": 8192,
+       "reps": 10,
+       "role": "measured",
+       "temperature": 0.0,
+       "warmups": 1
+      },
+      "pass": true
+     }
+    },
+    "failed": [],
+    "leg": "DG2A",
+    "no_timed_jit_cause": {
+     "cause": "none"
+    },
+    "verdict": "valid"
+   },
+   "DG2B": {
+    "checks": {
+     "capacity": {
+      "observed": {
+       "capacity_tokens": 2129472,
+       "needed": 8224,
+       "probe_capacity_tokens": 2129472
+      },
+      "pass": true
+     },
+     "engine": {
+      "observed": {
+       "compilation_mode": "NONE",
+       "cudagraph_mode": "NONE",
+       "effective_differs_from_probe": [],
+       "engine_cache_dtype": "rabit_kv2",
+       "requested_equal": true
+      },
+      "pass": true
+     },
+     "exec_env": {
+      "observed": {
+       "env_names_missing_from_record": [],
+       "env_names_required_none": [
+        "CUDA_LAUNCH_BLOCKING",
+        "KINETO_CONFIG",
+        "KINETO_LOG_LEVEL",
+        "KINETO_USE_DAEMON",
+        "PREFILL_AB_PROBE_EVENTS",
+        "PREFILL_AB_PROFILE_PLAN",
+        "TORCH_PROFILER_ENABLED",
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE",
+        "VLLM_RABIT2_STAGE3C_PROFILE",
+        "VLLM_TORCH_PROFILER_DIR"
+       ],
+       "env_set": {},
+       "exec_env_records_of_executing_pid": 1,
+       "exec_env_records_of_other_pids": [],
+       "executing_pid": 1075,
+       "other_process_records_not_counted": [
+        {
+         "argv0": "/root/prefill_ab_g2/prefill_ab_worker.py",
+         "env": {
+          "CUDA_LAUNCH_BLOCKING": null,
+          "KINETO_CONFIG": null,
+          "KINETO_LOG_LEVEL": null,
+          "KINETO_USE_DAEMON": null,
+          "PREFILL_AB_PROBE_EVENTS": null,
+          "PREFILL_AB_PROFILE_PLAN": null,
+          "TORCH_PROFILER_ENABLED": null,
+          "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+          "VLLM_RABIT2_STAGE3C_PROFILE": null,
+          "VLLM_TORCH_PROFILER_DIR": null
+         },
+         "pid": 1057
+        },
+        {
+         "argv0": "/usr/local/lib/python3.11/site-packages/cpuinfo/cpuinfo.py",
+         "env": {
+          "CUDA_LAUNCH_BLOCKING": null,
+          "KINETO_CONFIG": null,
+          "KINETO_LOG_LEVEL": null,
+          "KINETO_USE_DAEMON": null,
+          "PREFILL_AB_PROBE_EVENTS": null,
+          "PREFILL_AB_PROFILE_PLAN": null,
+          "TORCH_PROFILER_ENABLED": null,
+          "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+          "VLLM_RABIT2_STAGE3C_PROFILE": null,
+          "VLLM_TORCH_PROFILER_DIR": null
+         },
+         "pid": 1115
+        }
+       ],
+       "patched_pids": [
+        1075
+       ],
+       "record": {
+        "cuda_events": true,
+        "env": {
+         "CUDA_LAUNCH_BLOCKING": null,
+         "KINETO_CONFIG": null,
+         "KINETO_LOG_LEVEL": null,
+         "KINETO_USE_DAEMON": null,
+         "PREFILL_AB_PROBE_EVENTS": null,
+         "PREFILL_AB_PROFILE_PLAN": null,
+         "TORCH_PROFILER_ENABLED": null,
+         "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+         "VLLM_RABIT2_STAGE3C_PROFILE": null,
+         "VLLM_TORCH_PROFILER_DIR": null
+        },
+        "ev": "exec_env",
+        "forked_after_import": true,
+        "hook_plan_present": true,
+        "import_pid": 1057,
+        "pid": 1075,
+        "ppid": 1057,
+        "profiler": {
+         "autograd_profiler_enabled": false,
+         "kineto_available": true,
+         "torch_loaded": true
+        },
+        "step": 1
+       },
+       "step_pids": [
+        1075
+       ]
+      },
+      "pass": true
+     },
+     "g2": {
+      "observed": {
+       "bad": [],
+       "ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "other_pids": [],
+       "records": 11,
+       "wrap_cal": [
+        1040.2,
+        1040.3,
+        993.1
+       ]
+      },
+      "pass": true
+     },
+     "isolation": {
+      "observed": {
+       "PREFILL_AB_IDS_PLAN": null,
+       "PREFILL_AB_TIMING_PLAN": "{\"chunk_tokens\":4096,\"cuda_events\":true,\"events\":\"/root/qsp-out/LLAMA-PREFILL-AB-G2-D-RP/events-DG2B.jsonl\",\"g2\":true,\"profiler_env_names\":[\"CUDA_LAUNCH_BLOCKING\",\"KINETO_CONFIG\",\"KINETO_LOG_LEVEL\",\"KINETO_USE_DAEMON\",\"PREFILL_AB_PROBE_EVENTS\",\"PREFILL_AB_PROFILE_PLAN\",\"TORCH_PROFILER_ENABLED\",\"VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE\",\"VLLM_RABIT2_STAGE3C_PROFILE\",\"VLLM_TORCH_PROFILER_DIR\"]}",
+       "PYTHONPATH": "/root/prefill_ab_g2/g2_hook",
+       "TRITON_CACHE_DIR": "/root/g2-triton-cache",
+       "credential_vars": [],
+       "dry_actual": null,
+       "gpu_clean": true,
+       "hook_files": [
+        "g2_hook/sitecustomize.py"
+       ],
+       "profiler_env": {
+        "CUDA_LAUNCH_BLOCKING": null,
+        "KINETO_CONFIG": null,
+        "KINETO_LOG_LEVEL": null,
+        "KINETO_USE_DAEMON": null,
+        "PREFILL_AB_PROBE_EVENTS": null,
+        "PREFILL_AB_PROFILE_PLAN": null,
+        "TORCH_PROFILER_ENABLED": null,
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+        "VLLM_RABIT2_STAGE3C_PROFILE": null,
+        "VLLM_TORCH_PROFILER_DIR": null
+       },
+       "vllm_rabit2_vars": [],
+       "worker": "/root/prefill_ab_g2/prefill_ab_worker.py"
+      },
+      "pass": true
+     },
+     "leg": {
+      "observed": {
+       "context_point": 8192,
+       "kv_cache_dtype": "rabit_kv2",
+       "leg": "DG2B",
+       "prompt_tokens": 8192,
+       "role": "measured"
+      },
+      "pass": true
+     },
+     "log_binding": {
+      "observed": {
+       "exec_env_and_foreign_before_first_worker_line": true,
+       "exec_env_lines": 1,
+       "log_lines_equal_engine_records": true,
+       "pab_lines": 24,
+       "pab_lines_after_last_worker_line": 0,
+       "per_worker_line": [
+        {
+         "ids": [
+          "0-90637da1"
+         ],
+         "ok": true,
+         "worker_line": 0
+        },
+        {
+         "ids": [
+          "1-8c956eb8"
+         ],
+         "ok": true,
+         "worker_line": 1
+        },
+        {
+         "ids": [
+          "2-acbfa264"
+         ],
+         "ok": true,
+         "worker_line": 2
+        },
+        {
+         "ids": [
+          "3-8f3d0828"
+         ],
+         "ok": true,
+         "worker_line": 3
+        },
+        {
+         "ids": [
+          "4-b31dcd7c"
+         ],
+         "ok": true,
+         "worker_line": 4
+        },
+        {
+         "ids": [
+          "5-a0ef47fc"
+         ],
+         "ok": true,
+         "worker_line": 5
+        },
+        {
+         "ids": [
+          "6-8c8f6289"
+         ],
+         "ok": true,
+         "worker_line": 6
+        },
+        {
+         "ids": [
+          "7-8379c78b"
+         ],
+         "ok": true,
+         "worker_line": 7
+        },
+        {
+         "ids": [
+          "8-bfd91d25"
+         ],
+         "ok": true,
+         "worker_line": 8
+        },
+        {
+         "ids": [
+          "9-856fab3f"
+         ],
+         "ok": true,
+         "worker_line": 9
+        },
+        {
+         "ids": [
+          "10-a976ca22"
+         ],
+         "ok": true,
+         "worker_line": 10
+        }
+       ],
+       "problems": [],
+       "unparseable": 0,
+       "worker_lines": 11
+      },
+      "pass": true
+     },
+     "no_per_token_records": {
+      "observed": {
+       "records": 449,
+       "steps": 388
+      },
+      "pass": true
+     },
+     "no_profiler": {
+      "observed": {
+       "cupti_lines": 0,
+       "kineto_lines": 0,
+       "max_gpu_buffer_lines": 0
+      },
+      "pass": true
+     },
+     "no_timed_jit": {
+      "observed": {
+       "changed_during_init_and_warmup": [
+        "/root/.cache/flashinfer/0.6.13/90a/cached_ops/tmp/sampling.lock",
+        "/root/.cache/flashinfer/0.6.13/90a/flashinfer_jit.log"
+       ],
+       "changed_during_measurement": [],
+       "files_at_measurement_end": 463
+      },
+      "pass": true
+     },
+     "outputs": {
+      "observed": {
+       "hashes": [
+        "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+       ],
+       "n": 11,
+       "want": "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+      },
+      "pass": true
+     },
+     "process": {
+      "observed": {
+       "elapsed_s": 220.455,
+       "group_processes_remaining": [],
+       "markers": [
+        "EXP5_WARMUP_BEGIN",
+        "EXP5_WARMUP_END",
+        "EXP5_MEASUREMENT_BEGIN",
+        "EXP5_MEASUREMENT_END",
+        "EXP5_WORKER_COMPLETE"
+       ],
+       "returncode": 0,
+       "timed_out": false,
+       "workload_failure": null
+      },
+      "pass": true
+     },
+     "rabit_markers": {
+      "observed": {
+       "_RABIT2_FINAL_FAST_DECODE_APPEND": true,
+       "_RABIT2_STAGE4D3_4_TRITON_TAILPREP": true,
+       "stage4d3_4_dispatch_active": true
+      },
+      "pass": true
+     },
+     "requests": {
+      "observed": {
+       "info_output_equals_exp5_8192": true,
+       "info_output_equals_probe_cell": true,
+       "output_hashes": [
+        "aef936f8e6b2523e82f1b3144793012fe50cf21526fd24aea3309bea02851d26"
+       ],
+       "reps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "samples": 10,
+       "warmups": 1
+      },
+      "pass": true
+     },
+     "schedule": {
+      "observed": {
+       "duplicate_ordinal_records": [],
+       "first_real_step": 4,
+       "max_requests_per_step": 1,
+       "n_steps": 388,
+       "other_foreign_ids": [],
+       "real_first_schedule_order_prefixes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "requests_bad": {},
+       "startup_ids": {
+        "_warmup_0_": 1
+       },
+       "steps_contiguous": true,
+       "unplanned_ordinals": []
+      },
+      "pass": true
+     },
+     "stage3c": {
+      "observed": {
+       "applicable": true,
+       "effective_impl": "shared_decode",
+       "effective_query_block": 32,
+       "env": {
+        "VLLM_RABIT2_SHARED_DECODE_QUERY_BLOCK": "32",
+        "VLLM_RABIT2_STAGE3C_IMPL": "shared_decode"
+       },
+       "profiling_env": {
+        "VLLM_RABIT2_STAGE3C_COMPONENT_PROFILE": null,
+        "VLLM_RABIT2_STAGE3C_PROFILE": null
+       },
+       "requested_impl": "shared_decode",
+       "requested_query_block": 32,
+       "shared_decode_module_sha256": "dda5dd48011f539b5b7d51213d641d476afd41bdf1aebb0164fc7aceb2f0ff87"
+      },
+      "pass": true
+     },
+     "timing_records": {
+      "observed": {
+       "bad": [],
+       "duplicates": 0,
+       "missing": [],
+       "n": 22,
+       "other_pids": []
+      },
+      "pass": true
+     },
+     "workload": {
+      "observed": {
+       "context_point": 8192,
+       "ignore_eos": true,
+       "max_tokens": 32,
+       "output_tokens": 32,
+       "prompt_token_ids_sha256": "dd6ce033df55442c9996b2bcfbf1d5b66ee42a93b8670478255bd0f6ea928747",
+       "prompt_tokens": 8192,
+       "reps": 10,
+       "role": "measured",
+       "temperature": 0.0,
+       "warmups": 1
+      },
+      "pass": true
+     }
+    },
+    "failed": [],
+    "leg": "DG2B",
+    "no_timed_jit_cause": {
+     "cause": "none"
+    },
+    "verdict": "valid"
+   }
+  },
+  "no_timed_jit_by_cause": {
+   "none": [
+    "DCTLA",
+    "DCTLB",
+    "DG2A",
+    "DG2B"
+   ]
+  },
+  "verdict": "valid"
+ }
+}

@@ -17,6 +17,7 @@ Renaming a directory does not change an attempt's acceptance or scientific meani
 - [Qwen2.5-7B post-hoc diagnostics and validation-split replication (logical)](experiments/qwen_diagnostics/)
 - [Metadata-precision ablation (logical)](experiments/metadata_ablation/)
 - [Research update, November 2026: KV-cache quantization on Qwen and Llama (serving research patches, not the released system)](experiments/kv_cache_2026_11/)
+- [December 2026: Llama prefill timing (one vs two chunks, a3, a5; a4 NOT_VALID) and the Qwen HotpotQA holdout](experiments/prefill_and_holdout_2026_12/)
 - [Legacy original quality](legacy/quality/)
 - [Legacy original physical deployment](legacy/performance/)
 - [Legacy quality frontier](legacy/quality_frontier/)
