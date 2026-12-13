@@ -1,0 +1,201 @@
+row,arm,class,why,flags,input_tokens,generated,finish_reason,stop_reason,text,references,f1_official,f1_legacy,em
+2,pad,valid,,,17366,3,stop,,Lowell,Norman,0.0,0.0,0.0
+4,pad,valid,,,15148,2,stop,,film,erotic thriller film,50.0,50.0,0.0
+5,pad,valid,,,15728,3,stop,,Parliament,Parliament,100.0,100.0,100.0
+8,pad,valid,,,13247,5,stop,,2013,2013,100.0,100.0,100.0
+10,pad,valid,,,16879,32,length,,"Ashanti Shequoiya Douglas, the American singer, songwriter, record producer, dancer, and actress, was born on October 11, 18","October 13, 1980",10.0,9.523809523809526,0.0
+12,pad,valid,,,16017,32,length,,"Olivia de Havilland starred in her final film role in the 11964 film directed by Robert Aldrich, which was Hush...",Mary Astor,0.0,0.0,0.0
+14,pad,valid,,,16711,32,length,,"Based on the information provided, the Forests of Mara and Mondrem in Cheshire, England, were home to various deer species including wild boar, red","New Zealand, Canada, the United States, the Falkland Islands, and Peru.",6.451612903225805,17.142857142857142,0.0
+15,pad,valid,,,12993,7,stop,,2000 Summer Olympics,2000 Summer Olympic Games,57.14285714285715,57.14285714285715,0.0
+18,pad,valid,,,14572,19,stop,,"Rihanna's ""We Found Love"" was featured on her album ""Talk That Talk"".","""Talk That Talk""",40.0,40.0,0.0
+19,pad,valid,,,16073,3,stop,,George Harrison,Bob Dylan,0.0,0.0,0.0
+21,pad,valid,,,16140,14,stop,,"Sydney, in the state of New South Wales, Australia.",on the Cumberland Plain,0.0,15.384615384615383,0.0
+24,pad,valid,,,14669,7,stop,,It's Always Sunny in Philadelphia,It's Always Sunny in Philadelphia,100.0,100.0,100.0
+26,pad,valid,,,16609,3,stop,,Ribosomes,Ribosomes,100.0,100.0,100.0
+30,pad,valid,,,17080,7,stop,,"12,817",7.2 million,0.0,0.0,0.0
+31,pad,valid,,,15343,6,stop,,A123 Systems,"A123 Systems, LLC",80.0,80.0,0.0
+32,pad,valid,,,15084,32,length,,"The passage does not provide the exact population of Traverse City, only that it is the city serving WLLZ-LP. To accurately answer the question about the","143,372",0.0,0.0,0.0
+34,pad,valid,,,14947,32,length,,"The passage about Vegepet does not mention any location in Lincoln County, Montana, United States. Vegepet is described as a line of dietary supplement products","Troy, Montana",8.0,7.4074074074074066,0.0
+35,pad,valid,,,17081,7,stop,,Mika Häkkinen,Mika Häkkinen,100.0,100.0,100.0
+36,pad,valid,,,16197,3,stop,,Constantine,Constantine,100.0,100.0,100.0
+37,pad,valid,,,13984,6,stop,,Darci Kistler,George Balanchine,0.0,0.0,0.0
+38,pad,valid,,,16960,15,stop,,Alfa A. Marcus worked as a consultant with Xcel Energy.,Xcel Energy Inc.,36.36363636363637,30.769230769230766,0.0
+39,pad,valid,,,16497,9,stop,,Around the World in 80 Days,Summer Magic,0.0,0.0,0.0
+40,pad,valid,,,16613,6,stop,,Nobel Prize in Physics,Nobel Prize,66.66666666666666,66.66666666666666,0.0
+41,pad,valid,,,16676,29,stop,,"The production company for The Year Without a Santa Claus, Rankin/Bass Productions, is best known for its stop motion animated holiday specials.","seasonal television specials, particularly its work in stop motion animation",27.586206896551722,25.000000000000007,0.0
+42,pad,valid,,,12809,4,stop,,Eileen Atkins,Dame Eileen June Atkins,66.66666666666666,66.66666666666666,0.0
+43,pad,valid,,,16554,22,stop,,"The historical Nimavar school in the Nimavar Bazaar, or bazar, is located in Iran.",Iran,15.384615384615385,13.333333333333334,0.0
+49,pad,valid,,,15454,32,length,,"The place in Canada where François Beaucourt was mainly active, which is the Province of Quebec, was renamed the Province of Quebec in 1774",1763,0.0,0.0,0.0
+55,pad,valid,,,13829,22,stop,,"No, Yoo-hoo is a carbonated drink, while Faygo is not typically carbonated.",no,16.666666666666668,15.384615384615385,0.0
+56,pad,valid,,,15178,32,length,,"Based on the information provided, Mike Leach currently does not have a coaching position as of his death on December 12, 22. The passage",Washington State,0.0,0.0,0.0
+57,pad,valid,,,17190,32,length,,The Huskies football team was invited to the Alamo Bowl where they were defeated by a team coached by Art Briles and played their home games at Floyd,Floyd Casey Stadium,7.142857142857142,6.451612903225806,0.0
+59,pad,valid,,,12096,32,length,,"Gajabrishta is connected to elephants because 'gaja' in Sanskrit means elephant, and 'brishta' refers to the back or hip portion",Sanskrit,10.0,9.523809523809524,0.0
+60,pad,valid,,,16968,2,stop,,British,English,0.0,0.0,0.0
+62,pad,valid,,,15876,32,stop,,"The animated series Kenn Scott wrote, Ned's Newt, ended its run on Nick on CBS on November 22, 2002.",November,10.526315789473683,10.0,0.0
+63,pad,valid,,,14240,32,length,,"The passage does not mention any American actress starring in Tainted. Tainted is mentioned in Passage 4, which lists it as a title and describes it as",Shari Shattuck,0.0,0.0,0.0
+65,pad,valid,,,15965,12,stop,,Vernon L. Smith teaches at Chapman University.,Vernon Smith,44.44444444444445,44.44444444444445,0.0
+66,pad,valid,,,13695,4,stop,,Deftones,Deftones,100.0,100.0,100.0
+67,pad,valid,,,12818,4,stop,,796,810,0.0,0.0,0.0
+68,pad,valid,,,13540,2,stop,,India,India,100.0,100.0,100.0
+71,pad,valid,,,15919,5,stop,,Philip K. Dick,Philip K. Dick,100.0,100.0,100.0
+73,pad,valid,,,12711,3,stop,,Capital Cities,Capital Cities,100.0,100.0,100.0
+74,pad,valid,,,12031,7,stop,,Morgan Llywelyn,Morgan Llywelyn,100.0,100.0,100.0
+76,pad,valid,,,15479,6,stop,,Big 12 Conference,Big 12 Conference,100.0,100.0,100.0
+77,pad,valid,,,15959,32,length,,"The six Western European territories where Celtic languages or cultural traits have survived are Brittany (Breizh), Cornwall (Kernow), Ireland (Éire), the","Brittany, Cornwall, Ireland, Isle of Man, Scotland and Wales.",21.428571428571427,20.0,0.0
+82,pad,valid,,,14988,3,stop,,Hawaii,Hawaii,100.0,100.0,100.0
+86,pad,valid,,,16321,5,stop,,Leucippus,Leucippus,100.0,100.0,100.0
+87,pad,valid,,,16786,5,stop,,"Hollywood, Florida","Hollywood, Florida",100.0,100.0,100.0
+92,pad,valid,,,16522,17,stop,,"No, Werther is an opera, while The Odyssey is an epic poem.",no,20.0,15.384615384615385,0.0
+93,pad,valid,,,17123,2,stop,,Writer,poet,0.0,0.0,0.0
+96,pad,valid,,,17394,32,length,,"The airline that operated United Express Flight 3411 on April 9, 2017, was Republic Airways, which is headquartered in Indianapolis","Indianapolis, Indiana",9.523809523809526,9.090909090909092,0.0
+99,pad,valid,,,16972,22,stop,,"Field Marshal John Standish Surtees Prendergast Vereker, 6th Viscount Gort",Lord Gort,16.666666666666668,16.666666666666668,0.0
+100,pad,valid,,,16432,4,stop,,Polk County,Polk County,100.0,100.0,100.0
+101,pad,valid,,,15236,5,stop,,James II of England,King James II of England,88.8888888888889,88.8888888888889,0.0
+102,pad,valid,,,12432,32,length,,"The song from the fourth studio album by The Who that reached No.4 on the UK charts and No. 19 on the U.S. ""Bill",Tommy,0.0,0.0,0.0
+104,pad,valid,,,16294,32,length,,"Migene González-Wippler is a leading expert on the Afro-Caribbean religion of Santería, which developeded among Afro-Cuban",West African descendants,0.0,0.0,0.0
+106,pad,valid,,,16818,4,stop,,Michael Swango,Michael Swango,100.0,100.0,100.0
+107,pad,valid,,,16516,30,stop,,"Juan Rulfo was born first, in 1917, while John le Carré was born in 1931.",Juan Rulfo,23.52941176470588,23.52941176470588,0.0
+109,pad,valid,,,12064,5,stop,,1961,1961,100.0,100.0,100.0
+112,pad,valid,,,16105,3,stop,,Vienna,Vienna,100.0,100.0,100.0
+113,pad,valid,,,14583,2,stop,,yes,yes,100.0,100.0,100.0
+115,pad,valid,,,12306,4,stop,,filmmaker,director,0.0,0.0,0.0
+116,pad,valid,,,14541,5,stop,,Jeffersersontown,"Jeffersontown, Kentucky",0.0,0.0,0.0
+117,pad,valid,,,16676,32,length,,"Susanne Pollatschek voiced Olivia Flaversham in The Great Mouse Detective, which was directed by John Musker, Ron Clements, Dave Michener","Burny Mattinson, David Michener, and the team of John Musker and Ron Clements",32.25806451612903,36.36363636363637,0.0
+118,pad,valid,,,12821,4,stop,,WAMC,WAMC,100.0,100.0,100.0
+122,pad,valid,,,14352,32,length,,"Disappearance of people and various unexplained phenomena such as unidentified flying objects, unnatural animal sightings, paranormal humanoids, and giant birds or pterodactyl",alleged paranormal phenomena,16.0,16.0,0.0
+123,pad,valid,,,15482,7,stop,,Coca-Cola FEMSA,Fomento Económico Mexicano,0.0,0.0,0.0
+124,pad,valid,,,15846,28,stop,,"Ellie Kemper stars in the title role of Unbreakable Kimmy Schmidt, a Netflix show co-created by Robert Carlock.",Ellie Kemper,22.22222222222222,20.0,0.0
+130,pad,valid,,,14138,4,stop,,lotion play,video game,0.0,0.0,0.0
+131,pad,valid,,,12198,2,stop,,No,no,100.0,100.0,100.0
+132,pad,valid,,,14210,32,length,,"The passage does not explicitly state the nationality and profession of the person responsible for the concept of a dimensionless number. However, based on the context and the information",French mathematician and physicist,7.6923076923076925,6.06060606060606,0.0
+134,pad,valid,,,16981,4,stop,,Operation Iceberg,Operation Iceberg,100.0,100.0,100.0
+135,pad,valid,,,12422,3,stop,,Logar,Puli Alam,0.0,0.0,0.0
+138,pad,valid,,,16828,21,stop,,"The host of the American survival skills reality show, The Island, is originally from the United Kingdom.",Northern Ireland,0.0,0.0,0.0
+141,pad,valid,,,16856,29,stop,,"Le Rêve was created by the director behind Cirque du Soleil's production ""O"" from 1998 onward.",O,12.5,11.76470588235294,0.0
+142,pad,valid,,,17192,30,stop,,"The University Joe Odom played football for is located in Natchitoches, Louisiana. However, the specific school is Northwestern State University.","West Lafayette, Indiana",0.0,0.0,0.0
+143,pad,valid,,,15804,24,stop,,"Roger Stuart Woolhouse is a biographer of John Locke, who is commonly known as the ""father of liberalism"".",Father of Liberalism,31.57894736842105,28.57142857142857,0.0
+147,pad,valid,,,13843,5,stop,,2014,2011,0.0,0.0,0.0
+148,pad,valid,,,12010,30,stop,,"Cortina d'Ampezzo, which is is located in the Province of Belluno, in the Veneto region of Northern Italy.",the Veneto region of Northern Italy,47.61904761904761,50.0,0.0
+149,pad,valid,,,16890,23,stop,,"The club formed for which Adam Johnson played, besides Middlesbrough and Watford, is Manchester City.",1919,0.0,0.0,0.0
+150,pad,valid,,,15269,3,stop,,French forces,French,66.66666666666666,66.66666666666666,0.0
+151,pad,valid,,,16862,4,stop,,University of Vienna,University of Vienna,100.0,100.0,100.0
+152,pad,valid,,,17156,4,stop,,Brian Stokes Mitchell,Brian Stokes Mitchell,100.0,100.0,100.0
+156,pad,valid,,,16513,5,stop,,Sonic Mania,Sonic Mania,100.0,100.0,100.0
+163,pad,valid,,,16898,8,stop,,"Sault Ste. Marie, Michigan",Chippewa County,0.0,0.0,0.0
+164,pad,valid,,,16408,32,length,,"The Androscoggin Bank Colisée, where the Lewiston Maineiacs played their home games, can seat 3,677 people.","3,677 seated",12.5,11.11111111111111,0.0
+168,pad,valid,,,17396,21,stop,,"The Oregon Duck, mascot of the University of Oregon athletic teams, wears a green and yellow costume.",green and yellow,35.294117647058826,30.0,0.0
+169,pad,valid,,,15067,25,stop,,"Claire Fraser is a fictional character in the British-American television drama series Outlander, developed by Ronald D. Moore.",Claire is a married World War II nurse,17.391304347826086,23.076923076923077,0.0
+170,pad,valid,,,16032,4,stop,,Baylor University,Henry Jackson Society,0.0,0.0,0.0
+171,pad,valid,,,16663,20,stop,,Baghdad was also known as the City of Peace during the Abbasid Caliphate.,the City of Peace,42.857142857142854,47.05882352941176,0.0
+172,pad,valid,,,14586,22,stop,,Leonard Logsdail had a cameo role in the biographical film directed by Martin Scorsese.,Martin Scorsese,28.57142857142857,25.0,0.0
+173,pad,valid,,,16938,5,stop,,Michael Tippett,Michael Kemp Tippett,80.0,80.0,0.0
+174,pad,valid,,,14655,4,stop,,Babylon,Babylon,100.0,100.0,100.0
+177,pad,valid,,,13799,5,stop,,1978,1978,100.0,100.0,100.0
+180,pad,valid,,,16499,4,stop,,Qin dynasty,the Qin dynasty,100.0,80.0,100.0
+184,pad,valid,,,12748,4,stop,,Matthew Good Band,Switchfoot,0.0,0.0,0.0
+185,pad,valid,,,16424,17,stop,,"No. Gerald R. Ford International Airport is located in Michigan, not Oregon.",no,15.384615384615385,15.384615384615385,0.0
+189,pad,valid,,,15941,32,length,,"The passage does not explicitly state that Antony Cotton (the actor who plays Sean Tully) defeated someone in a dancing contest. However, it mentions a dancing contest",Jodie Prenger,0.0,0.0,0.0
+190,pad,valid,,,15254,3,stop,,River Thames,Thames,66.66666666666666,66.66666666666666,0.0
+194,pad,valid,,,17126,14,stop,,Donna Summer sold over 100 million records worldwide.,140 million,20.0,20.0,0.0
+196,pad,valid,,,14785,30,stop,,"The 53rd National Hockey League All-Star Game took place at the Office Depot Center, which was completed in 1998.",1998,11.11111111111111,10.0,0.0
+198,pad,valid,,,17028,4,stop,,Jerry Bingham,"Gerald ""Jerry"" Joseph Bingham, Jr.",57.14285714285715,57.14285714285715,0.0
+2,bf16,valid,,,17366,3,stop,,Lowell,Norman,0.0,0.0,0.0
+4,bf16,valid,,,15148,2,stop,,film,erotic thriller film,50.0,50.0,0.0
+5,bf16,valid,,,15728,3,stop,,Parliament,Parliament,100.0,100.0,100.0
+8,bf16,valid,,,13247,5,stop,,2013,2013,100.0,100.0,100.0
+10,bf16,valid,,,16879,21,stop,,"Ashanti Shequoiya Douglas was born on October 13, 1980.","October 13, 1980",50.0,50.0,0.0
+12,bf16,valid,,,16017,32,length,,"Mary Astor starred in her final film role in the 1964 film ""Hush... Hush, Sweet Charlotte,"" which was directed by Robert",Mary Astor,18.181818181818183,17.391304347826082,0.0
+14,bf16,valid,,,16711,32,length,,"Based on the information provided, the Forests of Mara and Mondrem in Cheshire, England, were home to various deer species including red, fallow,","New Zealand, Canada, the United States, the Falkland Islands, and Peru.",6.666666666666667,17.64705882352941,0.0
+15,bf16,valid,,,12993,7,stop,,2000 Summer Olympics,2000 Summer Olympic Games,57.14285714285715,57.14285714285715,0.0
+18,bf16,valid,,,14572,32,length,,"Rihanna's ""We Found Love"" was featured on her Talk That Talk album and came ahead of The Wanted's ""Lightning"" on the UK Singles Chart","""Talk That Talk""",24.000000000000004,22.22222222222222,0.0
+19,bf16,valid,,,16073,3,stop,,George Harrison,Bob Dylan,0.0,0.0,0.0
+21,bf16,valid,,,16140,14,stop,,"Sydney, in the state of New South Wales, Australia.",on the Cumberland Plain,0.0,15.384615384615383,0.0
+24,bf16,valid,,,14669,7,stop,,It's Always Sunny in Philadelphia,It's Always Sunny in Philadelphia,100.0,100.0,100.0
+26,bf16,valid,,,16609,3,stop,,Ribosomes,Ribosomes,100.0,100.0,100.0
+30,bf16,valid,,,17080,7,stop,,"12,817",7.2 million,0.0,0.0,0.0
+31,bf16,valid,,,15343,6,stop,,A123 Systems,"A123 Systems, LLC",80.0,80.0,0.0
+32,bf16,valid,,,15084,32,length,,The passage does not provide the specific population of the city where the transmitter of WLLZ-LP was placed. It only mentions that WLLZ-LP,"143,372",0.0,0.0,0.0
+34,bf16,valid,,,14947,32,length,,"The passage about Vegepet does not specify a location in Lincoln County, Montana, where Vegepet is based. Vegepet is described as a line","Troy, Montana",9.090909090909092,8.0,0.0
+35,bf16,valid,,,17081,7,stop,,Mika Häkkinen,Mika Häkkinen,100.0,100.0,100.0
+36,bf16,valid,,,16197,3,stop,,Constantine,Constantine,100.0,100.0,100.0
+37,bf16,valid,,,13984,6,stop,,Darci Kistler,George Balanchine,0.0,0.0,0.0
+38,bf16,valid,,,16960,4,stop,,Xcel Energy,Xcel Energy Inc.,80.0,80.0,0.0
+39,bf16,valid,,,16497,32,length,,"Around the World in 80 Days was released first. The 1956 film adaptation of ""Around the World in 80 Days"" was",Summer Magic,0.0,0.0,0.0
+40,bf16,valid,,,16613,6,stop,,Nobel Prize in Physics,Nobel Prize,66.66666666666666,66.66666666666666,0.0
+41,bf16,valid,,,16676,14,stop,,"For its seasonal television specials, particularly stop motion animated Christmas specials.","seasonal television specials, particularly its work in stop motion animation",66.66666666666666,66.66666666666666,0.0
+42,bf16,valid,,,12809,4,stop,,Eileen Atkins,Dame Eileen June Atkins,66.66666666666666,66.66666666666666,0.0
+43,bf16,valid,,,16554,2,stop,,Iran,Iran,100.0,100.0,100.0
+49,bf16,valid,,,15454,32,length,,"The place in Canada where François Beaucourt (1740-1794) was mainly active, which is the Province of Quebec, acquired",1763,0.0,0.0,0.0
+55,bf16,valid,,,13829,25,stop,,"No, Yoo-hoo is not a carbonated drink. Faygo can include carbonated drinks among its products.",no,13.333333333333334,12.5,0.0
+56,bf16,valid,,,15178,32,length,,"Based on the information provided, Mike Leach currently does not have a coaching position. The passage states that he died on December 12, 20",Washington State,0.0,0.0,0.0
+57,bf16,valid,,,17190,32,length,,"The Huskies football team were invited to the Alamo Bowl where they were defeated by Baylor, a team coached by Art Briles, and which played their",Floyd Casey Stadium,0.0,0.0,0.0
+59,bf16,valid,,,12096,32,length,,"Gaja in Sanskrit means elephant, and 'Brishta' refers to the back or hip portion of a sitting elephant. Therefore, Gajabris",Sanskrit,10.526315789473683,9.523809523809524,0.0
+60,bf16,valid,,,16968,13,stop,,The nationality of the author of Fifty Shades Freed is British.,English,0.0,0.0,0.0
+62,bf16,valid,,,15876,32,stop,,"The animated series Kenn Scott wrote, Iggy Arbuckle, ended its run on Nick on CBS in November 24, 2002.",November,10.526315789473683,10.0,0.0
+63,bf16,valid,,,14240,32,length,,"The passage does not mention any American actress starring in Tainted. Tainted is mentioned in Passage 4, which lists various meanings and uses of the word """,Shari Shattuck,0.0,0.0,0.0
+65,bf16,valid,,,15965,12,stop,,Vernon L. Smith teaches at Chapman University.,Vernon Smith,44.44444444444445,44.44444444444445,0.0
+66,bf16,valid,,,13695,4,stop,,Deftones,Deftones,100.0,100.0,100.0
+67,bf16,valid,,,12818,4,stop,,796,810,0.0,0.0,0.0
+68,bf16,valid,,,13540,2,stop,,India,India,100.0,100.0,100.0
+71,bf16,valid,,,15919,5,stop,,Philip K. Dick,Philip K. Dick,100.0,100.0,100.0
+73,bf16,valid,,,12711,3,stop,,Capital Cities,Capital Cities,100.0,100.0,100.0
+74,bf16,valid,,,12031,7,stop,,Morgan Llywelyn,Morgan Llywelyn,100.0,100.0,100.0
+76,bf16,valid,,,15479,6,stop,,Big 12 Conference,Big 12 Conference,100.0,100.0,100.0
+77,bf16,valid,,,15959,32,length,,"The six Western European territories where Celtic languages or cultural traits have survived are Brittany (Breizh), Cornwall (Kernow), Ireland (Éire), the","Brittany, Cornwall, Ireland, Isle of Man, Scotland and Wales.",21.428571428571427,20.0,0.0
+82,bf16,valid,,,14988,3,stop,,Hawaii,Hawaii,100.0,100.0,100.0
+86,bf16,valid,,,16321,5,stop,,Leucippus,Leucippus,100.0,100.0,100.0
+87,bf16,valid,,,16786,5,stop,,"Hollywood, Florida","Hollywood, Florida",100.0,100.0,100.0
+92,bf16,valid,,,16522,2,stop,,No,no,100.0,100.0,100.0
+93,bf16,valid,,,17123,16,stop,,Both Marge Piercy and Richard Aldington shared the occupation of poet.,poet,18.181818181818183,16.666666666666668,0.0
+96,bf16,valid,,,17394,32,length,,"The airline company that operated United Express Flight 3411 on April 9, 2017 on behalf of United Express is Republic Airways,","Indianapolis, Indiana",0.0,0.0,0.0
+99,bf16,valid,,,16972,22,stop,,"Field Marshal John Standish Surtees Prendergast Vereker, 6th Viscount Gort",Lord Gort,16.666666666666668,16.666666666666668,0.0
+100,bf16,valid,,,16432,4,stop,,Polk County,Polk County,100.0,100.0,100.0
+101,bf16,valid,,,15236,5,stop,,James II of England,King James II of England,88.8888888888889,88.8888888888889,0.0
+102,bf16,valid,,,12432,32,length,,"The song from the fourth studio album by The Who that reached No.4 on the UK charts and No. 19 on the U.S. ""Bill",Tommy,0.0,0.0,0.0
+104,bf16,valid,,,16294,32,length,,"Migene González-Wippler is a leading expert on the Afro-Caribbean religion of Santería, which developed among Afro-Cuban communities",West African descendants,0.0,0.0,0.0
+106,bf16,valid,,,16818,4,stop,,Michael Swango,Michael Swango,100.0,100.0,100.0
+107,bf16,valid,,,16516,32,length,,"Juan Rulfo was born first. He was born on 16 May 1917, while John le Carré (born David John Moore",Juan Rulfo,18.181818181818183,18.181818181818183,0.0
+109,bf16,valid,,,12064,5,stop,,1961,1961,100.0,100.0,100.0
+112,bf16,valid,,,16105,3,stop,,Vienna,Vienna,100.0,100.0,100.0
+113,bf16,valid,,,14583,2,stop,,yes,yes,100.0,100.0,100.0
+115,bf16,valid,,,12306,4,stop,,filmmaker,director,0.0,0.0,0.0
+116,bf16,valid,,,14541,5,stop,,Jeffersontown,"Jeffersontown, Kentucky",66.66666666666666,66.66666666666666,0.0
+117,bf16,valid,,,16676,32,length,,"Susanne Pollatschek voiced Olivia Flaversham in ""The Great Mouse Detective,"" which was directed by John Musker, Ron Clements, Dave Mich","Burny Mattinson, David Michener, and the team of John Musker and Ron Clements",25.80645161290323,30.303030303030305,0.0
+118,bf16,valid,,,12821,4,stop,,WAMC,WAMC,100.0,100.0,100.0
+122,bf16,valid,,,14352,32,length,,"In both the Bennington and Bridgewater Triangles, various types of activities occur, including reported disappearances, alleged paranormal phenomena, and sightings of unusual animals",alleged paranormal phenomena,24.000000000000004,23.076923076923077,0.0
+123,bf16,valid,,,15482,7,stop,,Coca-Cola FEMSA,Fomento Económico Mexicano,0.0,0.0,0.0
+124,bf16,valid,,,15846,28,stop,,"Ellie Kemper stars in the title role of Unbreakable Kimmy Schmidt, a Netflix show co-created by Robert Carlock.",Ellie Kemper,22.22222222222222,20.0,0.0
+130,bf16,valid,,,14138,4,stop,,lotion play,video game,0.0,0.0,0.0
+131,bf16,valid,,,12198,2,stop,,No,no,100.0,100.0,100.0
+132,bf16,valid,,,14210,32,length,,"The passage does not explicitly state the nationality and profession of the person responsible for the concept of a dimensionless number in physics and engineering. However, given the context",French mathematician and physicist,7.407407407407408,6.06060606060606,0.0
+134,bf16,valid,,,16981,4,stop,,Operation Iceberg,Operation Iceberg,100.0,100.0,100.0
+135,bf16,valid,,,12422,3,stop,,Logar,Puli Alam,0.0,0.0,0.0
+138,bf16,valid,,,16828,28,stop,,"The host of the American survival skills reality show, The Island, is Bear Grylls, who is originally from the United Kingdom.",Northern Ireland,0.0,0.0,0.0
+141,bf16,valid,,,16856,32,length,,"Le Rêve was created by the director behind Mystère, a Cirque du Soleil production that started in 1993. However, the",O,0.0,0.0,0.0
+142,bf16,valid,,,17192,32,length,,"The University Joe Odom played football for is located in Minden, Louisiana. Specifically, he attended Minden High School in Minden, Louisiana, and then","West Lafayette, Indiana",0.0,0.0,0.0
+143,bf16,valid,,,15804,18,stop,,Roger Stuart Woolhouse is a biographer of the philosopher commonly known as John Locke.,Father of Liberalism,13.333333333333334,11.76470588235294,0.0
+147,bf16,valid,,,13843,5,stop,,2014,2011,0.0,0.0,0.0
+148,bf16,valid,,,12010,29,stop,,"Cortina d'Ampezzo, which is located in the Province of Belluno, in the Veneto region of Northern Italy.",the Veneto region of Northern Italy,50.0,52.17391304347826,0.0
+149,bf16,valid,,,16890,5,stop,,Middlesbrough,1919,0.0,0.0,0.0
+150,bf16,valid,,,15269,3,stop,,French forces,French,66.66666666666666,66.66666666666666,0.0
+151,bf16,valid,,,16862,4,stop,,University of Vienna,University of Vienna,100.0,100.0,100.0
+152,bf16,valid,,,17156,4,stop,,Brian Stokes Mitchell,Brian Stokes Mitchell,100.0,100.0,100.0
+156,bf16,valid,,,16513,5,stop,,Sonic Mania,Sonic Mania,100.0,100.0,100.0
+163,bf16,valid,,,16898,8,stop,,"Sault Ste. Marie, Michigan",Chippewa County,0.0,0.0,0.0
+164,bf16,valid,,,16408,32,length,,"The Androscoggin Bank Colisée, where the Lewiston Maineiacs played their home games, can seat up to 4,000","3,677 seated",0.0,0.0,0.0
+168,bf16,valid,,,17396,4,stop,,green and yellow,green and yellow,100.0,100.0,100.0
+169,bf16,valid,,,15067,32,stop,,"Claire Fraser is the fictional character played by Caitríona Balfe in the British-American television drama series Outlander, developed by Ronald D. Moore.",Claire is a married World War II nurse,14.814814814814817,13.333333333333334,0.0
+170,bf16,valid,,,16032,4,stop,,Baylor University,Henry Jackson Society,0.0,0.0,0.0
+171,bf16,valid,,,16663,19,stop,,Baghdad was known as the City of Peace during the Abbasid Caliphate.,the City of Peace,46.15384615384615,50.0,0.0
+172,bf16,valid,,,14586,32,length,,"Leonard Logsdail had a cameo role in the biographical film directed by Martin Scorsese. The film in question is ""The Wolf of Wall Street",Martin Scorsese,18.181818181818183,15.384615384615385,0.0
+173,bf16,valid,,,16938,32,length,,"Michael Tippett wrote his last major work, ""Caliban's Song,"" in 1996, six years before his death in 19",Michael Kemp Tippett,19.04761904761905,19.04761904761905,0.0
+174,bf16,valid,,,14655,4,stop,,Babylon,Babylon,100.0,100.0,100.0
+177,bf16,valid,,,13799,5,stop,,1978,1978,100.0,100.0,100.0
+180,bf16,valid,,,16499,4,stop,,Qin dynasty,the Qin dynasty,100.0,80.0,100.0
+184,bf16,valid,,,12748,4,stop,,Matthew Good Band,Switchfoot,0.0,0.0,0.0
+185,bf16,valid,,,16424,2,stop,,No,no,100.0,100.0,100.0
+189,bf16,valid,,,15941,32,length,,The passage does not provide specific information about Sean Tully defeating another in a dancing contest. The passage mainly discusses his character in Coronation Street and does not mention,Jodie Prenger,0.0,0.0,0.0
+190,bf16,valid,,,15254,3,stop,,River Thames,Thames,66.66666666666666,66.66666666666666,0.0
+194,bf16,valid,,,17126,31,stop,,"According to the passage, Donna Summer sold over 100 million records worldwide, making her one of the best-selling music artists of all time.",140 million,8.695652173913041,8.0,0.0
+196,bf16,valid,,,14785,28,stop,,The 53rd National Hockey League All-Star Game took place at the indoor arena that was completed in 1998.,1998,11.76470588235294,10.526315789473683,0.0
+198,bf16,valid,,,17028,4,stop,,Jerry Bingham,"Gerald ""Jerry"" Joseph Bingham, Jr.",57.14285714285715,57.14285714285715,0.0

@@ -1,0 +1,169 @@
+{
+ "job": "QSP-HQA-HO1",
+ "margin_pp": 3.0,
+ "result_manifest": {
+  "present": true,
+  "files": 230,
+  "mismatched": [],
+  "verified": true
+ },
+ "scorer": {
+  "file": "benchmarks\\experiments\\canonical_longctx_tasks.py",
+  "sha256_lf": "b7664357eeb1a9b73161df4c89902deb807cc371f949904650dc975978115bfd"
+ },
+ "analysis_script_sha256_lf": "96b778dadf3e681995a36b1753fb5e28469ed63affcefcbb79ea5b6aa803d912",
+ "arms": {
+  "pad": {
+   "records_from": "outputs.json",
+   "records": 100,
+   "pod_validation_items": 100
+  },
+  "bf16": {
+   "records_from": "outputs.json",
+   "records": 100,
+   "pod_validation_items": 100
+  }
+ },
+ "per_arm": {
+  "pad": {
+   "classes": {
+    "valid": 100
+   },
+   "valid": 100,
+   "no_decode_step": 0,
+   "means_over_valid": {
+    "f1_official": 42.5654,
+    "f1_legacy": 42.3927,
+    "em": 29.0
+   },
+   "finish_reason": {
+    "stop": 81,
+    "length": 19
+   },
+   "stop_reason": {
+    "None": 100
+   },
+   "empty_answers": 0,
+   "hit_32_tokens": 20
+  },
+  "bf16": {
+   "classes": {
+    "valid": 100
+   },
+   "valid": 100,
+   "no_decode_step": 0,
+   "means_over_valid": {
+    "f1_official": 46.3583,
+    "f1_legacy": 46.3147,
+    "em": 33.0
+   },
+   "finish_reason": {
+    "stop": 75,
+    "length": 25
+   },
+   "stop_reason": {
+    "None": 100
+   },
+   "empty_answers": 0,
+   "hit_32_tokens": 27
+  }
+ },
+ "comparisons": {
+  "B_minus_BF16": {
+   "role": "primary",
+   "arms": [
+    "pad",
+    "bf16"
+   ],
+   "n_pairs": 100,
+   "metrics": {
+    "f1_official": {
+     "mean_x": 42.5654,
+     "mean_y": 46.3583,
+     "mean_diff_pp": -3.7929,
+     "ci95_paired_bootstrap": [
+      -7.8014,
+      -0.2408
+     ],
+     "improved": 14,
+     "tied": 69,
+     "worse": 17
+    },
+    "f1_legacy": {
+     "mean_x": 42.3927,
+     "mean_y": 46.3147,
+     "mean_diff_pp": -3.922,
+     "ci95_paired_bootstrap": [
+      -8.0615,
+      -0.2591
+     ],
+     "improved": 13,
+     "tied": 71,
+     "worse": 16
+    },
+    "em": {
+     "mean_x": 29.0,
+     "mean_y": 33.0,
+     "mean_diff_pp": -4.0,
+     "ci95_paired_bootstrap": [
+      -8.0,
+      -1.0
+     ],
+     "improved": 0,
+     "tied": 96,
+     "worse": 4
+    }
+   },
+   "status": "complete",
+   "margin_verdict": "inconclusive"
+  }
+ },
+ "strata_descriptive": {
+  "single": {
+   "items": 61,
+   "valid_pairs": 61,
+   "note": "descriptive only; not a replacement for the primary comparison",
+   "f1_official": {
+    "mean_pad": 44.4145,
+    "mean_bf16": 45.1796,
+    "mean_diff_pp": -0.7651
+   },
+   "f1_legacy": {
+    "mean_pad": 44.5391,
+    "mean_bf16": 45.1555,
+    "mean_diff_pp": -0.6164
+   },
+   "em": {
+    "mean_pad": 31.1475,
+    "mean_bf16": 31.1475,
+    "mean_diff_pp": 0.0
+   }
+  },
+  "two_chunk": {
+   "items": 39,
+   "valid_pairs": 39,
+   "note": "descriptive only; not a replacement for the primary comparison",
+   "f1_official": {
+    "mean_pad": 39.6731,
+    "mean_bf16": 48.202,
+    "mean_diff_pp": -8.5288
+   },
+   "f1_legacy": {
+    "mean_pad": 39.0355,
+    "mean_bf16": 48.1279,
+    "mean_diff_pp": -9.0924
+   },
+   "em": {
+    "mean_pad": 25.641,
+    "mean_bf16": 35.8974,
+    "mean_diff_pp": -10.2564
+   }
+  }
+ },
+ "limits": [
+  "descriptive evaluation of 100 fixed questions; not confirmatory",
+  "an interval that includes 0 is not evidence of equivalence",
+  "no item is added, removed or re-run after the results are seen",
+  "non-valid items are reported separately and never scored"
+ ]
+}

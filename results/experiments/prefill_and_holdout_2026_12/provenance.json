@@ -1,0 +1,155 @@
+{
+ "note": "Raw Pod archives, logs, spend ledgers and run kits are not published; their SHA-256 values are recorded here. frozen/ and tables/ files are LF-normalized copies of the files produced at run time (source SHA-256 as produced below).",
+ "published_files_source": {
+  "frozen/a3-local-report.json": {
+   "crlf_lines_normalized": 159,
+   "source_sha256_as_produced": "b8d8c25bac82fc9aee9693934288b69a07b83773161d443dfe771564ec29e1c7"
+  },
+  "frozen/a3-local-verdict.json": {
+   "crlf_lines_normalized": 1054,
+   "source_sha256_as_produced": "2174af28d9d6265531efd9e0fb1405d6b12c2f364597512a1997e29b55e31765"
+  },
+  "frozen/a4-local-verdict-NOT_VALID.json": {
+   "crlf_lines_normalized": 1111,
+   "source_sha256_as_produced": "31fe9de0cd6ae83897704375bf0285d53e134ea467cc51490f21c1ee4adf1501"
+  },
+  "frozen/a5-local-report.json": {
+   "crlf_lines_normalized": 742,
+   "source_sha256_as_produced": "328a86aa86528c8814af6477b171433b078e02b71ef45b735a9495e1f2f2836e"
+  },
+  "frozen/a5-local-verdict.json": {
+   "crlf_lines_normalized": 1721,
+   "source_sha256_as_produced": "1f3f40bd72bd54dae8ae7468e1d6ec113666c477244742c7a60ea89dffeefe6c"
+  },
+  "frozen/ho1-analysis.json": {
+   "crlf_lines_normalized": 0,
+   "source_sha256_as_produced": "59181bf26a7215bbb7ae8aa77ff5f17e16d5a9eb6bf7887189135886a7d25ff6"
+  },
+  "frozen/timed-ab-local-analysis.json": {
+   "crlf_lines_normalized": 349,
+   "source_sha256_as_produced": "2fbbd24d8d5f0eb335cc01e06a9fc458cce205e6a1295879583619e075fae90b"
+  },
+  "frozen/timed-ab-local-verdict.json": {
+   "crlf_lines_normalized": 1636,
+   "source_sha256_as_produced": "98fe9c2077c8edf2df3473cfd87b347685d96d61701b3c83d64535a3c596267d"
+  },
+  "tables/a3-requests.csv": {
+   "crlf_lines_normalized": 12,
+   "source_sha256_as_produced": "1842cf0d2135f85d60ce02421b50230e2c3d1b7939bc9360f17e80cd585a5dd9"
+  },
+  "tables/a5-g2-requests.csv": {
+   "crlf_lines_normalized": 23,
+   "source_sha256_as_produced": "73d61b8ee1ec70edd7a6ba64ba8ff9499708b68b6a28cd478e51fbd7c19f64ab"
+  },
+  "tables/ho1-per-item.csv": {
+   "crlf_lines_normalized": 201,
+   "source_sha256_as_produced": "11f28810d9ca2175de021764219db2cc03670d94bad926c8798b5339e8680737"
+  },
+  "tables/timed-ab-samples.csv": {
+   "crlf_lines_normalized": 121,
+   "source_sha256_as_produced": "539e67bcaee7ee99884ba45284696399b6a9eef36144940508ea4ae20320fa91"
+  }
+ },
+ "runs": {
+  "a3_timing": {
+   "archive": {
+    "file": "results-20261207T184032Z.tar.gz",
+    "sha256": "637ddecbad265fabc0035d99209631822562abba271b249933709c84735cf52a"
+   },
+   "bundle_sha256": "e331bc224446f60c34e214cbb4930353698d2957af6bbe846bfeebed1be9976a",
+   "gpu": "NVIDIA H100 80GB HBM3 (RunPod, SECURE)",
+   "job": "LLAMA-PREFILL-AB-TIMING-D-RP",
+   "pod_id": "m5eguqva0ytb5k",
+   "spend_final": {
+    "pod_id": "m5eguqva0ytb5k",
+    "rate_usd_per_h": 4.39,
+    "status": "completed",
+    "upper_bound_usd": 0.92,
+    "utc": "20261207T184105Z",
+    "verified": true,
+    "wall_seconds": 753
+   },
+   "transfer_verified": true
+  },
+  "a4_g2_NOT_VALID": {
+   "archive": {
+    "file": "results-20261207T220527Z.tar.gz",
+    "sha256": "5734accc260140220bfe6027777814e7c956d185d79cd7deadb260d7c45a0132"
+   },
+   "bundle_sha256": "dc9f2a0cebdc56a84897218552a52f2dcdee6cce9a4d13217b40ac9a39d85539",
+   "gpu": "NVIDIA H100 80GB HBM3 (RunPod, SECURE)",
+   "job": "LLAMA-PREFILL-AB-G2-D-RP",
+   "pod_id": "ycemhi5ipzg5jx",
+   "spend_final": {
+    "pod_id": "ycemhi5ipzg5jx",
+    "rate_usd_per_h": 4.39,
+    "status": "completed",
+    "upper_bound_usd": 1.57,
+    "utc": "20261207T220559Z",
+    "verified": true,
+    "wall_seconds": 1284
+   },
+   "transfer_verified": true
+  },
+  "a5_g2": {
+   "archive": {
+    "file": "results-20261207T224229Z.tar.gz",
+    "sha256": "4b256485dede8ce923d1014056d518f00f523f2226394557cf141e79fef203fc"
+   },
+   "bundle_sha256": "1aefc3d13d09a0bf71b4e7b53e7db5535716d176197af63277c1c29b95fa0d4d",
+   "gpu": "NVIDIA H100 80GB HBM3 (RunPod, SECURE)",
+   "job": "LLAMA-PREFILL-AB-G2-D-RP",
+   "pod_id": "pfvej4t1q5ecf1",
+   "spend_final": {
+    "pod_id": "pfvej4t1q5ecf1",
+    "rate_usd_per_h": 4.39,
+    "status": "completed",
+    "upper_bound_usd": 1.32,
+    "utc": "20261207T224301Z",
+    "verified": true,
+    "wall_seconds": 1080
+   },
+   "transfer_verified": true
+  },
+  "qwen_hqa_holdout_ho1": {
+   "archive": {
+    "file": "results-20261203T204832Z.tar.gz",
+    "sha256": "32baa71b1185f66b400faed24a576ae3f5b7d52cd571c0fa4bb1d659e56e0f1a"
+   },
+   "bundle_sha256": "c1224f4cae7dd38ea0a97871ea6292c1a3e4b8948337ff3a6ca5aa1e4f361eab",
+   "gpu": "NVIDIA H100 80GB HBM3 (RunPod, SECURE)",
+   "job": "QSP-HQA-HO1",
+   "pod_id": "zvjghrthf9aydd",
+   "spend_final": {
+    "pod_id": "zvjghrthf9aydd",
+    "rate_usd_per_h": 4.39,
+    "status": "completed",
+    "upper_bound_usd": 1.6,
+    "utc": "20261203T204907Z",
+    "verified": true,
+    "wall_seconds": 1311
+   },
+   "transfer_verified": true
+  },
+  "timed_ab": {
+   "archive": {
+    "file": "results-20261207T032927Z.tar.gz",
+    "sha256": "21e941b518f5f15c02ff355eb7ddaa5912ade2a69219cb1080aa00fd7dc97d88"
+   },
+   "bundle_sha256": "bf73abd2ff40ecaee125f25549ce1eab40c9f81341f1a15afbb3884859007c12",
+   "gpu": "NVIDIA H100 80GB HBM3 (RunPod, SECURE)",
+   "job": "LLAMA-PREFILL-AB-TIMED-RP",
+   "pod_id": "u7q6x12x4gzry3",
+   "spend_final": {
+    "pod_id": "u7q6x12x4gzry3",
+    "rate_usd_per_h": 4.39,
+    "status": "completed",
+    "upper_bound_usd": 1.44,
+    "utc": "20261207T032959Z",
+    "verified": true,
+    "wall_seconds": 1181
+   },
+   "transfer_verified": true
+  }
+ }
+}

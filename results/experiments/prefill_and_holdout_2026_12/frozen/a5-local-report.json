@@ -1,0 +1,742 @@
+{
+ "by_order": {
+  "control_first": {
+   "control_leg": "DCTLA",
+   "g2_leg": "DG2A",
+   "median_chunk2_window_ms": 16914.461,
+   "median_g2_ms": 15876.202,
+   "median_ttft_ms_control": 16592.884,
+   "median_ttft_ms_g2": 17069.584,
+   "median_wrapper_overhead_est_ms": 207.102,
+   "ttft_delta_ms": 476.7,
+   "ttft_ratio": 1.02873
+  },
+  "g2_first": {
+   "control_leg": "DCTLB",
+   "g2_leg": "DG2B",
+   "median_chunk2_window_ms": 16947.972,
+   "median_g2_ms": 15911.256,
+   "median_ttft_ms_control": 16341.688,
+   "median_ttft_ms_g2": 17103.613,
+   "median_wrapper_overhead_est_ms": 404.862,
+   "ttft_delta_ms": 761.926,
+   "ttft_ratio": 1.04662
+  }
+ },
+ "definitions": {
+  "double_count": "nested ranges: tail_prep runs inside emit_tail; its time is counted once (exclusive). Checked per request: sum of the exclusive G2 times == inclusive time of the outermost G2 calls, and the naive inclusive sum exceeds it by exactly the inclusive time of G2 calls nested in G2 calls",
+  "exec_env_outputs": "a3 checks unchanged (timing_check.py): the executing pid writes its own environment record; output hashes",
+  "g2_ms": "per request, second chunk only: sum of the EXCLUSIVE host times of chunk_plan_init (cache_update_chunk_write), apply_step (cache_update_per_token), emit_tail without tail_prep (tail_attention) and tail_prep; perf_counter on the host; GPU work launched there runs asynchronously and is not in it unless the host waited for it inside the range",
+  "no_timed_jit_cause": "the check rule is unchanged (it fails unless the cache diff between WARMUP_END and MEASUREMENT_END is empty); its cause is reported separately: missing_end_snapshot (the worker never printed EXP5_MEASUREMENT_END, e.g. killed at its timeout: nothing was measured), missing_warmup_snapshot, or cache_changed (files listed)",
+  "ttft_delta_by_order": "per order, median measured TTFT (reps 0..9) of the G2 leg minus the control leg of that pair; their mean balances the order (ABBA); the G2 wrapper overhead is estimated as calls x wrap_cal ns per call",
+  "window": "host time of the second chunk step (Worker.execute_model), as in a3"
+ },
+ "g2_legs_measured_medians": {
+  "DG2A": {
+   "cache_update_chunk_write_ms": 2896.291,
+   "cache_update_per_token_ms": 816.939,
+   "chunk2_window_ms": 16914.461,
+   "g2_ms": 15876.202,
+   "g2_naive_inclusive_sum_ms": 24041.948,
+   "g2_nested_counted_once_ms": 8165.747,
+   "g2_share_of_window": 0.9391,
+   "layer_inclusive_ms": 16903.438,
+   "sd_inclusive_ms": 16902.513,
+   "tail_attention_ms": 3995.779,
+   "tail_prep_ms": 8165.747,
+   "wrap_cal_ns_per_call": [
+    532.1,
+    535.5,
+    516.2
+   ],
+   "wrapper_overhead_est_ms": 207.102
+  },
+  "DG2B": {
+   "cache_update_chunk_write_ms": 2845.022,
+   "cache_update_per_token_ms": 810.788,
+   "chunk2_window_ms": 16947.972,
+   "g2_ms": 15911.256,
+   "g2_naive_inclusive_sum_ms": 24146.328,
+   "g2_nested_counted_once_ms": 8235.072,
+   "g2_share_of_window": 0.9392,
+   "layer_inclusive_ms": 16935.772,
+   "sd_inclusive_ms": 16934.722,
+   "tail_attention_ms": 4010.47,
+   "tail_prep_ms": 8235.072,
+   "wrap_cal_ns_per_call": [
+    1040.2,
+    1040.3,
+    993.1
+   ],
+   "wrapper_overhead_est_ms": 404.862
+  }
+ },
+ "g2_requests": [
+  {
+   "cache_update_chunk_write_ms": 2862.194,
+   "cache_update_per_token_ms": 813.131,
+   "chunk2_window_ms": 16959.004,
+   "g2_ms": 15919.855,
+   "g2_naive_inclusive_sum_ms": 24123.641,
+   "g2_nested_counted_once_ms": 8203.786,
+   "g2_share_of_window": 0.9387,
+   "layer_inclusive_ms": 16946.037,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "warmup",
+   "sd_inclusive_ms": 16942.755,
+   "tail_attention_ms": 4040.743,
+   "tail_prep_ms": 8203.786,
+   "ttft_ms": 17150.084257125854,
+   "worker_index": 0,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2956.796,
+   "cache_update_per_token_ms": 818.482,
+   "chunk2_window_ms": 17108.486,
+   "g2_ms": 16081.346,
+   "g2_naive_inclusive_sum_ms": 24348.356,
+   "g2_nested_counted_once_ms": 8267.009,
+   "g2_share_of_window": 0.94,
+   "layer_inclusive_ms": 17096.346,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 17095.308,
+   "tail_attention_ms": 4039.059,
+   "tail_prep_ms": 8267.009,
+   "ttft_ms": 17265.299797058105,
+   "worker_index": 1,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2901.382,
+   "cache_update_per_token_ms": 815.397,
+   "chunk2_window_ms": 16952.461,
+   "g2_ms": 15917.865,
+   "g2_naive_inclusive_sum_ms": 24123.618,
+   "g2_nested_counted_once_ms": 8205.753,
+   "g2_share_of_window": 0.939,
+   "layer_inclusive_ms": 16940.638,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16939.64,
+   "tail_attention_ms": 3995.333,
+   "tail_prep_ms": 8205.753,
+   "ttft_ms": 17107.940435409546,
+   "worker_index": 2,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2900.65,
+   "cache_update_per_token_ms": 822.167,
+   "chunk2_window_ms": 16943.549,
+   "g2_ms": 15903.695,
+   "g2_naive_inclusive_sum_ms": 24075.85,
+   "g2_nested_counted_once_ms": 8172.156,
+   "g2_share_of_window": 0.9386,
+   "layer_inclusive_ms": 16932.288,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16931.362,
+   "tail_attention_ms": 4008.722,
+   "tail_prep_ms": 8172.156,
+   "ttft_ms": 17099.141836166382,
+   "worker_index": 3,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2882.377,
+   "cache_update_per_token_ms": 820.486,
+   "chunk2_window_ms": 16879.46,
+   "g2_ms": 15826.448,
+   "g2_naive_inclusive_sum_ms": 23956.861,
+   "g2_nested_counted_once_ms": 8130.413,
+   "g2_share_of_window": 0.9376,
+   "layer_inclusive_ms": 16868.734,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16867.835,
+   "tail_attention_ms": 3993.172,
+   "tail_prep_ms": 8130.413,
+   "ttft_ms": 17034.80052947998,
+   "worker_index": 4,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2835.785,
+   "cache_update_per_token_ms": 811.81,
+   "chunk2_window_ms": 16748.713,
+   "g2_ms": 15731.042,
+   "g2_naive_inclusive_sum_ms": 23843.975,
+   "g2_nested_counted_once_ms": 8112.933,
+   "g2_share_of_window": 0.9392,
+   "layer_inclusive_ms": 16737.853,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16736.875,
+   "tail_attention_ms": 3970.514,
+   "tail_prep_ms": 8112.933,
+   "ttft_ms": 16905.237674713135,
+   "worker_index": 5,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2906.924,
+   "cache_update_per_token_ms": 813.257,
+   "chunk2_window_ms": 17058.621,
+   "g2_ms": 16029.603,
+   "g2_naive_inclusive_sum_ms": 24323.58,
+   "g2_nested_counted_once_ms": 8293.977,
+   "g2_share_of_window": 0.9397,
+   "layer_inclusive_ms": 17047.925,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 17047.041,
+   "tail_attention_ms": 4015.445,
+   "tail_prep_ms": 8293.977,
+   "ttft_ms": 17213.96255493164,
+   "worker_index": 6,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2850.311,
+   "cache_update_per_token_ms": 814.911,
+   "chunk2_window_ms": 16757.24,
+   "g2_ms": 15736.051,
+   "g2_naive_inclusive_sum_ms": 23838.178,
+   "g2_nested_counted_once_ms": 8102.127,
+   "g2_share_of_window": 0.9391,
+   "layer_inclusive_ms": 16746.273,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16745.361,
+   "tail_attention_ms": 3968.701,
+   "tail_prep_ms": 8102.127,
+   "ttft_ms": 16912.787437438965,
+   "worker_index": 7,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2891.932,
+   "cache_update_per_token_ms": 814.583,
+   "chunk2_window_ms": 16842.028,
+   "g2_ms": 15817.13,
+   "g2_naive_inclusive_sum_ms": 23939.446,
+   "g2_nested_counted_once_ms": 8122.315,
+   "g2_share_of_window": 0.9391,
+   "layer_inclusive_ms": 16831.115,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16830.212,
+   "tail_attention_ms": 3988.3,
+   "tail_prep_ms": 8122.315,
+   "ttft_ms": 16997.13921546936,
+   "worker_index": 8,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2872.992,
+   "cache_update_per_token_ms": 820.156,
+   "chunk2_window_ms": 16885.373,
+   "g2_ms": 15848.71,
+   "g2_naive_inclusive_sum_ms": 24008.047,
+   "g2_nested_counted_once_ms": 8159.337,
+   "g2_share_of_window": 0.9386,
+   "layer_inclusive_ms": 16874.587,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16873.663,
+   "tail_attention_ms": 3996.225,
+   "tail_prep_ms": 8159.337,
+   "ttft_ms": 17040.02618789673,
+   "worker_index": 9,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 2955.895,
+   "cache_update_per_token_ms": 839.643,
+   "chunk2_window_ms": 17402.502,
+   "g2_ms": 16342.678,
+   "g2_naive_inclusive_sum_ms": 24754.099,
+   "g2_nested_counted_once_ms": 8411.42,
+   "g2_share_of_window": 0.9391,
+   "layer_inclusive_ms": 17391.155,
+   "leg": "DG2A",
+   "order": "control_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 17390.226,
+   "tail_attention_ms": 4135.719,
+   "tail_prep_ms": 8411.42,
+   "ttft_ms": 17557.780742645264,
+   "worker_index": 10,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 207.102
+  },
+  {
+   "cache_update_chunk_write_ms": 3055.777,
+   "cache_update_per_token_ms": 859.35,
+   "chunk2_window_ms": 18175.226,
+   "g2_ms": 17044.702,
+   "g2_naive_inclusive_sum_ms": 25882.895,
+   "g2_nested_counted_once_ms": 8838.194,
+   "g2_share_of_window": 0.9378,
+   "layer_inclusive_ms": 18160.985,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "warmup",
+   "sd_inclusive_ms": 18157.73,
+   "tail_attention_ms": 4291.381,
+   "tail_prep_ms": 8838.194,
+   "ttft_ms": 18405.01356124878,
+   "worker_index": 0,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2812.268,
+   "cache_update_per_token_ms": 807.816,
+   "chunk2_window_ms": 16783.748,
+   "g2_ms": 15755.515,
+   "g2_naive_inclusive_sum_ms": 23916.69,
+   "g2_nested_counted_once_ms": 8161.174,
+   "g2_share_of_window": 0.9387,
+   "layer_inclusive_ms": 16771.94,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16770.916,
+   "tail_attention_ms": 3974.256,
+   "tail_prep_ms": 8161.174,
+   "ttft_ms": 16940.847158432007,
+   "worker_index": 1,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2846.097,
+   "cache_update_per_token_ms": 814.073,
+   "chunk2_window_ms": 16923.521,
+   "g2_ms": 15886.167,
+   "g2_naive_inclusive_sum_ms": 24087.931,
+   "g2_nested_counted_once_ms": 8201.764,
+   "g2_share_of_window": 0.9387,
+   "layer_inclusive_ms": 16912.822,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16911.86,
+   "tail_attention_ms": 4024.234,
+   "tail_prep_ms": 8201.764,
+   "ttft_ms": 17078.770875930786,
+   "worker_index": 2,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2835.871,
+   "cache_update_per_token_ms": 812.692,
+   "chunk2_window_ms": 16932.051,
+   "g2_ms": 15889.326,
+   "g2_naive_inclusive_sum_ms": 24115.21,
+   "g2_nested_counted_once_ms": 8225.884,
+   "g2_share_of_window": 0.9384,
+   "layer_inclusive_ms": 16920.581,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16919.642,
+   "tail_attention_ms": 4014.879,
+   "tail_prep_ms": 8225.884,
+   "ttft_ms": 17088.497638702393,
+   "worker_index": 3,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2888.456,
+   "cache_update_per_token_ms": 809.687,
+   "chunk2_window_ms": 17121.993,
+   "g2_ms": 16075.039,
+   "g2_naive_inclusive_sum_ms": 24445.875,
+   "g2_nested_counted_once_ms": 8370.836,
+   "g2_share_of_window": 0.9389,
+   "layer_inclusive_ms": 17107.399,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 17106.218,
+   "tail_attention_ms": 4006.06,
+   "tail_prep_ms": 8370.836,
+   "ttft_ms": 17277.794361114502,
+   "worker_index": 4,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2872.702,
+   "cache_update_per_token_ms": 811.889,
+   "chunk2_window_ms": 17058.393,
+   "g2_ms": 16024.252,
+   "g2_naive_inclusive_sum_ms": 24348.068,
+   "g2_nested_counted_once_ms": 8323.815,
+   "g2_share_of_window": 0.9394,
+   "layer_inclusive_ms": 17045.739,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 17044.685,
+   "tail_attention_ms": 4015.847,
+   "tail_prep_ms": 8323.815,
+   "ttft_ms": 17215.068101882935,
+   "worker_index": 5,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2822.719,
+   "cache_update_per_token_ms": 814.074,
+   "chunk2_window_ms": 16963.893,
+   "g2_ms": 15933.187,
+   "g2_naive_inclusive_sum_ms": 24177.447,
+   "g2_nested_counted_once_ms": 8244.26,
+   "g2_share_of_window": 0.9392,
+   "layer_inclusive_ms": 16952.828,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16951.906,
+   "tail_attention_ms": 4052.135,
+   "tail_prep_ms": 8244.26,
+   "ttft_ms": 17118.72887611389,
+   "worker_index": 6,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2843.947,
+   "cache_update_per_token_ms": 807.945,
+   "chunk2_window_ms": 16842.695,
+   "g2_ms": 15818.844,
+   "g2_naive_inclusive_sum_ms": 23996.208,
+   "g2_nested_counted_once_ms": 8177.364,
+   "g2_share_of_window": 0.9392,
+   "layer_inclusive_ms": 16830.735,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16829.749,
+   "tail_attention_ms": 3989.588,
+   "tail_prep_ms": 8177.364,
+   "ttft_ms": 16998.49581718445,
+   "worker_index": 7,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2821.216,
+   "cache_update_per_token_ms": 806.114,
+   "chunk2_window_ms": 16825.638,
+   "g2_ms": 15803.666,
+   "g2_naive_inclusive_sum_ms": 24002.008,
+   "g2_nested_counted_once_ms": 8198.342,
+   "g2_share_of_window": 0.9393,
+   "layer_inclusive_ms": 16812.239,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16811.095,
+   "tail_attention_ms": 3977.994,
+   "tail_prep_ms": 8198.342,
+   "ttft_ms": 16981.548309326172,
+   "worker_index": 8,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2872.85,
+   "cache_update_per_token_ms": 814.524,
+   "chunk2_window_ms": 17099.643,
+   "g2_ms": 16058.496,
+   "g2_naive_inclusive_sum_ms": 24405.578,
+   "g2_nested_counted_once_ms": 8347.083,
+   "g2_share_of_window": 0.9391,
+   "layer_inclusive_ms": 17084.441,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 17083.214,
+   "tail_attention_ms": 4024.039,
+   "tail_prep_ms": 8347.083,
+   "ttft_ms": 17255.624055862427,
+   "worker_index": 9,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  },
+  {
+   "cache_update_chunk_write_ms": 2851.173,
+   "cache_update_per_token_ms": 807.44,
+   "chunk2_window_ms": 16965.42,
+   "g2_ms": 15936.713,
+   "g2_naive_inclusive_sum_ms": 24218.456,
+   "g2_nested_counted_once_ms": 8281.743,
+   "g2_share_of_window": 0.9394,
+   "layer_inclusive_ms": 16950.964,
+   "leg": "DG2B",
+   "order": "g2_first",
+   "phase": "measured",
+   "sd_inclusive_ms": 16949.803,
+   "tail_attention_ms": 3996.356,
+   "tail_prep_ms": 8281.743,
+   "ttft_ms": 17122.461318969727,
+   "worker_index": 10,
+   "wrapped_calls": 389216,
+   "wrapper_overhead_est_ms": 404.862
+  }
+ ],
+ "note": "descriptive only; one process per leg; ABBA order; host-side times (no GPU busy time); no inference",
+ "run_valid": true,
+ "status": "result",
+ "ttft_delta_ms_mean_of_orders": 619.313,
+ "ttft_requests": [
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 29098.060846328735,
+   "worker_index": 0
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16492.78974533081,
+   "worker_index": 1
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16540.64631462097,
+   "worker_index": 2
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16690.55223464966,
+   "worker_index": 3
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16593.07885169983,
+   "worker_index": 4
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16668.709993362427,
+   "worker_index": 5
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16739.624977111816,
+   "worker_index": 6
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16465.882062911987,
+   "worker_index": 7
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16592.68856048584,
+   "worker_index": 8
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16534.043550491333,
+   "worker_index": 9
+  },
+  {
+   "leg": "DCTLA",
+   "ttft_ms": 16640.72036743164,
+   "worker_index": 10
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 17150.084257125854,
+   "worker_index": 0
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 17265.299797058105,
+   "worker_index": 1
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 17107.940435409546,
+   "worker_index": 2
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 17099.141836166382,
+   "worker_index": 3
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 17034.80052947998,
+   "worker_index": 4
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 16905.237674713135,
+   "worker_index": 5
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 17213.96255493164,
+   "worker_index": 6
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 16912.787437438965,
+   "worker_index": 7
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 16997.13921546936,
+   "worker_index": 8
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 17040.02618789673,
+   "worker_index": 9
+  },
+  {
+   "leg": "DG2A",
+   "ttft_ms": 17557.780742645264,
+   "worker_index": 10
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 18405.01356124878,
+   "worker_index": 0
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 16940.847158432007,
+   "worker_index": 1
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 17078.770875930786,
+   "worker_index": 2
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 17088.497638702393,
+   "worker_index": 3
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 17277.794361114502,
+   "worker_index": 4
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 17215.068101882935,
+   "worker_index": 5
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 17118.72887611389,
+   "worker_index": 6
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 16998.49581718445,
+   "worker_index": 7
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 16981.548309326172,
+   "worker_index": 8
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 17255.624055862427,
+   "worker_index": 9
+  },
+  {
+   "leg": "DG2B",
+   "ttft_ms": 17122.461318969727,
+   "worker_index": 10
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16376.914978027344,
+   "worker_index": 0
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16110.902547836304,
+   "worker_index": 1
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16196.131467819214,
+   "worker_index": 2
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16212.455034255981,
+   "worker_index": 3
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16339.787721633911,
+   "worker_index": 4
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16237.5648021698,
+   "worker_index": 5
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16353.478908538818,
+   "worker_index": 6
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16455.313444137573,
+   "worker_index": 7
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16435.566186904907,
+   "worker_index": 8
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16369.050979614258,
+   "worker_index": 9
+  },
+  {
+   "leg": "DCTLB",
+   "ttft_ms": 16343.587398529053,
+   "worker_index": 10
+  }
+ ]
+}
