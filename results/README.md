@@ -1,6 +1,6 @@
 # RABIT-KV Results
 
-## Latest experimental results (December 2026)
+## Latest experimental results 
 
 A consolidated view of the latest available results. B denotes the padding fix; C denotes the padding fix with BF16 key minima. Paged-pool capacity and full-device memory are distinct measures.
 
