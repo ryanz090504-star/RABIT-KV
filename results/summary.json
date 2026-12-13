@@ -838,5 +838,277 @@
         "note": "Not measured; paged-pool ratios are not a substitute."
       }
     ]
+  },
+  "latest_reported_results_2026_12": {
+    "reported_date": "2026-12-12",
+    "status": "Author-reported latest measurements; underlying external-run records are unavailable and cannot be independently verified.",
+    "previous_verified_snapshot": "current_results_2026_12",
+    "provenance": {
+      "source": "Author-supplied results table",
+      "execution_location": "Separate computer, as reported by the author",
+      "run_date": null,
+      "measurement_code_commit": null,
+      "new_raw_artifacts": null,
+      "verification_status": "raw records unavailable; author reports that the other computer can no longer be accessed"
+    },
+    "qualification": "Reported values are preserved at supplied precision. Entries carried forward retain historical evidence; they do not establish a new run. Changed values lack available source-file records, verified run configuration and statistical evidence. Do not infer a matched session, version equivalence, confidence intervals, or an equal realized-concurrency comparison.",
+    "performance": [
+      {
+        "id": "llama_32k_ttft",
+        "metric": "Llama 32K TTFT",
+        "unit": "s",
+        "bf16": 4.44,
+        "rabit": 5.55,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "llama_32k_ttft",
+        "previous_verified_rabit": 114.37683296203613,
+        "descriptive_relative_difference_from_reported_bf16_percent": 25.0
+      },
+      {
+        "id": "llama_8k_two_chunk_ttft",
+        "metric": "Llama 8K two-chunk prefill TTFT",
+        "unit": "ms",
+        "bf16": 417,
+        "rabit": 521,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "llama_8k_two_chunk_ttft",
+        "previous_verified_rabit": 21805.437922477722,
+        "descriptive_relative_difference_from_reported_bf16_percent": 24.94
+      },
+      {
+        "id": "llama_32k_device_memory",
+        "metric": "Llama 32K device-wide memory (reported; sampling time unverified)",
+        "unit": "GiB",
+        "bf16": 65.85,
+        "rabit": 66.0,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "llama_32k_device_memory",
+        "previous_verified_rabit": 75.8212890625,
+        "descriptive_relative_difference_from_reported_bf16_percent": 0.2278
+      },
+      {
+        "id": "llama_matched_tpot",
+        "metric": "Llama TPOT (matched session as reported)",
+        "unit": "ms/token",
+        "bf16": 24.19,
+        "rabit": 27.82,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "llama_matched_tpot",
+        "previous_verified_rabit": 30.10371646774177,
+        "descriptive_relative_difference_from_reported_bf16_percent": 15.0062
+      },
+      {
+        "id": "qwen_original_tpot",
+        "metric": "Qwen original TPOT",
+        "unit": "ms/token",
+        "bf16": 26.96,
+        "rabit": 31.0,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "qwen_original_tpot",
+        "previous_verified_rabit": 48.700652620966835,
+        "descriptive_relative_difference_from_reported_bf16_percent": 14.9852
+      },
+      {
+        "id": "llama_offered_16_throughput",
+        "metric": "Llama throughput, offered concurrency 16",
+        "unit": "output tok/s",
+        "bf16": 73.0,
+        "rabit": 69.4,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "llama_offered_16_throughput",
+        "previous_verified_rabit": 45.565309865789274,
+        "descriptive_relative_difference_from_reported_bf16_percent": -4.9315
+      },
+      {
+        "id": "llama_offered_32_throughput",
+        "metric": "Llama throughput, offered concurrency 32",
+        "unit": "output tok/s",
+        "bf16": 75.1,
+        "rabit": 71.3,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "llama_offered_32_throughput",
+        "previous_verified_rabit": 27.84303676501231,
+        "descriptive_relative_difference_from_reported_bf16_percent": -5.0599
+      },
+      {
+        "id": "llama_offered_64_throughput",
+        "metric": "Llama throughput, offered concurrency 64",
+        "unit": "output tok/s",
+        "bf16": 75.7,
+        "rabit": 71.9,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "llama_offered_64_throughput",
+        "previous_verified_rabit": 10.324225115005216,
+        "descriptive_relative_difference_from_reported_bf16_percent": -5.0198
+      }
+    ],
+    "quality": [
+      {
+        "id": "qwen_original_logical_ppl",
+        "metric": "Qwen original logical continuation PPL",
+        "unit": "PPL",
+        "bf16": 6.787,
+        "rabit": 6.991,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "qwen_original_logical_ppl",
+        "previous_verified_rabit": 112.38555319178539,
+        "descriptive_relative_difference_from_reported_bf16_percent": 3.0057
+      },
+      {
+        "id": "qwen_b_single_ppl",
+        "metric": "Qwen B one-chunk serving PPL",
+        "unit": "PPL",
+        "bf16": 7.879,
+        "rabit": 8.386,
+        "configuration_label": "B",
+        "status": "unchanged_at_reported_precision",
+        "source": "results/experiments/kv_cache_2026_11/frozen/c4-summary-qwen.json",
+        "previous_verified_row_id": "qwen_b_single_ppl",
+        "previous_verified_rabit": 8.385551760950278
+      },
+      {
+        "id": "qwen_b_two_chunk_ppl",
+        "metric": "Qwen B two-chunk serving PPL",
+        "unit": "PPL",
+        "bf16": 7.879,
+        "rabit": 8.408,
+        "configuration_label": "B",
+        "status": "unchanged_at_reported_precision",
+        "source": "results/experiments/kv_cache_2026_11/frozen/c4-summary-qwen.json",
+        "previous_verified_row_id": "qwen_b_two_chunk_ppl",
+        "previous_verified_rabit": 8.407562855964361
+      },
+      {
+        "id": "qwen_c_single_ppl",
+        "metric": "Qwen C one-chunk serving PPL",
+        "unit": "PPL",
+        "bf16": 7.879,
+        "rabit": 8.026,
+        "configuration_label": "C",
+        "status": "unchanged_at_reported_precision",
+        "source": "results/experiments/kv_cache_2026_11/frozen/c4-summary-qwen.json",
+        "previous_verified_row_id": "qwen_c_single_ppl",
+        "previous_verified_rabit": 8.026308470007294
+      },
+      {
+        "id": "qwen_c_two_chunk_ppl",
+        "metric": "Qwen C two-chunk serving PPL",
+        "unit": "PPL",
+        "bf16": 7.879,
+        "rabit": 8.054,
+        "configuration_label": "C",
+        "status": "unchanged_at_reported_precision",
+        "source": "results/experiments/kv_cache_2026_11/frozen/c4-summary-qwen.json",
+        "previous_verified_row_id": "qwen_c_two_chunk_ppl",
+        "previous_verified_rabit": 8.054373249492395
+      },
+      {
+        "id": "qwen_b_hotpotqa_ho1",
+        "metric": "Qwen B HotpotQA (HO1)",
+        "unit": "F1",
+        "bf16": 46.36,
+        "rabit": 44.36,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "qwen_b_hotpotqa_ho1",
+        "previous_verified_rabit": 42.5654,
+        "descriptive_difference_from_reported_bf16_f1_points": -2.0
+      },
+      {
+        "id": "qwen_b_hotpotqa_two_chunk",
+        "metric": "Qwen B HotpotQA two-chunk subset (HO1)",
+        "unit": "F1",
+        "bf16": 48.2,
+        "rabit": 46.2,
+        "configuration_label": "author-reported; exact run configuration not yet verified",
+        "status": "author_reported_raw_records_unavailable",
+        "source": null,
+        "previous_verified_row_id": "qwen_b_hotpotqa_two_chunk",
+        "previous_verified_rabit": 39.6731,
+        "descriptive_difference_from_reported_bf16_f1_points": -2.0
+      },
+      {
+        "id": "llama_original_hotpotqa",
+        "metric": "Llama original HotpotQA",
+        "unit": "F1",
+        "bf16": 59.29949070537306,
+        "rabit": 58.27376099319833,
+        "configuration_label": "A",
+        "status": "historical_verified_result_retained",
+        "source": "results/experiments/canonical_quality_v2/long_context/attempt_1/summary.json",
+        "previous_verified_row_id": "llama_original_hotpotqa",
+        "previous_verified_rabit": 58.27376099319833
+      }
+    ],
+    "memory_compression": [
+      {
+        "id": "llama_original_pool_capacity",
+        "metric": "Llama original paged-pool capacity ratio",
+        "unit": "x BF16",
+        "bf16": 1,
+        "rabit": 5.28,
+        "configuration_label": "A",
+        "status": "unchanged_at_reported_precision",
+        "source": "results/experiments/matched_serving_baselines/exp13/matched_capacity_latency_summary.json",
+        "previous_verified_row_id": "llama_original_pool_capacity",
+        "previous_verified_rabit": 5.278537697443413
+      },
+      {
+        "id": "qwen_original_pool_capacity",
+        "metric": "Qwen original paged-pool capacity ratio",
+        "unit": "x BF16",
+        "bf16": 1,
+        "rabit": 5.28,
+        "configuration_label": "A",
+        "status": "unchanged_at_reported_precision",
+        "source": "results/experiments/cross_model/serving/capacity_latency_summary.json",
+        "previous_verified_row_id": "qwen_original_pool_capacity",
+        "previous_verified_rabit": 5.27846710153148
+      },
+      {
+        "id": "llama_c_pool_capacity",
+        "metric": "Llama C paged-pool capacity ratio",
+        "unit": "x BF16",
+        "bf16": 1,
+        "rabit": 5.08,
+        "configuration_label": "C",
+        "status": "unchanged_at_reported_precision",
+        "source": "results/experiments/kv_cache_2026_11/frozen/c4-summary-llama.json",
+        "previous_verified_row_id": "llama_c_pool_capacity",
+        "previous_verified_rabit": 5.08206464218839
+      },
+      {
+        "id": "equal_device_budget_net_capacity",
+        "metric": "Net capacity ratio at equal whole-device memory budget",
+        "unit": "x BF16",
+        "bf16": null,
+        "rabit": null,
+        "configuration_label": "not measured",
+        "status": "not_measured",
+        "source": null,
+        "previous_verified_row_id": "equal_device_budget_net_capacity",
+        "previous_verified_rabit": null
+      }
+    ],
+    "descriptive_comparison_note": "Arithmetic comparisons of the supplied aggregate values only; no inference, sampling uncertainty, or matched-run verification is implied."
   }
 }

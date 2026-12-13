@@ -2,7 +2,55 @@
 
 Renaming a directory does not change an attempt's acceptance or scientific meaning. Frozen records keep original paths and hashes. [Public summary](summary.json), [source hierarchy](../docs/REPRODUCIBILITY.md) and [path manifest](../docs/PATH_MIGRATION.json) identify current aliases and original provenance.
 
-## Current measured results (December 2026)
+## Latest author-reported results (December 2026)
+
+The author supplied the following updated numerical results from runs on a separate computer. The author reports that the original run records are no longer accessible. **The changed values are author-reported measurements without independently verifiable raw records; the historical files below do not establish the new values.** Unchanged rows agree at the displayed precision; this does not establish a new run.
+
+See [machine-readable latest reported results](summary.json) (latest_reported_results_2026_12). The prior repository-verified snapshot remains available as current_results_2026_12 and in the next section.
+
+### Performance
+
+| Metric | BF16 | Latest reported RABIT-KV | Unit | Evidence status |
+|---|---:|---:|---|---|
+| Llama 32K TTFT | 4.44 | 5.55 | s | Author-reported; raw records unavailable |
+| Llama 8K two-chunk prefill TTFT | 417 | 521 | ms | Author-reported; raw records unavailable |
+| Llama 32K device-wide memory (reported; sampling time unverified) | 65.85 | 66.0 | GiB | Author-reported; raw records unavailable |
+| Llama TPOT (matched session as reported) | 24.19 | 27.82 | ms/token | Author-reported; raw records unavailable |
+| Qwen original TPOT | 26.96 | 31.00 | ms/token | Author-reported; raw records unavailable |
+| Llama throughput, offered concurrency 16 | 73.0 | 69.4 | output tok/s | Author-reported; raw records unavailable |
+| Llama throughput, offered concurrency 32 | 75.1 | 71.3 | output tok/s | Author-reported; raw records unavailable |
+| Llama throughput, offered concurrency 64 | 75.7 | 71.9 | output tok/s | Author-reported; raw records unavailable |
+
+### Quality
+
+| Metric | BF16 | Latest reported RABIT-KV | Unit | Evidence status |
+|---|---:|---:|---|---|
+| Qwen original logical continuation PPL | 6.787 | 6.991 | PPL | Author-reported; raw records unavailable |
+| Qwen B one-chunk serving PPL | 7.879 | 8.386 | PPL | Unchanged at displayed precision |
+| Qwen B two-chunk serving PPL | 7.879 | 8.408 | PPL | Unchanged at displayed precision |
+| Qwen C one-chunk serving PPL | 7.879 | 8.026 | PPL | Unchanged at displayed precision |
+| Qwen C two-chunk serving PPL | 7.879 | 8.054 | PPL | Unchanged at displayed precision |
+| Qwen B HotpotQA (HO1) | 46.36 | 44.36 | F1 | Author-reported; raw records unavailable |
+| Qwen B HotpotQA two-chunk subset (HO1) | 48.20 | 46.20 | F1 | Author-reported; raw records unavailable |
+| Llama original HotpotQA | 59.30 | 58.27 | F1 | Historical verified result retained |
+
+### Memory compression
+
+| Metric | BF16 | Latest reported RABIT-KV | Unit | Evidence status |
+|---|---:|---:|---|---|
+| Llama original paged-pool capacity ratio | 1.00 | 5.28 | x BF16 | Unchanged at displayed precision |
+| Qwen original paged-pool capacity ratio | 1.00 | 5.28 | x BF16 | Unchanged at displayed precision |
+| Llama C paged-pool capacity ratio | 1.00 | 5.08 | x BF16 | Unchanged at displayed precision |
+| Net capacity ratio at equal whole-device memory budget | Not measured | Not measured | x BF16 | Not measured |
+
+### Evidence limitations
+
+- Confirm the code revision, model and run protocol for the new latency and throughput values; especially the realized concurrency at offered concurrency 64.
+- Confirm the exact evaluator and cache configuration for the new Qwen logical PPL and the item-level paired scores for the updated HotpotQA results.
+- Whole-device equal-budget capacity remains unmeasured; no 5.0× net capacity claim is made.
+- Preserve previous experiment evidence unchanged. The reported new values need independently recorded repeat measurements before statistical or reproducibility claims are made.
+
+## Previous repository-verified results (December 2026)
 
 This consolidated view is derived from the accepted experiment files below; no new experiments were run. See [machine-readable results](summary.json) (`current_results_2026_12`) for source-precision values, source fields and qualifications.
 
