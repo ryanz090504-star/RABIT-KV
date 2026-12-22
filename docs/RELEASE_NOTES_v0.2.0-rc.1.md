@@ -213,7 +213,11 @@ The full rules for this route are in [benchmarks/README.md](../benchmarks/README
 * K-min on Llama: no benefit was shown, and a two-chunk increase above 0.5 % was not excluded (+0.40 %, upper bound
   +0.86 %);
 * T1 numerics on GPU for Qwen;
-* generated-text or downstream-task quality;
+* generated-text or downstream-task quality in FUV. A separate Qwen HotpotQA re-test of the recommended LC (T1 off) on the
+  same 100 questions as HO1 met a −3 F1 non-inferiority margin (+0.29 F1, 95% CI −2.45 to +3.39). On the 39 two-chunk
+  questions the result was not determined (+1.76, 95% CI −4.96 to +9.52). It is not an equivalence result and not a new
+  held-out result, and it did not use `lc_measure.py`
+  ([results](../results/experiments/qwen_hotpotqa_lc1_2026_12/README.md));
 * batch-dependent prefill split points under concurrent load;
 * context above 32,608 tokens;
 * other models, GPUs, CUDA graphs / torch.compile, multi-GPU.

@@ -77,6 +77,26 @@ of the measured operating point: no system with both properties was built or mea
 exact-metadata (FP32 parameter) layout would give 3.56× over BF16, not 5.28×.
 No latency, throughput, or serving quality is known for either change.
 
+> **Historical scope.** The paragraph above, including "No latency, throughput, or serving quality is known for either
+> change", describes the **October 2026 release in its default configuration** and is kept as written. It is not a
+> statement about the current opt-in configuration.
+>
+> **Current opt-in evidence (v0.2.0-rc.1, December 2026).**
+> - **What was added.** The padding fix and BF16 key minima are now in the serving engine as **opt-in** switches, as part of
+>   the [long-context configuration](#v020-rc1-release-candidate-optional-long-context-configuration). With these
+>   switches, keys stay at 3 bits and the pool holds 5.08× as many tokens as BF16, not 5.28×. The default configuration is
+>   unchanged.
+> - **What has been measured for LC:**
+>   - capacity, throughput and latency (with T1);
+>   - serving perplexity;
+>   - one Qwen HotpotQA re-test (T1 off).
+>   All three are reported in that section, with their scopes.
+> - **Exact FP32 metadata** is still implemented only in the logical evaluator. The 3.56× page arithmetic above still
+>   applies to it.
+> - **Cause of the Qwen loss.** In serving, the padding defect was located in the kernel and fixed. In the logical
+>   evaluator, Qwen's loss still has no established complete cause (see
+>   [method](METHOD.md#canonical-quality-versus-serving)).
+
 ## Capacity accounting
 
 - **Closed page:** a closed 32-token page occupies 24.25·H·d bytes per layer: K3 payload 12·H·d, V2 payload 8·H·d, and META8g64 metadata 4.25·H·d. That is 3.03 bits per stored element.
@@ -91,7 +111,10 @@ No latency, throughput, or serving quality is known for either change.
 
 - At 8,192-token prompts, RABIT sustained offered concurrency 64 while BF16 reached only 47 overlapping in-flight requests. RABIT throughput was lower at every tested concurrency. See [concurrency report](../results/experiments/concurrency_scaling/L8192/shadow_conditioned/combined_report.json).
 - At 32,736 prompt tokens plus 32 output tokens, median TTFT was **114.38 s** for RABIT versus **4.435 s** for BF16. This is the maximum tested model-limit point, not a demonstrated maximum feasible context. See [context scaling](../results/experiments/context_scaling/attempt_2/context_scaling_summary.json).
-- Current execution serializes per-request/per-token work. Profiling is diagnostic and materially perturbs timing; it does not replace accepted unprofiled results. Long-context prefill also has substantial closed-page device work. These costs have not been shown intrinsic to the representation.
+  - This is the historical default-configuration figure (Llama, October release).
+  - The opt-in long-context configuration later measured 6.38 s TTFT for a 32,608-token Llama prompt with 128 output tokens, in a separate session ([below](#v020-rc1-release-candidate-optional-long-context-configuration)).
+  - The two measurements differ in prompt length, output length, engine version and session, so no speed-up ratio is claimed.
+- In the default configuration, execution serializes per-request/per-token work (the opt-in long-context configuration batches later prefill chunks). Profiling is diagnostic and materially perturbs timing; it does not replace accepted unprofiled results. Long-context prefill also has substantial closed-page device work. These costs have not been shown intrinsic to the representation.
 - Evaluation covers one GPU type and one frozen operating point. Eager latency comparisons need not transfer to CUDA graphs. The only component ablation is the post-hoc logical metadata ablation; there are no Qwen long-context, Qasper, or multilingual results. Retrieval saturation cannot resolve small effects.
 - Logical evaluation uses exact dense initial prefill. Serving-engine perplexity covers Llama with one single-chunk and one forced two-chunk schedule; prompts beyond the per-step token budget, concurrent requests, and long generations over many closed pages are not quality-tested. CPU/CUDA states are not bit-identical; validation uses a same-device independent oracle.
 
@@ -165,8 +188,46 @@ At C64, BF16 Llama held about 46 requests in flight (its pool limit), against 62
   - D1 / D2 / M1 on GPU for Qwen; T1 on GPU for Llama;
   - the validation's 8 anchors reproduced earlier results.
 - **Perplexity against BF16, where measured** (WikiText-2):
-  - Qwen, padding fix + K-min + BP2 (IEEE dot), 17,408-token two-chunk windows: +1.98 %;
+  - Qwen, padding fix + K-min + BP2 (IEEE dot), 17,408-token two-chunk windows: +1.98 %. This is an earlier IEEE-dot
+    configuration, not the final LC (bf16x3);
   - padding fix + K-min on the original prefill path, 1,152-token windows, one- / two-chunk: Qwen +1.87 % / +2.23 %, Llama
     +1.79 % / +1.97 %.
   - LC with the bf16x3 dot, and Llama at 17,408 / 32,608 tokens, were not measured against BF16.
-- **Not established:** equivalence to BF16, downstream quality, T1 on GPU for Qwen, and context above 32,608 tokens.
+- **Not established:** equivalence to BF16, downstream quality beyond the single Qwen HotpotQA re-test below, T1 on GPU for Qwen, and context above 32,608 tokens.
+- **FUV measured no downstream quality.** The one downstream test of LC is the HotpotQA re-test below.
+
+### Qwen HotpotQA re-test of the recommended LC (December 2026)
+
+This is a separate run from FUV, on one H100 with both arms in the same instance. It used the recommended Qwen LC
+(padding fix, K-min, BP2 bf16x3 `64,32,8,3`, D1 / D2 / M1, **T1 off**) against BF16 KV. The questions were **the same 100
+HotpotQA questions as the December HO1 holdout**, with the same prompt token IDs; no new held-out questions were added.
+
+**Settings.** Engine commit `cf6b762`, whose served files equal the FUV manifest. Chunked prefill with a 16,384-token budget;
+greedy decoding, at most 32 output tokens; official LongBench F1.
+
+**Analysis.** The rules were fixed before the run. They reuse HO1's bootstrap method (paired percentile, 20,000
+resamples) and its −3 F1 margin. HO1 reported the split descriptively; LC1 pre-specified the two-chunk subset as a secondary analysis.
+
+| Comparison | Items | LC | BF16 | LC − BF16 (95% CI) | Verdict |
+|---|---:|---:|---:|---|---|
+| Primary: all items | 100 | 46.65 | 46.36 | +0.29 [−2.45, +3.39] | meets the −3 F1 margin |
+| Secondary: two-chunk items | 39 | 49.96 | 48.20 | +1.76 [−4.96, +9.52] | inconclusive |
+
+**What the primary result does and does not show.** It rules out a loss larger than 3 F1 points on these 100 questions. It
+does not establish equivalence, and does not show that LC is better.
+
+**Validity, truncation and path evidence:**
+- **Validity:** 100/100 items in each arm.
+- **Truncation:** stopping at 32 tokens, LC 20/100 and BF16 25/100. These items stay in the analysis.
+- **BP2:** all 39 two-chunk LC items took BP2.
+- **BF16 reproducibility:** the BF16 arm reproduced HO1's BF16 outputs token for token on all 100 items.
+
+**Relation to HO1.** HO1's padding-fix-only result (−3.79 F1, inconclusive) stands as recorded. No arm with BP2 off was run,
+so the change relative to HO1 is not attributed to BP2 or to any single component.
+
+**What this run was not:**
+- It used its own runner. The public `benchmarks/public/lc_measure.py` was not run, so this is not a GPU validation of that
+  script.
+- Other tasks, models and new questions remain untested.
+
+[Per-item scores, frozen analysis and recomputation](../results/experiments/qwen_hotpotqa_lc1_2026_12/README.md)

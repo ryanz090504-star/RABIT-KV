@@ -1,0 +1,234 @@
+{
+ "job": "QSP-HQA-LC1",
+ "manifest": {
+  "present": true,
+  "files": 38,
+  "mismatched": [],
+  "verified": true
+ },
+ "sources": {
+  "LC": "outputs.json",
+  "BF": "outputs.json"
+ },
+ "arms_present": [
+  "LC",
+  "BF"
+ ],
+ "classes": {
+  "LC": {
+   "valid": 100
+  },
+  "BF": {
+   "valid": 100
+  },
+  "NB": {}
+ },
+ "comparisons": [
+  {
+   "name": "LC_minus_BF_all100",
+   "role": "primary",
+   "arms": [
+    "LC",
+    "BF"
+   ],
+   "items": 100,
+   "n_pairs": 100,
+   "complete": true,
+   "metrics": {
+    "f1_official": {
+     "mean_a": 46.6516,
+     "mean_b": 46.3583,
+     "diff": 0.2933,
+     "ci95": [
+      -2.447,
+      3.3892
+     ],
+     "improved": 13,
+     "tied": 74,
+     "worse": 13
+    },
+    "f1_legacy": {
+     "mean_a": 46.5133,
+     "mean_b": 46.3147,
+     "diff": 0.1986,
+     "ci95": [
+      -2.6459,
+      3.3348
+     ],
+     "improved": 13,
+     "tied": 75,
+     "worse": 12
+    },
+    "em": {
+     "mean_a": 34.0,
+     "mean_b": 33.0,
+     "diff": 1.0,
+     "ci95": [
+      0.0,
+      3.0
+     ],
+     "improved": 1,
+     "tied": 99,
+     "worse": 0
+    }
+   },
+   "verdict": "meets_margin"
+  },
+  {
+   "name": "LC_minus_BF_two_chunk39",
+   "role": "secondary",
+   "arms": [
+    "LC",
+    "BF"
+   ],
+   "items": 39,
+   "n_pairs": 39,
+   "complete": true,
+   "metrics": {
+    "f1_official": {
+     "mean_a": 49.9615,
+     "mean_b": 48.202,
+     "diff": 1.7595,
+     "ci95": [
+      -4.9589,
+      9.5232
+     ],
+     "improved": 8,
+     "tied": 25,
+     "worse": 6
+    },
+    "f1_legacy": {
+     "mean_a": 49.5901,
+     "mean_b": 48.1279,
+     "diff": 1.4621,
+     "ci95": [
+      -5.4455,
+      9.3173
+     ],
+     "improved": 8,
+     "tied": 25,
+     "worse": 6
+    },
+    "em": {
+     "mean_a": 38.4615,
+     "mean_b": 35.8974,
+     "diff": 2.5641,
+     "ci95": [
+      0.0,
+      7.6923
+     ],
+     "improved": 1,
+     "tied": 38,
+     "worse": 0
+    }
+   },
+   "verdict": "inconclusive"
+  },
+  {
+   "name": "LC_minus_BF_single61",
+   "role": "descriptive",
+   "arms": [
+    "LC",
+    "BF"
+   ],
+   "items": 61,
+   "n_pairs": 61,
+   "complete": true,
+   "metrics": {
+    "f1_official": {
+     "mean_a": 44.5354,
+     "mean_b": 45.1796,
+     "diff": -0.6441,
+     "ci95": [
+      -1.8798,
+      0.3855
+     ],
+     "improved": 5,
+     "tied": 49,
+     "worse": 7
+    },
+    "f1_legacy": {
+     "mean_a": 44.5462,
+     "mean_b": 45.1555,
+     "diff": -0.6093,
+     "ci95": [
+      -1.97,
+      0.4646
+     ],
+     "improved": 5,
+     "tied": 50,
+     "worse": 6
+    },
+    "em": {
+     "mean_a": 31.1475,
+     "mean_b": 31.1475,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "improved": 0,
+     "tied": 61,
+     "worse": 0
+    }
+   }
+  }
+ ],
+ "truncation": {
+  "LC": {
+   "all": {
+    "returned": 100,
+    "truncated": 20,
+    "rate": 0.2
+   },
+   "single": {
+    "returned": 61,
+    "truncated": 13,
+    "rate": 0.2131
+   },
+   "two_chunk": {
+    "returned": 39,
+    "truncated": 7,
+    "rate": 0.1795
+   }
+  },
+  "BF": {
+   "all": {
+    "returned": 100,
+    "truncated": 25,
+    "rate": 0.25
+   },
+   "single": {
+    "returned": 61,
+    "truncated": 15,
+    "rate": 0.2459
+   },
+   "two_chunk": {
+    "returned": 39,
+    "truncated": 10,
+    "rate": 0.2564
+   }
+  }
+ },
+ "bf16_vs_ho1_generated_ids": {
+  "compared": 100,
+  "equal_ids": 100,
+  "differing": []
+ },
+ "lc_bp2_hits_two_chunk": 39,
+ "margin_f1_points": 3.0,
+ "bootstrap": {
+  "R": 20000,
+  "seed": 20261130,
+  "indices": [
+   500,
+   19499
+  ]
+ },
+ "limits": [
+  "descriptive evaluation of 100 fixed questions; an interval containing 0 is not evidence of equivalence",
+  "inconclusive = a degradation beyond -3 F1 points was not excluded; the result is reported as not determined",
+  "NB comparisons are limited to the 39 fixed two-chunk items and describe switching to the released BP2 path only; they do not separate the batched implementation from bf16x3",
+  "not a verbatim re-run of HO1: released engine tree and the LC arm differ from HO1 (PLAN-LC1.md section 2)"
+ ]
+}
