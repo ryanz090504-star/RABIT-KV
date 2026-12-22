@@ -114,3 +114,59 @@ No latency, throughput, or serving quality is known for either change.
 Historical quality evidence in `results/legacy/quality/` and the earlier experiment directories is **legacy logical-evaluator evidence**, not canonical quality. The earlier evaluator used different value-metadata ordering and did not age generated tokens. Historical deployment sessions remain physical evidence, but their absolute latencies must not be pooled with the matched session above. The old public summary is preserved at `research-backup-2026-10-11:results/summary.json`; the new summary records its provenance instead of relabeling it canonical.
 
 The public adapter supports read-only planning and explicit reproduction into fresh external output directories. It preserves the frozen workers, protocols, statistics, and validity gates and never commits or pushes. See the reproduction guide for the clean-source and environment prerequisites. Frozen scientific files, evidence, historical documents and paper assets retain their original bytes. The public directory mapping is applied; embedded historical paths remain unchanged and resolve through the path manifest or the pinned preserved source checkout. The migration record and schema-consumer audit are maintained in [public release history](../docs/PUBLIC_RELEASE_HISTORY.md).
+
+## v0.2.0-rc.1 (release candidate): optional long-context configuration
+
+This section is separate from the October release results above. It reports one final validation of an **opt-in**
+configuration ("LC"):
+- K3/V2 layout with the padding fix and BF16 key minima;
+- batched prefill BP2 with the bf16x3 dot;
+- decode optimisations D1 / D2 / M1 / T1.
+
+All LC figures below were measured with T1 on, for both models. For Qwen, the configuration recommended for everyday use
+leaves T1 off (T1 has no GPU numerical check on Qwen); that configuration was not measured.
+
+Its switches, reproduction and consistency check are in the [release notes](RELEASE_NOTES_v0.2.0-rc.1.md).
+One H100 80GB HBM3, eager execution, both arms in the same instance, engine CPU clock 2,100 MHz at every point below.
+
+| Model | KV pool tokens BF16 → LC | Ratio |
+|---|---|---:|
+| Llama-3.1-8B-Instruct | 393,056 → 1,997,536 | 5.08× |
+| Qwen2.5-7B-Instruct | 902,720 → 4,587,616 | 5.08× |
+
+The ratio counts tokens in the paged pool; both arms use the same `gpu_memory_utilization` setting (0.82). It is not a
+whole-GPU memory saving. NVML peak memory was 66.14–67.76 GiB across all runs, with LC 0.05–1.60 GiB above the paired
+BF16 run.
+
+| Throughput, 8,192-token prompts, 32 output tokens | C16 | C32 | C64 |
+|---|---:|---:|---:|
+| Llama, BF16 / LC output tok/s | 71.81 / 60.31 | 74.18 / 58.90 | 74.99 / 56.58 |
+| Llama, LC / BF16 | 0.84 | 0.79 | 0.75 |
+| Qwen, BF16 / LC output tok/s | 80.43 / 82.22 | 83.01 / 80.79 | 84.67 / 78.90 |
+| Qwen, LC / BF16 | 1.02 | 0.97 | 0.93 |
+
+At C64, BF16 Llama held about 46 requests in flight (its pool limit), against 62 for LC.
+
+| Single request, 32,608-token prompt, 128 output tokens | TTFT (not prefill alone) BF16 / LC | TPOT BF16 / LC |
+|---|---|---|
+| Llama | 4.47 / 6.38 s | 21.6 / 30.8 ms |
+| Qwen | 3.97 / 4.92 s | 19.3 / 26.9 ms |
+
+**Not shown in these tables:**
+- **Qwen single requests at 8,192 and 17,408 tokens.** The two arms ran at different CPU clocks.
+- **Llama 8,192 / 17,408.** Those single-request readings are in the
+  [validation results](../results/experiments/fuv_2026_12/README.md).
+
+**Quality scope:**
+- **Equivalent within ±0.2 %:**
+  - BP2 bf16x3 against BP2 IEEE, prefill perplexity: both models, 17,408 and 32,608 tokens;
+  - BP2 against the original path: Qwen, 17,408 tokens.
+- **Bitwise:**
+  - D1 / D2 / M1 on GPU for Qwen; T1 on GPU for Llama;
+  - the validation's 8 anchors reproduced earlier results.
+- **Perplexity against BF16, where measured** (WikiText-2):
+  - Qwen, padding fix + K-min + BP2 (IEEE dot), 17,408-token two-chunk windows: +1.98 %;
+  - padding fix + K-min on the original prefill path, 1,152-token windows, one- / two-chunk: Qwen +1.87 % / +2.23 %, Llama
+    +1.79 % / +1.97 %.
+  - LC with the bf16x3 dot, and Llama at 17,408 / 32,608 tokens, were not measured against BF16.
+- **Not established:** equivalence to BF16, downstream quality, T1 on GPU for Qwen, and context above 32,608 tokens.

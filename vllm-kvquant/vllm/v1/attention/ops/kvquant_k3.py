@@ -331,7 +331,30 @@ def decode_metadata_uint8_group_ref(metadata: dict[str, Any]) -> torch.Tensor:
     return values.reshape(metadata["orig_shape"])
 
 
+def encode_k3_min_bf16_ref(q_min: torch.Tensor) -> dict[str, Any]:
+    """QSP-R01 C2: K3 group minima stored as BF16, one value per entry.
+
+    The minima are taken over BF16 keys (or zero padding), so the conversion is
+    lossless; the decoded value equals the FP32 primary minimum.
+    """
+    data = q_min.detach().float().contiguous()
+    return {
+        "meta_type": "bf16",
+        "values": data.to(torch.bfloat16).contiguous(),
+        "orig_shape": tuple(data.shape),
+    }
+
+
+def decode_k3_min_ref(metadata: dict[str, Any]) -> torch.Tensor:
+    """Decode K3 group minima stored either as META8g64 or as BF16."""
+    if metadata.get("meta_type") == "bf16":
+        return metadata["values"].float().reshape(metadata["orig_shape"])
+    return decode_metadata_uint8_group_ref(metadata)
+
+
 def metadata_storage_bytes_ref(metadata: dict[str, Any]) -> int:
+    if metadata.get("meta_type") == "bf16":
+        return int(metadata["values"].numel() * metadata["values"].element_size())
     return sum(
         int(metadata[name].numel() * metadata[name].element_size())
         for name in ("codes", "min", "scale")
@@ -342,13 +365,19 @@ def quantize_k3_sequence_affine_ref(
     tensor: torch.Tensor,
     seq_group_size: int = RABIT2_GROUP_SIZE,
     metadata_group_size: int = RABIT2_METADATA_GROUP_SIZE,
+    *,
+    exclude_padding: bool = False,
+    k_min_format: str = "meta8",
 ) -> dict[str, Any]:
     """K3 sequence-axis/channel-wise affine quantization.
 
     Input shape is ``[tokens, kv_heads, head_dim]``. Each metadata pair is
     shared by 32 adjacent tokens for one head and one channel, matching the
-    final quality operating point.
+    final quality operating point. ``k_min_format="bf16"`` (QSP-R01 C2) stores
+    the minima as BF16 instead of META8g64; codes and scales are unchanged.
     """
+    if k_min_format not in ("meta8", "bf16"):
+        raise ValueError(f"unknown K3 min format {k_min_format!r}")
     if tensor.ndim != 3:
         raise ValueError("expected K shape [tokens, num_heads, head_dim]")
     tokens, heads, head_dim = tensor.shape
@@ -360,8 +389,12 @@ def quantize_k3_sequence_affine_ref(
     x = tensor.detach().float().permute(1, 0, 2).unsqueeze(0)
     pad_seq = (-tokens) % seq_group_size
     if pad_seq:
-        # F.pad with a 4-D tensor pads the final two dimensions.
-        x = torch.nn.functional.pad(x, (0, 0, 0, pad_seq))
+        if exclude_padding:
+            # Repeating a real row preserves the range of the real tokens.
+            tail = x[:, :, -1:, :].expand(-1, -1, pad_seq, -1)
+            x = torch.cat((x, tail), dim=2)
+        else:
+            x = torch.nn.functional.pad(x, (0, 0, 0, pad_seq))
     padded_tokens = tokens + pad_seq
     grouped = x.reshape(1, heads, padded_tokens // seq_group_size, seq_group_size, head_dim)
     q_min = grouped.amin(dim=3, keepdim=True)
@@ -383,7 +416,11 @@ def quantize_k3_sequence_affine_ref(
         "padded_tokens": int(padded_tokens),
         "pad_seq": int(pad_seq),
         "seq_group_size": int(seq_group_size),
-        "min": encode_metadata_uint8_group_ref(q_min, metadata_group_size),
+        "min": (
+            encode_k3_min_bf16_ref(q_min)
+            if k_min_format == "bf16"
+            else encode_metadata_uint8_group_ref(q_min, metadata_group_size)
+        ),
         "scale": encode_metadata_uint8_group_ref(scale, metadata_group_size),
     }
 
@@ -397,7 +434,7 @@ def dequantize_k3_sequence_affine_ref(
     codes = unpack_int3_values(state["packed"], head_dim)
     codes = codes.permute(1, 0, 2).unsqueeze(0)
     grouped = codes.reshape(1, heads, padded_tokens // group_size, group_size, head_dim)
-    q_min = decode_metadata_uint8_group_ref(state["min"])
+    q_min = decode_k3_min_ref(state["min"])
     scale = decode_metadata_uint8_group_ref(state["scale"])
     values = grouped.float() * scale + q_min
     values = values.reshape(1, heads, padded_tokens, head_dim)
