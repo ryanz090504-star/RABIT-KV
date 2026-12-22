@@ -22,7 +22,11 @@ RABIT-KV packs keys into 3 bits and values into 2 bits, groups keys in blocks of
 
 ## What changed when I tested Qwen?
 
-On Qwen2.5-7B, the same design produced a perplexity of 120.86 against 7.78 for BF16. Lower is better. I traced most of the gap to an unfinished group: zeros in unused slots were affecting the range assigned to real keys.
+On Qwen2.5-7B, the same design produced a perplexity of 120.86 against 7.78 for BF16 in the serving engine. Lower is better. I traced most of the gap to an unfinished group: zeros in unused slots were affecting the range assigned to real keys.
+
+Two evaluations need to be kept apart here:
+- **Serving engine: cause located.** The padding problem was found in the serving kernel and fixed behind an opt-in switch (table below).
+- **Canonical (logical) evaluator: cause not established.** Qwen's canonical loss (+1555.9% perplexity at the default operating point) has no established cause. Post-hoc diagnostics there show that excluding the padding removes most of the loss. Those diagnostics were run after the failure was known, and their replication was on another split, not a held-out confirmation. They do not explain the remaining gap, or why Qwen is affected and Llama is not. See [method](docs/METHOD.md#canonical-quality-versus-serving).
 
 | Qwen serving configuration · one-chunk prefill, same 32 development windows used for debugging | Perplexity ↓ |
 |---|---:|
@@ -40,7 +44,9 @@ That leaves a concrete design choice. Excluding unused slots fixes how a group�
 ## Optional long-context configuration (v0.2.0-rc.1)
 
 Release candidate **v0.2.0-rc.1** (the final release is planned as v0.2.0) adds an **opt-in** long-context configuration
-("LC") to the engine, enabled by environment switches. Without the switches, the original compute path and the default page layout stay in use; the new version still
+("LC") to the engine, enabled by environment switches. **Default configuration** below means the engine with every LC switch
+unset: the October operating point K3/V2/G32/R4/META8g64 with its original paths. The figures in the sections above this
+one are for the default configuration unless a row says otherwise. Without the switches, the original compute path and the default page layout stay in use; the new version still
 allocates one small extra BF16 scratch buffer in the decode workspace (2 KiB for Llama, 1 KiB for Qwen). LC combines:
 - the padding fix and BF16 key minima;
 - batched prefill of later chunks;
@@ -65,10 +71,18 @@ One final validation on an H100 measured LC against BF16 KV in the same instance
 **What these figures mean:**
 - **Capacity.** 5.08× counts tokens in the paged KV pool. It is not a reduction in whole-GPU memory.
 - **Speed.** LC is for capacity and long prompts. It is slower than BF16 for Llama and close to BF16 for Qwen.
+- **The 32K TTFT is not a speed-up factor.** The October default configuration measured a median TTFT of **114.38 s**
+  for a 32,736-token Llama prompt with 32 output tokens ([context scaling](docs/RESULTS.md#scaling-and-limitations)). LC
+  measured **6.38 s** for a 32,608-token Llama prompt with 128 output tokens, in a different session.
+  - The two runs differ in prompt length, output length, engine version and session.
+  - The default configuration was not re-measured in this validation.
+  - So no ratio between 114.38 s and 6.38 s is claimed.
 
 **Perplexity against BF16 KV, only where it was measured** (prompt perplexity, WikiText-2):
 - **Qwen, padding fix + K-min + batched prefill with the IEEE dot:** **+1.98 %** (90 % CI +1.72 % to +2.25 %).
   - Data: 128 train-split windows of 17,408 tokens, two-chunk prefill, second-chunk perplexity.
+  - This is an earlier configuration with the IEEE dot, **not** the final LC. Final LC uses the bf16x3 dot, and its
+    perplexity has not been measured against BF16.
 - **Padding fix + K-min on the original per-request prefill path** (no batched prefill), one-chunk / two-chunk:
   - Qwen +1.87 % / +2.23 %;
   - Llama +1.79 % / +1.97 %.
@@ -79,7 +93,14 @@ One final validation on an H100 measured LC against BF16 KV in the same instance
 - **bf16x3 against the IEEE dot.** This was compared only between those two. The prefill perplexity is equivalent within
   ±0.2 % for both models at 17,408 and 32,608 tokens.
 
-**Not established:** downstream or generated-text quality, and T1 numerics on GPU for Qwen.
+**Downstream quality (Qwen, one re-test).** On the same 100 HotpotQA questions as the December holdout (no new questions),
+the recommended Qwen LC (T1 off) scored **46.65 vs 46.36** official F1 against BF16. The paired difference was **+0.29**
+(95% CI −2.45 to +3.39), which meets the pre-specified −3 F1 non-inferiority margin. This is not a demonstration of
+equivalence or of an improvement. On the 39 two-chunk questions, the result is not determined (+1.76, CI −4.96 to +9.52).
+[Results](results/experiments/qwen_hotpotqa_lc1_2026_12/README.md)
+
+**Not established:** downstream quality beyond that re-test (other tasks, other models, new questions), and T1 numerics on
+GPU for Qwen. FUV itself measured no downstream quality.
 
 [Validation results and scope](results/experiments/fuv_2026_12/README.md) · [Release notes, switches, reproduction and measurement script](docs/RELEASE_NOTES_v0.2.0-rc.1.md)
 
@@ -88,6 +109,7 @@ One final validation on an H100 measured LC against BF16 KV in the same instance
 - **Llama prefill:** on one 8,192-token prompt, splitting prefill into two chunks added about **21.5 s** to time to first token with RABIT-KV and almost nothing with BF16.
 - **Where that time goes:** nearly all of it is spent in the second chunk. In instrumented runs, four cache-update and tail-attention code ranges took **93.9%** of the second chunk's host time window.
 - **Qwen held-out questions:** on 100 HotpotQA questions not used during development, the padding-fix patch scored **3.79 F1 points** below BF16 (95% interval −7.80 to −0.24). Against the pre-registered 3-point margin, the result is inconclusive.
+- **Qwen LC re-test on the same questions:** the recommended Qwen LC scored +0.29 F1 against BF16 (95% CI −2.45 to +3.39), meeting the 3-point margin. The difference from the padding-fix result is not attributed to any single component. [Details](results/experiments/qwen_hotpotqa_lc1_2026_12/README.md)
 
 One timing attempt (a4) was not valid. It is recorded but not used. [Results index with configurations, data and recomputation](docs/research/RESULTS_INDEX_2026_12.md)
 

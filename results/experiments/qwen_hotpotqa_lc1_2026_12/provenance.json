@@ -1,0 +1,46 @@
+{
+ "study": "QSP-HQA-LC1 (Qwen2.5-7B-Instruct HotpotQA re-test, recommended Qwen LC with T1 off vs BF16 KV)",
+ "run_date_utc": "20261222",
+ "status": "completed",
+ "transfer_verified": true,
+ "attempts": 1,
+ "wall_seconds_from_create": 613,
+ "cost_upper_bound_usd": 0.75,
+ "gpu": "one NVIDIA H100 80GB HBM3 (both arms in the same instance)",
+ "engine": {
+  "repository_commit": "cf6b762",
+  "served_tree_manifest": "results/experiments/fuv_2026_12/served-tree-sha256.json",
+  "served_tree_manifest_sha256": "f28d85e7ab60c80e3e1b940d7deead97571b889c560621b52fdebeedc0562cda",
+  "served_files_equal_manifest": true
+ },
+ "model": {
+  "id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "16c174980d8a1492910551634b4969e69cdc2444"
+ },
+ "inputs": {
+  "items": "the 100 fixed HO1 rows of LongBench hotpotqa (see ../prefill_and_holdout_2026_12/tables/ho1-per-item.csv)",
+  "token_ids_jsonl_sha256": "0d3f329bc71aa05e6f513dd674885b3b701bef3b6c41a885d1863ad3f797d759",
+  "manifest_jsonl_sha256": "734807b02ad8dc88c393cb3082e22e20732410e9264f998f398dbdd94fffefdd",
+  "items_json_sha256": "8cd936e23d89e32ef4bc969167ef66cc4287c2361acc2e0c09e01b764c26b4cc",
+  "per_item": "prompt_ids_sha256 in tables/lc1-per-item.csv = SHA-256 of the prompt token IDs as uint32 little-endian (as in HO1)"
+ },
+ "scorer": {
+  "file": "benchmarks/experiments/canonical_longctx_tasks.py",
+  "sha256_lf": "b7664357eeb1a9b73161df4c89902deb807cc371f949904650dc975978115bfd"
+ },
+ "published_files_source": {
+  "frozen/lc1-analysis.json": {
+   "sha256_as_produced": "5cedde45d779f6691c54f69cf14a1855f9662e7559eaea3819eb98914fec4b33",
+   "note": "analysis output, LF line endings"
+  },
+  "tables/lc1-per-item.csv": {
+   "from": "per-item.jsonl of the analysis",
+   "sha256_of_source": "977fbfc9d1372c48fdacf341f0b70411f3d6d0715bfde3165756ee45a3c9a3de"
+  }
+ },
+ "not_published": [
+  "Pod logs and archives, leg logs, scheduler / BP2 / decode-opt raw stats files",
+  "spend ledger, launch state, account and deployment details",
+  "the run kit (runner, controller, bundle)"
+ ]
+}
