@@ -1,27 +1,30 @@
 # Evidence navigation
 
-Renaming a directory does not change an attempt's acceptance or scientific meaning. Frozen records keep original paths and hashes. [Public summary](summary.json), [source hierarchy](../docs/REPRODUCIBILITY.md) and [path manifest](../docs/PATH_MIGRATION.json) identify current aliases and original provenance.
+Start with the [results overview](../docs/RESULTS.md) for interpretation or the [research trail](../docs/research/README.md) for the sequence of experiments. This index points to the underlying evidence.
 
-- [Canonical logical quality and conformance](experiments/canonical_quality_v2/)
-- [Matched serving baselines](experiments/matched_serving_baselines/)
-- [Cross-model serving and explicitly legacy quality](experiments/cross_model/)
-- [Context capacity/scaling](experiments/context_scaling/)
-- [Concurrency/admission/throughput](experiments/concurrency_scaling/)
-- [Concurrency plumbing smoke](experiments/concurrency_smoke/)
-- [Historical physical deployment validation](experiments/deployment_validation/)
-- [Historical FP8 serving baseline](experiments/fp8_baseline/)
-- [Cache semantics audit](experiments/cache_semantics_audit/)
-- [Control reproducibility audit](experiments/control_reproducibility_audit/)
-- [Profiling and diagnostics, not replacement latency](experiments/diagnostics/)
-- [Serving-engine perplexity (physical quality)](experiments/serving_quality/n32_attempt_002/)
-- [Qwen2.5-7B post-hoc diagnostics and validation-split replication (logical)](experiments/qwen_diagnostics/)
-- [Metadata-precision ablation (logical)](experiments/metadata_ablation/)
-- [Research update, November 2026: KV-cache quantization on Qwen and Llama (serving research patches, not the released system)](experiments/kv_cache_2026_11/)
-- [v0.2.0-rc.1 release candidate (December 2026): final validation of the optional long-context configuration (FUV; performance, capacity, quality scope, erratum)](experiments/fuv_2026_12/)
-- [December 2026: Llama prefill timing (one vs two chunks, a3, a5; a4 NOT_VALID) and the Qwen HotpotQA holdout](experiments/prefill_and_holdout_2026_12/)
-- [Legacy original quality](legacy/quality/)
-- [Legacy original physical deployment](legacy/performance/)
-- [Legacy quality frontier](legacy/quality_frontier/)
-- [Legacy multilingual frontier](legacy/multilingual_frontier/)
-- [Legacy ablations](legacy/ablations/)
-- [Legacy expanded quality variance](legacy/quality_variance/)
+## Current LC: performance and downstream quality
+
+| Evidence | What it covers |
+|---|---|
+| [LC validation (FUV)](experiments/fuv_2026_12/README.md) | Same-H100 performance and capacity comparison with BF16. Both measured models use T1. Includes the quality-scope erratum. |
+| [Qwen HotpotQA re-test (LC1)](experiments/qwen_hotpotqa_lc1_2026_12/README.md) | Qwen quality comparison with T1 off on the same 100 questions as HO1. Includes per-item scores and offline recomputation. |
+
+## Diagnostics, ablations, and earlier QA
+
+- [Qwen and Llama serving research patches](experiments/kv_cache_2026_11/): padding exclusion, BF16 key minima, and follow-up diagnostics.
+- [Llama prefill timing and Qwen HotpotQA holdout (HO1)](experiments/prefill_and_holdout_2026_12/): valid a3/a5 timing, the invalid a4 record, and the padding-only Qwen comparison.
+- [Qwen post-hoc logical diagnostics and validation-split replication](experiments/qwen_diagnostics/).
+- [Logical metadata-precision ablation](experiments/metadata_ablation/).
+- [Profiling and diagnostic measurements](experiments/diagnostics/).
+
+## Original configuration and established baselines
+
+- **Logical and serving quality:** [Canonical logical quality and conformance](experiments/canonical_quality_v2/) · [Serving perplexity](experiments/serving_quality/n32_attempt_002/) · [Cross-model serving and legacy quality](experiments/cross_model/).
+- **Performance and capacity:** [Matched serving baselines](experiments/matched_serving_baselines/) · [Context capacity and scaling](experiments/context_scaling/) · [Concurrency, admission, and throughput](experiments/concurrency_scaling/) · [Historical FP8 baseline](experiments/fp8_baseline/).
+- **Validation and audits:** [Concurrency plumbing smoke](experiments/concurrency_smoke/) · [Historical physical deployment validation](experiments/deployment_validation/) · [Cache semantics audit](experiments/cache_semantics_audit/) · [Control reproducibility audit](experiments/control_reproducibility_audit/).
+
+## Legacy evidence
+
+[Original quality](legacy/quality/) · [Physical deployment](legacy/performance/) · [Quality frontier](legacy/quality_frontier/) · [Multilingual frontier](legacy/multilingual_frontier/) · [Ablations](legacy/ablations/) · [Expanded quality variance](legacy/quality_variance/)
+
+See the [recorded machine-readable summary](summary.json), [evidence hierarchy and provenance](../docs/REPRODUCIBILITY.md), and [path manifest](../docs/PATH_MIGRATION.json) for the original paths and statuses. Directory moves did not change acceptance decisions or frozen records.

@@ -13,13 +13,15 @@ An open group holds fewer than 32 aged tokens. Its key statistics and codes chan
 
 The [physical implementation](../vllm-kvquant/vllm/v1/attention/ops/rabit_kv2.py) integrates `rabit_kv2` pages into vLLM's allocator. Closed pages contain packed K/V payloads and metadata. Open-group and residual state are outside the paged pool and total at most 35 tokens per sequence. Initial serving prefill uses exact dense attention before encoding the state; later chunks attend to packed history. Decode appends and ages a token before attending to the state at its position. In the default configuration, paths run per request and perform aging/open-tail work per token; later prefill chunks process their queries one at a time. The opt-in long-context configuration below batches later prefill chunks.
 
+![Sequence layout: closed 32-token packed pages, an open group of up to 31 aged tokens, and up to four recent BF16 tokens.](assets/kv-cache-layout.svg)
+
 ## Storage and capacity accounting
 
 “2-bit target” names the operating point, not total storage. Equal-sized K/V payloads average **2.5 bits per element**, derived from `(3 + 2) / 2`, before metadata and auxiliary state.
 
 For Llama geometry, one layer's closed page occupies **24,832 bytes per 32 tokens**, or **776 bytes per token-layer**, versus **4,096 bytes** in BF16. Derived closed-page storage is **3.03125 bits per K/V element**, from `776 * 8 / 2048`. These figures include page metadata but exclude residual/open-group state and allocator rounding. Source: [matched summary, theoretical byte accounting](../results/experiments/matched_serving_baselines/exp13/matched_capacity_latency_summary.json).
 
-The headline is instead **observed allocator capacity**, blocks times block size: **393,024 BF16 versus 2,074,592 RABIT tokens (5.2785×)**. This does not measure total device memory or predict throughput. The matched serving table in the [README](../README.md) shows the cost beside capacity: **30.10 versus 24.19 ms/token TPOT** and **144.65 versus 59.99 ms TTFT**. The tested TurboQuant system has different required backends and BF16 boundary layers; comparison is between deployed systems, not quantizer kernels.
+The headline is instead **observed allocator capacity**, blocks times block size: **393,024 BF16 versus 2,074,592 RABIT tokens (5.2785×)**. This does not measure total device memory or predict throughput. The [original matched serving table](RESULTS.md#matched-serving-results) shows the cost beside capacity: **30.10 versus 24.19 ms/token TPOT** and **144.65 versus 59.99 ms TTFT**. The tested TurboQuant system has different required backends and BF16 boundary layers; comparison is between deployed systems, not quantizer kernels.
 
 ## Canonical quality versus serving
 
