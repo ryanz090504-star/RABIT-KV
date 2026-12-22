@@ -2,117 +2,64 @@
 
 *Ryan Zhang*
 
-[Paper](paper/v2/main.pdf) · [Software DOI](https://doi.org/10.5281/zenodo.23352595) · [Code: rabit_kv2.py](vllm-kvquant/vllm/v1/attention/ops/rabit_kv2.py) · [Method and cache lifecycle](docs/METHOD.md) · [Latest research report](docs/research/KV_CACHE_UPDATE_QWEN_LLAMA.md)
+A language model keeps a cache of information about earlier tokens so it can reuse it when generating the next one. Longer prompts and more requests fill that cache faster. RABIT-KV packs the cache into **3-bit keys and 2-bit values** inside vLLM.
 
-**On Llama-3.1-8B-Instruct, RABIT-KV held 5.28× as many cached tokens as BF16 in the same paged-cache budget.** In the primary serving quality test, perplexity rose by 1.42% with one-chunk prefill and 1.96% with two-chunk prefill.
+**With the optional long-context configuration (LC), 5.08× as many cached tokens as BF16 on one H100**, using the same GPU memory allocation setting. That extra capacity lets the engine keep more requests in flight when the cache is full.
 
-A language model keeps keys and values for earlier tokens so it can attend to them when predicting the next one. I built RABIT-KV to answer a practical question: **how much context can a serving engine keep in the same memory, and what does it give up to do so?**
+[Paper](paper/v2/main.pdf) · [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Configure](docs/RELEASE_NOTES_v0.2.0-rc.1.md#configurations) · [Reproduce](benchmarks/README.md)
 
-## The design: 3-bit keys, 2-bit values
+![Paged KV capacity per model on a shared scale: Llama 393,056 BF16 tokens vs 1,997,536 with RABIT-KV; Qwen 902,720 BF16 tokens vs 4,587,616 with RABIT-KV. Both are 5.08 times their own BF16 baseline.](docs/assets/lc-kv-capacity.svg)
 
-RABIT-KV packs keys into 3 bits and values into 2 bits, groups keys in blocks of 32 tokens, and keeps the newest four tokens in BF16. I measured the token slots the running engine allocated on one H100, including the metadata stored in each cache page. The capacity figures describe that paged pool; per-sequence state outside it is counted separately in the [capacity breakdown](docs/RESULTS.md#capacity-accounting).
+*Each bar counts all token slots in that model’s cache pool. The original Llama layout in the paper and v0.1.0 archive measured 5.28×. The long-context layout stores the key-group minima in BF16, which takes more space per page. [Capacity measurements](results/experiments/fuv_2026_12/README.md#kv-capacity) · [Page accounting](docs/METHOD.md#storage-and-capacity-accounting).*
 
-| What I measured on Llama | What I found |
-|---|---|
-| Cache capacity | 2,074,592 token slots versus 393,024 for BF16: **5.2785×** measured against **5.2784×** predicted from the page layout. That is **5.28× BF16**, **2.64× native FP8**, and **1.72× the tested TurboQuant K3/V4 configuration**. |
-| Prediction quality | In the primary WikiText-2 serving test, perplexity rose by **+1.42%** with one-chunk prefill and **+1.96%** with two-chunk prefill. |
-| Retrieval and question answering | In a separate evaluation, RABIT-KV and BF16 both scored **57/57** on needle-in-a-haystack and **100%** on 200 passage-retrieval examples. On HotpotQA, RABIT-KV scored **58.27 F1** against **59.30** for BF16 (100 examples). |
-| Latency | In the matched single-request benchmark, time to first token rose from **59.99 to 144.65 ms** (2.41×); time per output token rose from **24.19 to 30.10 ms** (+24.4%). |
-| Concurrency | With 8,192-token prompts, RABIT-KV sustained **64 concurrent requests**, while BF16 reached at most **47** in flight at once. RABIT-KV's throughput was still lower at every tested concurrency level. |
+<a id="optional-long-context-configuration-v020-rc1"></a>
 
-## What changed when I tested Qwen?
+## Results: the long-context configuration
 
-On Qwen2.5-7B, the same design produced a perplexity of 120.86 against 7.78 for BF16 in the serving engine. Lower is better. I traced most of the gap to an unfinished group: zeros in unused slots were affecting the range assigned to real keys.
+The optional long-context configuration (**LC**) in `v0.2.0-rc.1` was tested against BF16 on the same H100. Both model performance tests enabled **T1**, which batches decoding across requests.
 
-Two evaluations need to be kept apart here:
-- **Serving engine: cause located.** The padding problem was found in the serving kernel and fixed behind an opt-in switch (table below).
-- **Canonical (logical) evaluator: cause not established.** Qwen's canonical loss (+1555.9% perplexity at the default operating point) has no established cause. Post-hoc diagnostics there show that excluding the padding removes most of the loss. Those diagnostics were run after the failure was known, and their replication was on another split, not a held-out confirmation. They do not explain the remaining gap, or why Qwen is affected and Llama is not. See [method](docs/METHOD.md#canonical-quality-versus-serving).
-
-| Qwen serving configuration · one-chunk prefill, same 32 development windows used for debugging | Perplexity ↓ |
-|---|---:|
-| BF16 reference | 7.78 |
-| Original RABIT-KV | 120.86 |
-| Calculate the unfinished group’s range from real tokens only | 8.63 |
-| Also store the key minima in BF16, keeping the keys at 3 bits | 7.88 |
-
-On **32 fresh Qwen windows**, storing minima in BF16 lowered perplexity by **4.28% with one chunk** and **4.20% with two chunks**, relative to the padding fix alone. The test did not establish that both Qwen settings were within 3% of BF16. On Llama, the two-chunk test could not rule out a perplexity increase above 0.5%, so the overall confirmation did not pass.
-
-To see where the change mattered, I replayed attention on fixed BF16 inputs across all 28 Qwen layers. Storing key minima in BF16 reduced attention-score error by about 65% in the first layer and 75% in the last. Across windows, the average error reduction showed no clear association with the gain in prediction quality.
-
-That leaves a concrete design choice. Excluding unused slots fixes how a group’s range is calculated. Spending extra bits on its minimum helped Qwen, but on Llama it reduced capacity from **5.28× to 5.08× BF16** without a demonstrated quality benefit. The default engine keeps the original configuration. Both changes are available only as part of the opt-in [long-context configuration](#optional-long-context-configuration-v020-rc1) below.
-
-## Optional long-context configuration (v0.2.0-rc.1)
-
-Release candidate **v0.2.0-rc.1** (the final release is planned as v0.2.0) adds an **opt-in** long-context configuration
-("LC") to the engine, enabled by environment switches. **Default configuration** below means the engine with every LC switch
-unset: the October operating point K3/V2/G32/R4/META8g64 with its original paths. The figures in the sections above this
-one are for the default configuration unless a row says otherwise. Without the switches, the original compute path and the default page layout stay in use; the new version still
-allocates one small extra BF16 scratch buffer in the decode workspace (2 KiB for Llama, 1 KiB for Qwen). LC combines:
-- the padding fix and BF16 key minima;
-- batched prefill of later chunks;
-- decode optimisations.
-
-**Configurations:**
-- **Llama:** LC including T1 (all decode requests of a step batched together). This is the measured configuration.
-- **Qwen, as measured:** LC including T1.
-- **Qwen, recommended for everyday use:** LC **without T1**. T1's numerics on a GPU were checked only on Llama. The Qwen
-  configuration without T1 was **not** measured in this validation, and the Qwen figures below do not apply to it.
-
-One final validation on an H100 measured LC against BF16 KV in the same instance:
-
-| Measured configuration | Llama (LC with T1) | Qwen (LC with T1) |
+| Measured on one H100, BF16 → LC | Llama-3.1-8B-Instruct | Qwen2.5-7B-Instruct |
 |---|---:|---:|
-| KV pool tokens vs BF16 | **5.08×** | **5.08×** |
-| Requests in flight at C64, 8,192-token prompts (BF16 → LC) | 46 → 62 | 61 → 62 |
-| Throughput vs BF16 at C16 / C32 / C64 | 0.84 / 0.79 / 0.75 | 1.02 / 0.97 / 0.93 |
-| TTFT (not prefill alone), single 32,608-token prompt (LC) | 6.4 s | 4.9 s |
-| TTFT / TPOT vs BF16 at 32,608 tokens | 1.43× / 1.43× | 1.24× / 1.39× |
+| Paged cache capacity | 393,056 → **1,997,536** tokens | 902,720 → **4,587,616** tokens |
+| Time to first token, 32,608-token prompt | 4.47 → **6.38 s** | 3.97 → **4.92 s** |
+| Average requests in flight (up to 64 offered) | 46.3 → **62.4** | 61.0 → **61.9** |
+| Output throughput (up to 64 offered) | 74.99 → **56.58 tok/s** | 84.67 → **78.90 tok/s** |
 
-**What these figures mean:**
-- **Capacity.** 5.08× counts tokens in the paged KV pool. It is not a reduction in whole-GPU memory.
-- **Speed.** LC is for capacity and long prompts. It is slower than BF16 for Llama and close to BF16 for Qwen.
-- **The 32K TTFT is not a speed-up factor.** The October default configuration measured a median TTFT of **114.38 s**
-  for a 32,736-token Llama prompt with 32 output tokens ([context scaling](docs/RESULTS.md#scaling-and-limitations)). LC
-  measured **6.38 s** for a 32,608-token Llama prompt with 128 output tokens, in a different session.
-  - The two runs differ in prompt length, output length, engine version and session.
-  - The default configuration was not re-measured in this validation.
-  - So no ratio between 114.38 s and 6.38 s is claimed.
+The client could keep up to 64 requests outstanding, each with 8,192 input tokens and 32 output tokens. The in-flight count averages how many requests the engine had started and not yet finished over the middle 80% of the run. On Llama, LC increased that count while producing fewer output tokens per second. [Full performance results](results/experiments/fuv_2026_12/README.md).
 
-**Perplexity against BF16 KV, only where it was measured** (prompt perplexity, WikiText-2):
-- **Qwen, padding fix + K-min + batched prefill with the IEEE dot:** **+1.98 %** (90 % CI +1.72 % to +2.25 %).
-  - Data: 128 train-split windows of 17,408 tokens, two-chunk prefill, second-chunk perplexity.
-  - This is an earlier configuration with the IEEE dot, **not** the final LC. Final LC uses the bf16x3 dot, and its
-    perplexity has not been measured against BF16.
-- **Padding fix + K-min on the original per-request prefill path** (no batched prefill), one-chunk / two-chunk:
-  - Qwen +1.87 % / +2.23 %;
-  - Llama +1.79 % / +1.97 %.
-  - Data: 32 validation-split windows of 1,152 tokens.
-- **Not measured against BF16:**
-  - LC itself, i.e. the bf16x3 dot;
-  - Llama at 17,408 or 32,608 tokens.
-- **bf16x3 against the IEEE dot.** This was compared only between those two. The prefill perplexity is equivalent within
-  ±0.2 % for both models at 17,408 and 32,608 tokens.
+**Question answering (separate Qwen test, T1 off).** The recommended Qwen LC setup scored **46.65 vs 46.36 F1** on the same 100 questions from an earlier HotpotQA holdout. The paired difference of **+0.29 F1** (95% CI **−2.45 to +3.39**) met the prespecified noninferiority margin of −3 F1 points. The 39 questions whose prompts required two chunks had an inconclusive result. [Quality results and recomputation](results/experiments/qwen_hotpotqa_lc1_2026_12/README.md).
 
-**Downstream quality (Qwen, one re-test).** On the same 100 HotpotQA questions as the December holdout (no new questions),
-the recommended Qwen LC (T1 off) scored **46.65 vs 46.36** official F1 against BF16. The paired difference was **+0.29**
-(95% CI −2.45 to +3.39), which meets the pre-specified −3 F1 non-inferiority margin. This is not a demonstration of
-equivalence or of an improvement. On the 39 two-chunk questions, the result is not determined (+1.76, CI −4.96 to +9.52).
-[Results](results/experiments/qwen_hotpotqa_lc1_2026_12/README.md)
+<a id="the-design-3-bit-keys-2-bit-values"></a>
+<a id="what-changed-when-i-tested-qwen"></a>
+<a id="latest-experiments-december-2026"></a>
 
-**Not established:** downstream quality beyond that re-test (other tasks, other models, new questions), and T1 numerics on
-GPU for Qwen. FUV itself measured no downstream quality.
+## What the project solved
 
-[Validation results and scope](results/experiments/fuv_2026_12/README.md) · [Release notes, switches, reproduction and measurement script](docs/RELEASE_NOTES_v0.2.0-rc.1.md)
+| Research question | What was built or learned | Result |
+|---|---|---|
+| **How much can a packed cache hold inside a running engine?** | Designed a packed page layout, integrated it into vLLM's allocator, and checked the byte accounting against observed capacity. | Original Llama layout: **5.2785× measured vs 5.2784× predicted** relative to BF16. [Capacity results](docs/RESULTS.md#matched-serving-results) |
+| **Does the cache stay correct as tokens age?** | Compared stored state and aging against an independently implemented reference on the same device. Also tested retrieval in a separate logical evaluator. | Under the tested same-device conditions, stored state and aging matched the independent reference. Separately, in a Llama logical retrieval test, the original layout scored **57/57** needle-in-a-haystack hits, the same as BF16. [Canonical evidence](results/experiments/canonical_quality_v2/) · [What the reference checks](docs/METHOD.md#canonical-quality-versus-serving) |
+| **Why did the packed cache fail in Qwen serving?** | Traced a serving defect to unused zero-filled slots that distorted the key quantization range; tested the padding fix separately from the key metadata change. | On **32 single-chunk development windows**, perplexity fell from **120.86 to 8.63** with the padding fix alone (BF16: **7.78**). The opt-in padding fix addresses the serving defect. The cause of Qwen’s quality loss in the separate canonical evaluator has not been established. [Diagnosis and ablations](docs/research/KV_CACHE_UPDATE_QWEN_LLAMA.md) · [Canonical versus serving](docs/METHOD.md#canonical-quality-versus-serving) |
+| **Why did later prompt chunks take so long?** | Profiled the second chunk, batched its attention queries, and tested a faster dot product within that batched path. | For a Llama 8,192-token prompt in two chunks, one validation run measured **0.76 s vs 2.50 s** to first token for the batched path with bf16x3 vs IEEE arithmetic. [Profiling](docs/research/RESULTS_INDEX_2026_12.md) · [Timing evidence](results/experiments/fuv_2026_12/README.md) |
+| **Does the combined system hold up on question answering?** | Tested the recommended Qwen configuration against BF16 with a prespecified margin, reporting the all-question result and the two-chunk subset separately. | **+0.29 F1** on the 100-question re-test, meeting the **−3 F1** margin for that set. [Quality evidence](results/experiments/qwen_hotpotqa_lc1_2026_12/README.md) |
 
-## Latest experiments (December 2026)
+[Full research map and earlier experiments](docs/research/README.md) · [Experiment and evidence index](results/README.md)
 
-- **Llama prefill:** on one 8,192-token prompt, splitting prefill into two chunks added about **21.5 s** to time to first token with RABIT-KV and almost nothing with BF16.
-- **Where that time goes:** nearly all of it is spent in the second chunk. In instrumented runs, four cache-update and tail-attention code ranges took **93.9%** of the second chunk's host time window.
-- **Qwen held-out questions:** on 100 HotpotQA questions not used during development, the padding-fix patch scored **3.79 F1 points** below BF16 (95% interval −7.80 to −0.24). Against the pre-registered 3-point margin, the result is inconclusive.
-- **Qwen LC re-test on the same questions:** the recommended Qwen LC scored +0.29 F1 against BF16 (95% CI −2.45 to +3.39), meeting the 3-point margin. The difference from the padding-fix result is not attributed to any single component. [Details](results/experiments/qwen_hotpotqa_lc1_2026_12/README.md)
+## Limits of the evidence
 
-One timing attempt (a4) was not valid. It is recorded but not used. [Results index with configurations, data and recomputation](docs/research/RESULTS_INDEX_2026_12.md)
+- The matched LC performance tests cover two models on one GPU type, an 80 GB H100. The longest prompt used in that comparison had 32,608 tokens. Pooled token capacity does not establish the maximum context for a single request.
+- At the 64-request setting, Llama delivered **75%** of BF16 throughput and Qwen delivered **93%**. Time to first token at 32,608 tokens was higher for LC on both models.
+- Final LC prefill perplexity has not been compared directly against BF16. Llama question answering with final LC has not been measured; the Qwen result reuses the earlier 100 questions and establishes noninferiority only for the tested set and margin.
+- LC requires manual activation. The recommended Qwen settings leave T1 off; the Qwen performance figures above apply to T1 on.
 
-[Full results and limitations](docs/RESULTS.md) · [November research report](docs/research/KV_CACHE_UPDATE_QWEN_LLAMA.md) · [Tables and statistical reproduction](results/experiments/kv_cache_2026_11/) · [Supplement](paper/v2/appendix.pdf)
+## Try it
 
-Original RABIT-KV code by Ryan Zhang is licensed under [Apache-2.0](LICENSE). See [licensing scope](docs/LICENSING.md) and [citation metadata](CITATION.cff).
+Start with the [validated environment](docs/RELEASE_NOTES_v0.2.0-rc.1.md#reproduction) and [model-specific settings](docs/RELEASE_NOTES_v0.2.0-rc.1.md#configurations). The original layout remains the software default.
+
+Use the [reproduction guide](benchmarks/README.md) to choose between the public performance helper, the historical adapter, and offline recomputation. The public LC helper has offline checks; the reported GPU runs used separate runners.
+
+## Paper and citation
+
+[Paper](paper/v2/main.pdf) · [Appendix](paper/v2/appendix.pdf) · [Software archive (v0.1.0)](https://doi.org/10.5281/zenodo.23352595) · [Citation](CITATION.cff)
+
+Original RABIT-KV code by Ryan Zhang is licensed under [Apache-2.0](LICENSE). See [licensing scope](docs/LICENSING.md).

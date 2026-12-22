@@ -1,6 +1,16 @@
 # Scientific source navigation
 
-Frozen worker/protocol files retain their bytes and original path assumptions. Browse them here; run reproductions through the [public adapter](public/reproduce.py) using a separate pinned source checkout with the original paths. The [reproduction guide](../docs/REPRODUCIBILITY.md) describes prerequisites and external offline fixtures.
+## Choose a reproduction route
+
+| Goal | Starting point |
+|---|---|
+| Plan or reproduce an earlier registered experiment | [Public adapter](public/reproduce.py) and [pinned-source instructions](../docs/REPRODUCIBILITY.md#runnable-public-reproduction). |
+| Measure one performance point using the optional LC configuration | [LC performance helper](#lc-reproduction-v020-rc1). |
+| Recalculate the Qwen HotpotQA LC1 scores from published per-item data | [LC1 offline recomputation](../results/experiments/qwen_hotpotqa_lc1_2026_12/README.md#files). No GPU required. |
+
+## Frozen scientific sources
+
+Frozen worker/protocol files retain their bytes and original path assumptions. The [reproduction guide](../docs/REPRODUCIBILITY.md) describes prerequisites and external offline fixtures. For earlier GPU experiments, use the public adapter with a separate pinned source checkout.
 
 - [Canonical logical evaluator](experiments/canonical_rabit_quality.py)
 - [Canonical PPL runner](experiments/run_canonical_ppl.py)

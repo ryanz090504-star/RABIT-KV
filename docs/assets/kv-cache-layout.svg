@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="240.48pt" viewBox="0 0 691.2 240.48" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>RABIT-KV sequence layout</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>RABIT-KV sequence layout</dc:title>
+    <dc:description>From right to left: recent BF16 tokens age into an open group, which closes at 32 tokens.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 240.48
+L 691.2 240.48
+L 691.2 0
+L 0 0
+z
+" style="fill: #101b2b"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 44.2368 172.66464
+L 205.2864 172.66464
+Q 217.728 172.66464 217.728 164.00736
+L 217.728 106.53264
+Q 217.728 97.87536 205.2864 97.87536
+L 44.2368 97.87536
+Q 31.7952 97.87536 31.7952 106.53264
+L 31.7952 164.00736
+Q 31.7952 172.66464 44.2368 172.66464
+z
+" clip-path="url(#pe4ec339c69)" style="fill: #17263b; stroke: #47dac6; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 264.7296 172.66464
+L 425.7792 172.66464
+Q 438.2208 172.66464 438.2208 164.00736
+L 438.2208 106.53264
+Q 438.2208 97.87536 425.7792 97.87536
+L 264.7296 97.87536
+Q 252.288 97.87536 252.288 106.53264
+L 252.288 164.00736
+Q 252.288 172.66464 264.7296 172.66464
+z
+" clip-path="url(#pe4ec339c69)" style="fill: #17263b; stroke: #90adff; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 485.9136 172.66464
+L 646.9632 172.66464
+Q 659.4048 172.66464 659.4048 164.00736
+L 659.4048 106.53264
+Q 659.4048 97.87536 646.9632 97.87536
+L 485.9136 97.87536
+Q 473.472 97.87536 473.472 106.53264
+L 473.472 164.00736
+Q 473.472 172.66464 485.9136 172.66464
+z
+" clip-path="url(#pe4ec339c69)" style="fill: #17263b; stroke: #f2b377; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 249.5232 136.35216
+Q 235.008 136.35216 222.169851 136.35216
+" clip-path="url(#pe4ec339c69)" style="fill: none; stroke: #bdcde5; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 228.569851 139.55216
+L 222.169851 136.35216
+L 228.569851 133.15216
+z
+" clip-path="url(#pe4ec339c69)" style="fill: #bdcde5; stroke: #bdcde5; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 470.7072 136.35216
+Q 455.8464 136.35216 442.662651 136.35216
+" clip-path="url(#pe4ec339c69)" style="fill: none; stroke: #bdcde5; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 449.062651 139.55216
+L 442.662651 136.35216
+L 449.062651 133.15216
+z
+" clip-path="url(#pe4ec339c69)" style="fill: #bdcde5; stroke: #bdcde5; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f4f8ff" x="33.8688" y="32.918448" transform="rotate(-0 33.8688 32.918448)">How the cache changes as tokens arrive</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #bdcde5" x="35.2512" y="54.821294" transform="rotate(-0 35.2512 54.821294)">Token order within one sequence</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #bdcde5" x="35.2512" y="84.006158" transform="rotate(-0 35.2512 84.006158)">OLDER TOKENS</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #bdcde5" x="655.9488" y="84.006158" transform="rotate(-0 655.9488 84.006158)">NEWER TOKENS</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #47dac6" x="51.1488" y="120.169206" transform="rotate(-0 51.1488 120.169206)">Closed pages</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f4f8ff" x="51.1488" y="138.768544" transform="rotate(-0 51.1488 138.768544)">32 tokens per page</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f4f8ff" x="51.1488" y="154.880704" transform="rotate(-0 51.1488 154.880704)">3-bit keys · 2-bit values</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #90adff" x="271.6416" y="120.118425" transform="rotate(-0 271.6416 120.118425)">Open group</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f4f8ff" x="271.6416" y="138.768544" transform="rotate(-0 271.6416 138.768544)">0–31 aged tokens</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f4f8ff" x="271.6416" y="154.880704" transform="rotate(-0 271.6416 154.880704)">Range can still change</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f2b377" x="492.8256" y="120.219987" transform="rotate(-0 492.8256 120.219987)">BF16 residual</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f4f8ff" x="492.8256" y="138.768544" transform="rotate(-0 492.8256 138.768544)">Up to 4 newest tokens</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f4f8ff" x="492.8256" y="154.880704" transform="rotate(-0 492.8256 154.880704)">Kept in BF16</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10.25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #bdcde5" x="35.2512" y="202.426759" transform="rotate(-0 35.2512 202.426759)">As a token ages, it moves from the BF16 residual into the open group.</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10.25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #bdcde5" x="35.2512" y="218.779399" transform="rotate(-0 35.2512 218.779399)">At 32 tokens, the open group closes into a packed page.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe4ec339c69">
+   <rect x="0" y="0" width="691.2" height="240.48"/>
+  </clipPath>
+ </defs>
+</svg>
