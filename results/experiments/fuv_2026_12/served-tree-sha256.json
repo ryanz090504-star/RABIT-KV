@@ -1,0 +1,17 @@
+{
+ "description": "LF-normalised SHA-256 of the 12 vllm-kvquant files served in FUV a1 (paths relative to vllm-kvquant/)",
+ "served_sha256_lf": {
+  "vllm/v1/attention/ops/rabit_kv2.py": "f9601aea05aad8a655d807814ba2c742caa400be4e0662465c680fc2e1400264",
+  "vllm/v1/attention/ops/kvquant_k3.py": "0933fcfb5b77c8de3e07703a133389a6ff88738d8920de81cba1f0a39bac47ec",
+  "vllm/v1/kv_cache_interface.py": "9b32a9fec58a6de9a540bd6173b59030ebd7b7a5c0d46ed926b244137b83550d",
+  "vllm/v1/attention/ops/rabit_kv2_stage3c_tile32.py": "f1c44fd34a0f45687702a05cfe730d65086fa7bd42f1b990b4796dd87dd4129b",
+  "vllm/v1/attention/ops/rabit_kv2_stage3c_shared_decode.py": "c804571beaa4fc663958c525f2fb5d9e2918c2b9f1cbd01122b50cb549dfe675",
+  "vllm/v1/attention/backends/triton_attn.py": "973d9a6865846ac3f1ff96af94c73716474c347e3818b6f465d14956c70d4f99",
+  "vllm/v1/worker/gpu/model_runner.py": "5f8e4db6a95b87f06f846ca2fca2246a54f3f860f30dae5e23ee254b54e63b11",
+  "vllm/v1/worker/gpu/sample/sampler.py": "0069a984d7ae31cb8e621aef2368a57cb24e0b4d46332cf2b5f5888e1f3e3db1",
+  "vllm/v1/attention/ops/rabit_kv2_batched_prefill.py": "856306f9364112946420cf266a724f0886e979d944e771bde448c34a305c1b1b",
+  "vllm/v1/attention/ops/rabit_kv2_batched_prefill_bp2.py": "7eaf4173e746f70c49b9fc48a3720fb328827cdb752c93b35ddef13a0ae8adf2",
+  "vllm/v1/attention/ops/rabit_kv2_decode_opt.py": "3277a4593b492e0e180d5fb0dcf46c18f8ff77e9264e7aa2c4ff2ee09e84d8c6",
+  "vllm/v1/attention/ops/rabit_kv2_t1.py": "686ebdeacb893bbdf1b7bf6a964a6a1cf1a2e6dc759c98f68248273a0f8005b1"
+ }
+}

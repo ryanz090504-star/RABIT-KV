@@ -53,6 +53,18 @@ from vllm.v1.attention.ops.rabit_kv2_stage3c_shared_decode import (
     rabit2_stage3c_forward_shared_decode,
     rabit2_stage3c_impl,
 )
+from vllm.v1.attention.ops.rabit_kv2_batched_prefill import (
+    rabit2_batched_prefill_forward,
+)
+from vllm.v1.attention.ops.rabit_kv2_batched_prefill_bp2 import (
+    rabit2_batched_prefill_v2_forward,
+    rabit2_prefill_impl_v2,
+)
+from vllm.v1.attention.ops.rabit_kv2_decode_opt import rabit2_decode_opt_select, rabit2_m1_select  # DECODE-OPT (opt-in)
+from vllm.v1.attention.ops.rabit_kv2_t1 import rabit2_t1_forward  # T1 batched decode (opt-in; None when off)
+rabit2_online_decode_attention_triton = rabit2_decode_opt_select(rabit2_online_decode_attention_triton)
+rabit2_bulk_append_exact = rabit2_m1_select(rabit2_bulk_append_exact, "m1_bulk")
+rabit2_batched_prefill_v2_forward = rabit2_m1_select(rabit2_batched_prefill_v2_forward, "m1_bp2")
 from vllm.v1.attention.ops.rabit_kv2_stage3c_tile32 import (
     rabit2_stage3c_forward_tile32,
 )
@@ -821,6 +833,12 @@ class TritonAttentionImpl(AttentionImpl):
             logger.info("RABIT2_STAGE3C_MULTI_SEQUENCE_ACTIVE num_seqs=%d", num_seqs)
             self._rabit2_logged_multiseq = True
 
+        # T1 (opt-in): every steady-state decode request of this step in one set of launches per layer.
+        rabit2_t1_done = (
+            rabit2_t1_forward(self, active_batch, query, key, value, kv_cache, attn_metadata, output)
+            if rabit2_t1_forward is not None and rabit2_get_active_batch()
+            else ()
+        )
         q_cursor = 0
         for seq_idx, (req_id, q_len, context_len) in enumerate(active_batch):
             q_len = int(q_len)
@@ -828,6 +846,8 @@ class TritonAttentionImpl(AttentionImpl):
             q0 = q_cursor
             q1 = q0 + q_len
             q_cursor = q1
+            if seq_idx in rabit2_t1_done:
+                continue
             if q_len <= 0:
                 continue
             if context_len < 0:
@@ -922,6 +942,38 @@ class TritonAttentionImpl(AttentionImpl):
                     q_len > 1
                     and rabit2_stage3c_impl() == "shared_decode"
                     and rabit2_stage3c_forward_shared_decode(
+                        runtime,
+                        q_seq,
+                        k_seq,
+                        v_seq,
+                        kv_cache,
+                        block_table_row,
+                        output[q0:q1],
+                        self.scale,
+                    )
+                ):
+                    continue
+
+                # Opt-in batched_v2 (BP2) / batched_v1 (BP1) candidates
+                # (VLLM_RABIT2_PREFILL_IMPL); the reference path below stays the default.
+                prefill_impl = rabit2_prefill_impl_v2() if q_len > 1 else "reference"
+                if (
+                    prefill_impl == "batched_v2"
+                    and rabit2_batched_prefill_v2_forward(
+                        runtime,
+                        q_seq,
+                        k_seq,
+                        v_seq,
+                        kv_cache,
+                        block_table_row,
+                        output[q0:q1],
+                        self.scale,
+                    )
+                ):
+                    continue
+                if (
+                    prefill_impl == "batched_v1"
+                    and rabit2_batched_prefill_forward(
                         runtime,
                         q_seq,
                         k_seq,

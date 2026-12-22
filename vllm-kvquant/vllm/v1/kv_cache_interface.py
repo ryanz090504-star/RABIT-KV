@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import copy
+import os
 from collections import Counter
 from dataclasses import dataclass, fields, replace
 from enum import Enum, IntEnum
@@ -106,6 +107,13 @@ RABIT2_GROUP_SIZE = 32
 RABIT2_METADATA_GROUP_SIZE = 64
 RABIT2_RESIDUAL_TOKENS = 4
 
+# QSP-R01 C2: store the K3 group minima as BF16 (two bytes per primary value)
+# instead of META8g64. Off by default; read once, at import, in every process
+# that builds a RABIT-KV2 layout. K scales and all V metadata stay META8g64.
+# The minima are taken over BF16 keys, so BF16 storage is lossless.
+RABIT2_KMIN_BF16 = os.getenv("VLLM_RABIT2_KMIN_BF16") == "1"
+RABIT2_K_MIN_FORMATS = ("meta8", "bf16")
+
 
 def rabit2_packed_dim(value_count: int, bits: int) -> int:
     """Packed byte dimension for ``value_count`` low-bit values."""
@@ -161,6 +169,13 @@ class Rabit2PageLayout:
     v_scale_offset: int
     v_scale_bytes: int
     page_bytes: int
+    # "meta8": K minima use META8g64 like every other metadata tensor.
+    # "bf16": K minima are one little-endian BF16 per (kv_head, channel).
+    k_min_format: str = "meta8"
+
+    @property
+    def k_min_bf16(self) -> bool:
+        return self.k_min_format == "bf16"
 
     @property
     def payload_bytes(self) -> int:
@@ -182,12 +197,18 @@ def rabit2_page_layout(
     num_kv_heads: int,
     head_size_k: int,
     head_size_v: int | None = None,
+    k_min_format: str | None = None,
 ) -> Rabit2PageLayout:
     """Return the exact page-level K3/V2 payload and metadata layout.
 
     K uses sequence-axis affine groups of 32 tokens, so the physical block size
     must be a multiple of 32. V uses last-dimension affine groups of 32.
+    ``k_min_format`` defaults to the process switch ``VLLM_RABIT2_KMIN_BF16``.
     """
+    if k_min_format is None:
+        k_min_format = "bf16" if RABIT2_KMIN_BF16 else "meta8"
+    if k_min_format not in RABIT2_K_MIN_FORMATS:
+        raise ValueError(f"unknown RABIT-KV2 K-min format {k_min_format!r}")
     if block_size <= 0 or block_size % RABIT2_GROUP_SIZE:
         raise ValueError(
             "rabit_kv2 requires --block-size to be a positive multiple of 32"
@@ -221,6 +242,9 @@ def rabit2_page_layout(
     )
     k_meta_each = rabit2_encoded_metadata_bytes(k_primary_values)
     v_meta_each = rabit2_encoded_metadata_bytes(v_primary_values)
+    k_min_bytes = (
+        k_primary_values * 2 if k_min_format == "bf16" else k_meta_each
+    )
 
     offset = 0
     k_payload_offset = offset
@@ -228,7 +252,7 @@ def rabit2_page_layout(
     v_payload_offset = offset
     offset += v_payload_bytes
     k_min_offset = offset
-    offset += k_meta_each
+    offset += k_min_bytes
     k_scale_offset = offset
     offset += k_meta_each
     v_min_offset = offset
@@ -246,7 +270,7 @@ def rabit2_page_layout(
         v_payload_offset=v_payload_offset,
         v_payload_bytes=v_payload_bytes,
         k_min_offset=k_min_offset,
-        k_min_bytes=k_meta_each,
+        k_min_bytes=k_min_bytes,
         k_scale_offset=k_scale_offset,
         k_scale_bytes=k_meta_each,
         v_min_offset=v_min_offset,
@@ -254,6 +278,7 @@ def rabit2_page_layout(
         v_scale_offset=v_scale_offset,
         v_scale_bytes=v_meta_each,
         page_bytes=offset,
+        k_min_format=k_min_format,
     )
 
 

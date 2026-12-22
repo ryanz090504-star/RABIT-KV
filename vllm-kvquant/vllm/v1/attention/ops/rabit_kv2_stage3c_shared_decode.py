@@ -340,6 +340,11 @@ def rabit2_stage3c_forward_shared_decode(
     caller then runs the reference path). ``decode_counter`` (int32 CUDA
     scalar) is a test/diagnostic hook counting closed-page decodes.
     """
+    if getattr(runtime.layout, "k_min_bf16", False):
+        raise NotImplementedError(
+            "RABIT-2 stage-3C opt-in paths read META8 K minima only; "
+            "unset VLLM_RABIT2_STAGE3C_IMPL or VLLM_RABIT2_KMIN_BF16"
+        )
     q_len, q_heads, d = (int(x) for x in q_seq.shape)
     kv_heads = int(runtime.num_kv_heads)
     if q_len <= 1 or not q_seq.is_cuda or not _t32.rabit2_tile32_supported(q_heads, kv_heads):

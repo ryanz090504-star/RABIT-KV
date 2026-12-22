@@ -19,6 +19,7 @@ Stage-3B Triton write/read kernels and is not used for latency claims.
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -28,6 +29,7 @@ from vllm.v1.attention.ops.kvquant_k3 import (
     RABIT2_GROUP_SIZE,
     RABIT2_METADATA_GROUP_SIZE,
     RABIT2_RESIDUAL_TOKENS,
+    decode_k3_min_ref,
     decode_metadata_uint8_group_ref,
     dequantize_k3_sequence_affine_ref,
     encode_metadata_uint8_group_ref,
@@ -41,6 +43,8 @@ from vllm.v1.kv_cache_interface import (
     rabit2_packed_dim,
 )
 
+
+_EXCLUDE_OPEN_K_PADDING = os.getenv("VLLM_RABIT2_EXCLUDE_OPEN_K_PADDING") == "1"
 
 def _tensor_as_bytes(tensor: torch.Tensor) -> torch.Tensor:
     """Return a contiguous 1-D uint8 view without changing device."""
@@ -66,6 +70,9 @@ def encode_metadata_blob_ref(metadata: dict[str, Any]) -> torch.Tensor:
     no padded primary bytes are present.  The function retains padding support
     for reference tests and validates the blob on decode.
     """
+    if metadata.get("meta_type") == "bf16":
+        # QSP-R01 C2: BF16 K minima, little-endian, one per primary value.
+        return _tensor_as_bytes(metadata["values"].to(torch.bfloat16))
     if metadata.get("meta_type") != "uint8_group":
         raise ValueError("expected uint8_group metadata")
     return torch.cat(
@@ -82,6 +89,7 @@ def decode_metadata_blob_ref(
     *,
     original_shape: tuple[int, ...],
     metadata_group_size: int = RABIT2_METADATA_GROUP_SIZE,
+    meta_format: str = "meta8",
 ) -> dict[str, Any]:
     """Inverse of :func:`encode_metadata_blob_ref`."""
     if blob.dtype != torch.uint8 or blob.ndim != 1:
@@ -89,6 +97,18 @@ def decode_metadata_blob_ref(
     value_count = 1
     for dim in original_shape:
         value_count *= int(dim)
+    if meta_format == "bf16":
+        if blob.numel() != value_count * 2:
+            raise ValueError(
+                f"BF16 metadata blob has {blob.numel()} bytes; expected {value_count * 2}"
+            )
+        return {
+            "meta_type": "bf16",
+            "values": blob.contiguous().view(torch.bfloat16).reshape(original_shape),
+            "orig_shape": tuple(original_shape),
+        }
+    if meta_format != "meta8":
+        raise ValueError(f"unknown metadata format {meta_format!r}")
     groups = (value_count + metadata_group_size - 1) // metadata_group_size
     padded_count = groups * metadata_group_size
     expected = padded_count + groups * 4
@@ -188,7 +208,7 @@ def encode_rabit2_page_ref(
     if value.shape[-1] != layout.head_size_v:
         raise ValueError("value shape does not match page layout")
 
-    k_state = quantize_k3_sequence_affine_ref(key)
+    k_state = quantize_k3_sequence_affine_ref(key, k_min_format=layout.k_min_format)
     v_packed, v_min_primary, v_scale_primary, _ = _quantize_v2_primary_ref(value)
     v_min = encode_metadata_uint8_group_ref(v_min_primary)
     v_scale = encode_metadata_uint8_group_ref(v_scale_primary)
@@ -264,6 +284,7 @@ def decode_rabit2_page_ref(
     k_min = decode_metadata_blob_ref(
         page[layout.k_min_offset : layout.k_min_offset + layout.k_min_bytes],
         original_shape=k_primary_shape,
+        meta_format=layout.k_min_format,
     )
     k_scale = decode_metadata_blob_ref(
         page[layout.k_scale_offset : layout.k_scale_offset + layout.k_scale_bytes],
@@ -410,7 +431,9 @@ class Rabit2OnlineStateRef:
     ) -> torch.Tensor:
         assert self.open_k is not None
         assert self.open_v_packed is not None
-        k_state = quantize_k3_sequence_affine_ref(self.open_k)
+        k_state = quantize_k3_sequence_affine_ref(
+            self.open_k, k_min_format=self.layout.k_min_format
+        )
         blobs = {
             "k_payload": k_state["packed"].reshape(-1).to(torch.uint8),
             "v_payload": self.open_v_packed.reshape(-1).to(torch.uint8),
@@ -480,9 +503,11 @@ class Rabit2OnlineStateRef:
         assert self.open_v_min is not None
         assert self.open_v_scale is not None
 
-        # Match the quality oracle's incomplete K group: zero-pad to 32 before
-        # computing affine min/scale, then keep only the real tokens.
-        k_state = quantize_k3_sequence_affine_ref(self.open_k)
+        k_state = quantize_k3_sequence_affine_ref(
+            self.open_k,
+            exclude_padding=_EXCLUDE_OPEN_K_PADDING,
+            k_min_format=self.layout.k_min_format,
+        )
         open_k = dequantize_k3_sequence_affine_ref(k_state, dtype=dtype)
 
         v_min_meta = encode_metadata_uint8_group_ref(self.open_v_min)
@@ -974,6 +999,11 @@ def encode_rabit2_page_triton_experimental(
             head_size_k=head_dim,
             head_size_v=value.shape[-1],
         )
+    if layout.k_min_bf16:
+        raise NotImplementedError(
+            "RABIT-2 Stage-3B1 oracle kernels read META8 K minima only; "
+            "unset VLLM_RABIT2_KMIN_BF16"
+        )
     k_primary_n, v_primary_n, k_packed_dim, v_packed_dim = _rabit2_stage3b1_validate_layout(layout)
     if tuple(key.shape) != (layout.block_size, layout.num_kv_heads, layout.head_size_k):
         raise ValueError("key shape does not match layout")
@@ -1092,6 +1122,11 @@ def encode_rabit2_page_exact_cuda(
 
 
 def _rabit2_page_views(page: torch.Tensor, layout: Rabit2PageLayout):
+    if layout.k_min_bf16:
+        raise NotImplementedError(
+            "RABIT-2 Stage-3B1 oracle kernels read META8 K minima only; "
+            "unset VLLM_RABIT2_KMIN_BF16"
+        )
     k_primary_n, v_primary_n, k_packed_dim, v_packed_dim = _rabit2_stage3b1_validate_layout(layout)
     flat = page.reshape(-1)
     k_payload = flat[layout.k_payload_offset : layout.k_payload_offset + layout.k_payload_bytes]
@@ -1239,6 +1274,7 @@ def _rabit2_closed_page_partial_kernel(
     V_PACKED_DIM: tl.constexpr,
     V_GROUPS: tl.constexpr,
     BLOCK_D: tl.constexpr,
+    K_MIN_BF16: tl.constexpr = False,
 ):
     logical_page = tl.program_id(0)
     qh = tl.program_id(1)
@@ -1270,12 +1306,16 @@ def _rabit2_closed_page_partial_kernel(
     k_idx = kvh * HEAD_SIZE + d
     k_mg = k_idx // 64
 
-    kmin_code = tl.load(page + K_MIN_OFFSET + k_idx, mask=dmask, other=0).to(tl.float32)
-    kmin_secmin_off = K_MIN_OFFSET + K_PRIMARY_COUNT + k_mg * 2
-    kmin_secscale_off = K_MIN_OFFSET + K_PRIMARY_COUNT + K_META_GROUPS * 2 + k_mg * 2
-    kmin_secmin = _rabit2_u8pair_to_bf16_f32(page, kmin_secmin_off, dmask)
-    kmin_secscale = _rabit2_u8pair_to_bf16_f32(page, kmin_secscale_off, dmask)
-    k_min = kmin_code * kmin_secscale + kmin_secmin
+    if K_MIN_BF16:
+        # QSP-R01 C2: one little-endian BF16 minimum per (kv_head, channel).
+        k_min = _rabit2_u8pair_to_bf16_f32(page, K_MIN_OFFSET + k_idx * 2, dmask)
+    else:
+        kmin_code = tl.load(page + K_MIN_OFFSET + k_idx, mask=dmask, other=0).to(tl.float32)
+        kmin_secmin_off = K_MIN_OFFSET + K_PRIMARY_COUNT + k_mg * 2
+        kmin_secscale_off = K_MIN_OFFSET + K_PRIMARY_COUNT + K_META_GROUPS * 2 + k_mg * 2
+        kmin_secmin = _rabit2_u8pair_to_bf16_f32(page, kmin_secmin_off, dmask)
+        kmin_secscale = _rabit2_u8pair_to_bf16_f32(page, kmin_secscale_off, dmask)
+        k_min = kmin_code * kmin_secscale + kmin_secmin
 
     kscale_code = tl.load(page + K_SCALE_OFFSET + k_idx, mask=dmask, other=0).to(tl.float32)
     kscale_secmin_off = K_SCALE_OFFSET + K_PRIMARY_COUNT + k_mg * 2
@@ -1439,7 +1479,9 @@ class Rabit2SingleSequenceRuntime:
         assert self.open_v_min is not None and self.open_v_scale is not None
         v_min_meta = encode_metadata_uint8_group_ref(self.open_v_min)
         v_scale_meta = encode_metadata_uint8_group_ref(self.open_v_scale)
-        k_state = quantize_k3_sequence_affine_ref(self.open_k)
+        k_state = quantize_k3_sequence_affine_ref(
+            self.open_k, k_min_format=self.layout.k_min_format
+        )
         blobs = {
             "k_payload": k_state["packed"].reshape(-1).to(torch.uint8),
             "v_payload": self.open_v_packed.reshape(-1).to(torch.uint8),
@@ -1514,7 +1556,11 @@ class Rabit2SingleSequenceRuntime:
         if self.open_k is not None:
             assert self.open_v_packed is not None
             assert self.open_v_min is not None and self.open_v_scale is not None
-            k_state = quantize_k3_sequence_affine_ref(self.open_k)
+            k_state = quantize_k3_sequence_affine_ref(
+                self.open_k,
+                exclude_padding=_EXCLUDE_OPEN_K_PADDING,
+                k_min_format=self.layout.k_min_format,
+            )
             k_parts.append(dequantize_k3_sequence_affine_ref(k_state, dtype=dtype))
             v_min_meta = encode_metadata_uint8_group_ref(self.open_v_min)
             v_scale_meta = encode_metadata_uint8_group_ref(self.open_v_scale)
@@ -1617,6 +1663,7 @@ def rabit2_online_decode_attention_triton(
             V_PACKED_DIM=rabit2_packed_dim(d, 2),
             V_GROUPS=v_groups,
             BLOCK_D=block_d,
+            K_MIN_BF16=layout.k_min_bf16,
             num_warps=8,
         )
 
@@ -1763,6 +1810,7 @@ def _rabit2_stage4b1_exactmeta_tail_partial_kernel(
     V_PACKED_DIM: tl.constexpr,
     V_GROUPS: tl.constexpr,
     BLOCK_D: tl.constexpr,
+    KMIN_EXACT: tl.constexpr = False,
 ):
     qh = tl.program_id(0)
     kvh = qh // (NUM_Q_HEADS // NUM_KV_HEADS)
@@ -1794,10 +1842,14 @@ def _rabit2_stage4b1_exactmeta_tail_partial_kernel(
 
     kidx = kvh * HEAD_SIZE + d
     kmg = kidx // 64
-    kmin_code = tl.load(kmin_code_ptr + kidx, mask=dmask, other=0).to(tl.float32)
-    kmin_secmin = tl.load(kmin_secmin_ptr + kmg, mask=dmask, other=0.0).to(tl.float32)
-    kmin_secscale = tl.load(kmin_secscale_ptr + kmg, mask=dmask, other=1.0).to(tl.float32)
-    kmin = kmin_code * kmin_secscale + kmin_secmin
+    if KMIN_EXACT:
+        # QSP-R01 C2: kmin_code_ptr holds the BF16 minima themselves.
+        kmin = tl.load(kmin_code_ptr + kidx, mask=dmask, other=0.0).to(tl.float32)
+    else:
+        kmin_code = tl.load(kmin_code_ptr + kidx, mask=dmask, other=0).to(tl.float32)
+        kmin_secmin = tl.load(kmin_secmin_ptr + kmg, mask=dmask, other=0.0).to(tl.float32)
+        kmin_secscale = tl.load(kmin_secscale_ptr + kmg, mask=dmask, other=1.0).to(tl.float32)
+        kmin = kmin_code * kmin_secscale + kmin_secmin
 
     kscale_code = tl.load(kscale_code_ptr + kidx, mask=dmask, other=0).to(tl.float32)
     kscale_secmin = tl.load(kscale_secmin_ptr + kmg, mask=dmask, other=0.0).to(tl.float32)
@@ -1878,7 +1930,12 @@ def _rabit2_stage4b1_exactmeta_emit_tail_partial(
     assert runtime.open_v_min is not None
     assert runtime.open_v_scale is not None
 
-    k_state = quantize_k3_sequence_affine_ref(runtime.open_k)
+    k_state = quantize_k3_sequence_affine_ref(
+        runtime.open_k,
+        exclude_padding=_EXCLUDE_OPEN_K_PADDING,
+        k_min_format=runtime.layout.k_min_format,
+    )
+    kmin_exact = runtime.layout.k_min_bf16
     vmin_meta = encode_metadata_uint8_group_ref(runtime.open_v_min)
     vscale_meta = encode_metadata_uint8_group_ref(runtime.open_v_scale)
     kmin_meta = k_state["min"]
@@ -1891,9 +1948,9 @@ def _rabit2_stage4b1_exactmeta_emit_tail_partial(
         runtime.open_v_packed,
         recent_k,
         recent_v,
-        kmin_meta["codes"].reshape(-1),
-        kmin_meta["min"].reshape(-1),
-        kmin_meta["scale"].reshape(-1),
+        kmin_meta["values"].reshape(-1) if kmin_exact else kmin_meta["codes"].reshape(-1),
+        kmin_meta["values"].reshape(-1) if kmin_exact else kmin_meta["min"].reshape(-1),
+        kmin_meta["values"].reshape(-1) if kmin_exact else kmin_meta["scale"].reshape(-1),
         kscale_meta["codes"].reshape(-1),
         kscale_meta["min"].reshape(-1),
         kscale_meta["scale"].reshape(-1),
@@ -1915,6 +1972,7 @@ def _rabit2_stage4b1_exactmeta_emit_tail_partial(
         V_PACKED_DIM=rabit2_packed_dim(runtime.head_size_v, 2),
         V_GROUPS=v_groups,
         BLOCK_D=block_d,
+        KMIN_EXACT=kmin_exact,
         num_warps=8,
     )
 
@@ -1970,6 +2028,7 @@ def rabit2_online_decode_attention_triton_stage4b1_exactmeta(
             V_PACKED_DIM=rabit2_packed_dim(d, 2),
             V_GROUPS=v_groups,
             BLOCK_D=block_d,
+            K_MIN_BF16=layout.k_min_bf16,
             num_warps=8,
         )
 
@@ -2109,6 +2168,7 @@ def _rabit2_stage4b3_gqa4_closed_page_partial_kernel(
     V_PACKED_DIM: tl.constexpr,
     V_GROUPS: tl.constexpr,
     BLOCK_D: tl.constexpr,
+    K_MIN_BF16: tl.constexpr = False,
 ):
     logical_page = tl.program_id(0)
     qgroup = tl.program_id(1)
@@ -2148,20 +2208,24 @@ def _rabit2_stage4b3_gqa4_closed_page_partial_kernel(
     k_idx = kvh * HEAD_SIZE + d
     k_mg = k_idx // 64
 
-    kmin_code = tl.load(
-        page + K_MIN_OFFSET + k_idx, mask=dmask, other=0
-    ).to(tl.float32)
-    kmin_secmin_off = K_MIN_OFFSET + K_PRIMARY_COUNT + k_mg * 2
-    kmin_secscale_off = (
-        K_MIN_OFFSET + K_PRIMARY_COUNT + K_META_GROUPS * 2 + k_mg * 2
-    )
-    kmin_secmin = _rabit2_u8pair_to_bf16_f32(
-        page, kmin_secmin_off, dmask
-    )
-    kmin_secscale = _rabit2_u8pair_to_bf16_f32(
-        page, kmin_secscale_off, dmask
-    )
-    k_min = kmin_code * kmin_secscale + kmin_secmin
+    if K_MIN_BF16:
+        # QSP-R01 C2: one little-endian BF16 minimum per (kv_head, channel).
+        k_min = _rabit2_u8pair_to_bf16_f32(page, K_MIN_OFFSET + k_idx * 2, dmask)
+    else:
+        kmin_code = tl.load(
+            page + K_MIN_OFFSET + k_idx, mask=dmask, other=0
+        ).to(tl.float32)
+        kmin_secmin_off = K_MIN_OFFSET + K_PRIMARY_COUNT + k_mg * 2
+        kmin_secscale_off = (
+            K_MIN_OFFSET + K_PRIMARY_COUNT + K_META_GROUPS * 2 + k_mg * 2
+        )
+        kmin_secmin = _rabit2_u8pair_to_bf16_f32(
+            page, kmin_secmin_off, dmask
+        )
+        kmin_secscale = _rabit2_u8pair_to_bf16_f32(
+            page, kmin_secscale_off, dmask
+        )
+        k_min = kmin_code * kmin_secscale + kmin_secmin
 
     kscale_code = tl.load(
         page + K_SCALE_OFFSET + k_idx, mask=dmask, other=0
@@ -2333,6 +2397,7 @@ def rabit2_online_decode_attention_triton_stage4b3_gqa4(
             V_PACKED_DIM=rabit2_packed_dim(runtime.head_size_v, 2),
             V_GROUPS=v_groups,
             BLOCK_D=block_d,
+            K_MIN_BF16=layout.k_min_bf16,
             num_warps=8,
         )
 
@@ -2390,7 +2455,9 @@ def _rabit2_stage4b4_encode_page_from_primary(
     """Encode one physical page exactly from already-quantized V2 primaries."""
     v_min_meta = encode_metadata_uint8_group_ref(v_min)
     v_scale_meta = encode_metadata_uint8_group_ref(v_scale)
-    k_state = quantize_k3_sequence_affine_ref(key_page)
+    k_state = quantize_k3_sequence_affine_ref(
+        key_page, k_min_format=runtime.layout.k_min_format
+    )
 
     blobs = {
         "k_payload": k_state["packed"].reshape(-1).to(torch.uint8),
@@ -2858,7 +2925,13 @@ def _rabit2_stage4d2_encode_pages_vectorized_exact(
     ).reshape(pages, -1)
 
     v_payload = v_packed_pages.reshape(pages, -1).to(torch.uint8)
-    k_min_blob = _rabit2_stage4d2_meta_blob_pages_exact(k_min)
+    if runtime.layout.k_min_bf16:
+        # QSP-R01 C2: BF16 minima, [pages, kv_head * channel], little-endian.
+        k_min_blob = (
+            k_min.to(torch.bfloat16).contiguous().view(torch.uint8).reshape(pages, -1)
+        )
+    else:
+        k_min_blob = _rabit2_stage4d2_meta_blob_pages_exact(k_min)
     k_scale_blob = _rabit2_stage4d2_meta_blob_pages_exact(k_scale)
     v_min_blob = _rabit2_stage4d2_meta_blob_pages_exact(v_min_pages)
     v_scale_blob = _rabit2_stage4d2_meta_blob_pages_exact(v_scale_pages)
@@ -3216,6 +3289,7 @@ def _rabit2_stage4d3_4_k_stats_codes_kernel(
     open_len,
     NUM_KV_HEADS: tl.constexpr,
     HEAD_SIZE: tl.constexpr,
+    EXCLUDE_PADDING: tl.constexpr,
 ):
     p = tl.program_id(0)
     kvh = p // HEAD_SIZE
@@ -3229,6 +3303,12 @@ def _rabit2_stage4d3_4_k_stats_codes_kernel(
         other=0.0,
     ).to(tl.float32)
 
+    if EXCLUDE_PADDING:
+        # Match the reference: fill unused lanes with the last real key.
+        last = tl.load(
+            open_k_ptr + ((open_len - 1) * NUM_KV_HEADS + kvh) * HEAD_SIZE + d
+        ).to(tl.float32)
+        x = tl.where(t < open_len, x, last)
     qmin = tl.min(x, axis=0)
     qmax = tl.max(x, axis=0)
     scale = (qmax - qmin) / 7.0
@@ -3545,6 +3625,7 @@ def _rabit2_stage4d3_4_workspace(runtime, q):
         ),
         "k_min": torch.empty((h, dk), dtype=torch.float32, device=device),
         "k_scale": torch.empty((h, dk), dtype=torch.float32, device=device),
+        "k_min_bf16": torch.empty((h, dk), dtype=torch.bfloat16, device=device),
         "kmin_meta": meta(k_meta_groups),
         "kscale_meta": meta(k_meta_groups),
         "vmin_meta": meta(v_meta_groups),
@@ -3593,6 +3674,7 @@ def _rabit2_stage4d3_4_fast_prep(runtime, q):
         open_len,
         NUM_KV_HEADS=h,
         HEAD_SIZE=d,
+        EXCLUDE_PADDING=_EXCLUDE_OPEN_K_PADDING,
         num_warps=1,
     )
 
@@ -3606,7 +3688,11 @@ def _rabit2_stage4d3_4_fast_prep(runtime, q):
         num_warps=1,
     )
 
-    _rabit2_stage4d3_4_meta_launch(ws["k_min"], ws["kmin_meta"])
+    if runtime.layout.k_min_bf16:
+        # QSP-R01 C2: keep the open-group minima as BF16 (exact: min of BF16 keys).
+        ws["k_min_bf16"].copy_(ws["k_min"])
+    else:
+        _rabit2_stage4d3_4_meta_launch(ws["k_min"], ws["kmin_meta"])
     _rabit2_stage4d3_4_meta_launch(ws["k_scale"], ws["kscale_meta"])
     vmin_groups = _rabit2_stage4d3_4_meta_launch(
         runtime.open_v_min, ws["vmin_meta"]
@@ -3648,6 +3734,16 @@ def _rabit2_stage4d3_4_emit_tail_partial(
 
     ws, _, _ = _rabit2_stage4d3_4_fast_prep(runtime, q)
     v_groups = runtime.head_size_v // RABIT2_GROUP_SIZE
+    kmin_exact = runtime.layout.k_min_bf16
+    kmin_ptrs = (
+        (ws["k_min_bf16"].reshape(-1),) * 3
+        if kmin_exact
+        else (
+            ws["kmin_meta"]["codes"].reshape(-1),
+            ws["kmin_meta"]["min"].reshape(-1),
+            ws["kmin_meta"]["scale"].reshape(-1),
+        )
+    )
 
     # Preserve frozen Stage4B1 attention arithmetic/layout exactly.
     # D3.4 accelerates prep only; packed K is transient scratch.
@@ -3657,9 +3753,7 @@ def _rabit2_stage4d3_4_emit_tail_partial(
         runtime.open_v_packed,
         recent_k,
         recent_v,
-        ws["kmin_meta"]["codes"].reshape(-1),
-        ws["kmin_meta"]["min"].reshape(-1),
-        ws["kmin_meta"]["scale"].reshape(-1),
+        *kmin_ptrs,
         ws["kscale_meta"]["codes"].reshape(-1),
         ws["kscale_meta"]["min"].reshape(-1),
         ws["kscale_meta"]["scale"].reshape(-1),
@@ -3681,6 +3775,7 @@ def _rabit2_stage4d3_4_emit_tail_partial(
         V_PACKED_DIM=rabit2_packed_dim(runtime.head_size_v, 2),
         V_GROUPS=v_groups,
         BLOCK_D=block_d,
+        KMIN_EXACT=kmin_exact,
         num_warps=8,
     )
 
