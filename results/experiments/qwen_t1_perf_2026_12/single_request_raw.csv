@@ -1,0 +1,10 @@
+arm,config,prompt_tokens,verdict,ttft_median_ms,tpot_median_ms,cpu_mhz_engine_process,unverified_evidence
+B,bf16,8192,valid_verified,375.1109,10.5161,4000.0,
+B,bf16,17408,valid_verified,1298.8913,10.4511,4000.0,
+B,bf16,32608,valid_verified,3958.9946,10.5209,4000.0,
+T,lc,8192,valid_unverified,252.6491,14.5016,3999.98,rep1:m1_not_observed;rep2:m1_not_observed;rep2:t1_not_observed;rep3:m1_not_observed;rep3:t1_not_observed
+T,lc,17408,valid_unverified,838.4488,14.8449,4000.0,rep1:m1_not_observed;rep1:t1_not_observed;rep2:m1_not_observed;rep3:m1_not_observed;rep3:t1_not_observed
+T,lc,32608,valid_unverified,4879.9443,19.3374,4000.0,rep1:m1_not_observed;rep1:t1_not_observed;rep2:m1_not_observed;rep2:t1_not_observed;rep3:m1_not_observed;rep3:t1_not_observed
+N,lc-no-t1,8192,valid_unverified,258.3115,16.5946,4000.0,rep1:m1_not_observed;rep2:m1_not_observed;rep3:m1_not_observed
+N,lc-no-t1,17408,valid_unverified,844.4688,16.5052,4000.0,rep1:m1_not_observed;rep2:m1_not_observed;rep3:m1_not_observed
+N,lc-no-t1,32608,valid_unverified,4887.8732,18.2602,4000.0,rep1:m1_not_observed;rep2:m1_not_observed;rep3:m1_not_observed

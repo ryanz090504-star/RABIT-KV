@@ -1,0 +1,4 @@
+arm,config,verdict,pass_read,output_tok_per_s,req_per_s,ttft_median_s,tpot_median_ms,in_flight_mid80,in_flight_mean,in_flight_max,kv_pool_tokens,nvml_peak_mib,cpu_mhz_engine_process,wall_s
+B,bf16,valid_verified,M,84.5625,2.6426,48.4303,716.7147,61.0216,56.6633,64,902720,67746,4000.0,96.8751
+T,lc,valid_verified,M,85.3009,2.6657,45.4553,717.0926,62.0245,57.2052,64,4587616,68424,4000.0,96.0365
+N,lc-no-t1,valid_verified,M,73.2904,2.2903,51.0537,807.8417,62.3324,56.9737,64,4587616,67840,4000.0,111.7745

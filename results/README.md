@@ -8,6 +8,7 @@ Start with the [results overview](../docs/RESULTS.md) for interpretation or the 
 |---|---|
 | [LC validation (FUV)](experiments/fuv_2026_12/README.md) | Same-H100 performance and capacity comparison with BF16. Both measured models use T1. Includes the quality-scope erratum. |
 | [Qwen HotpotQA re-test (LC1)](experiments/qwen_hotpotqa_lc1_2026_12/README.md) | Qwen quality comparison with T1 off on the same 100 questions as HO1. Includes per-item scores and offline recomputation. |
+| [Qwen T1 on and off at C64](experiments/qwen_t1_perf_2026_12/README.md) | Single same-H100 run of BF16, LC with T1 on and LC with T1 off (recommended Qwen), using the public `lc_measure.py` without modification, plus an external observation-only hook. Includes the redacted decision record. |
 
 ## Diagnostics, ablations, and earlier QA
 

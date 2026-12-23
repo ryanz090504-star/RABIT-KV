@@ -1,0 +1,598 @@
+{
+ "experiment": "QSP-T1PC a1 (Qwen T1 on/off performance pre-check)",
+ "date_utc": "2026-12-23",
+ "hardware": "one NVIDIA H100 80GB HBM3; all three arms in the same instance",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "engine": "vLLM 0.10.0+kvquant; served RABIT files equal the FUV manifest (served-tree-sha256 f28d85e7)",
+ "public_script": {
+  "path": "benchmarks/public/lc_measure.py",
+  "commit": "c9b6260",
+  "sha256": "f519cf301b374cb8eefc40d622536157272e85143706ad44ac803913912e3f73",
+  "run": "unchanged, one fresh process per arm, --concurrency 64"
+ },
+ "order": [
+  "B",
+  "T",
+  "N"
+ ],
+ "runs_per_arm": 1,
+ "run_status": "completed",
+ "first_arm_gate": "passed",
+ "same_gpu": {
+  "confirmed": true,
+  "distinct_uuids": 1,
+  "note": "UUID value withheld"
+ },
+ "arms": {
+  "B": {
+   "arm": "bf16",
+   "label": "bf16",
+   "verdict": "valid_verified",
+   "reasons": [],
+   "selected_pass": "M",
+   "passes": [
+    {
+     "pass": "M",
+     "new_jit_files": 0,
+     "reading_valid": true
+    }
+   ],
+   "path_evidence": {
+    "applicable": false,
+    "complete": true,
+    "missing": [],
+    "counter_mapping": "not applicable"
+   },
+   "effective_configuration": {
+    "confirmed": true,
+    "engine_config": {
+     "cache_dtype": "bfloat16",
+     "block_size": 32,
+     "num_gpu_blocks": 28210,
+     "enable_prefix_caching": false,
+     "gpu_memory_utilization": 0.82,
+     "max_num_seqs": 64,
+     "max_num_batched_tokens": 16384,
+     "enable_chunked_prefill": true,
+     "max_model_len": 32768,
+     "dtype": "torch.bfloat16",
+     "enforce_eager": true
+    },
+    "module_switches": {
+     "vllm.v1.attention.backends.triton_attn": {
+      "t1_forward_bound": false,
+      "t1_forward_absent_name": false
+     },
+     "vllm.v1.attention.ops.rabit_kv2": {
+      "exclude_open_k_padding": false
+     },
+     "vllm.v1.attention.ops.rabit_kv2_batched_prefill_bp2": {
+      "impl": "reference",
+      "dot": "ieee",
+      "closed_cfg": {
+       "BLOCK_M": 32,
+       "BLOCK_N": 32,
+       "num_warps": 8,
+       "num_stages": 1
+      }
+     },
+     "vllm.v1.attention.ops.rabit_kv2_decode_opt": {
+      "d1": false,
+      "d2": false,
+      "m1": false
+     },
+     "vllm.v1.attention.ops.rabit_kv2_t1": {
+      "t1": false
+     },
+     "vllm.v1.kv_cache_interface": {
+      "kmin_bf16": false
+     }
+    }
+   },
+   "kv_pool_tokens": 902720,
+   "nvml_device_confirmed": true,
+   "c64": {
+    "output_tok_per_s": 84.5625,
+    "req_per_s": 2.6426,
+    "ttft_median_s": 48.4303,
+    "tpot_median_ms": 716.7147,
+    "in_flight_mid80": 61.0216,
+    "in_flight_mean": 56.6633,
+    "in_flight_max": 64,
+    "nvml_peak_mib": 67746,
+    "cpu_mhz_engine_child": 4000.0,
+    "cpu_mhz_all": 800.0,
+    "wall_s": 96.8751
+   }
+  },
+  "T": {
+   "arm": "lc",
+   "label": "lc (T1 on)",
+   "verdict": "valid_verified",
+   "reasons": [],
+   "selected_pass": "M",
+   "passes": [
+    {
+     "pass": "M",
+     "new_jit_files": 0,
+     "reading_valid": true
+    }
+   ],
+   "path_evidence": {
+    "applicable": true,
+    "complete": true,
+    "missing": [],
+    "bp2": "ok",
+    "m1": "observed",
+    "t1": "observed",
+    "source": {
+     "m1": "stats_line",
+     "t1": "stats_line"
+    },
+    "counter_mapping": "proven",
+    "counter_delta": {
+     "m1_bp2": 3416,
+     "m1_bulk": 7168,
+     "t1_adopt": 7168,
+     "t1_flush": 3752,
+     "t1_layer": 4592,
+     "t1_plan": 164
+    }
+   },
+   "effective_configuration": {
+    "confirmed": true,
+    "engine_config": {
+     "cache_dtype": "rabit_kv2",
+     "block_size": 32,
+     "num_gpu_blocks": 143363,
+     "enable_prefix_caching": false,
+     "gpu_memory_utilization": 0.82,
+     "max_num_seqs": 64,
+     "max_num_batched_tokens": 16384,
+     "enable_chunked_prefill": true,
+     "max_model_len": 32768,
+     "dtype": "torch.bfloat16",
+     "enforce_eager": true
+    },
+    "module_switches": {
+     "vllm.v1.attention.backends.triton_attn": {
+      "t1_forward_bound": true,
+      "t1_forward_absent_name": false
+     },
+     "vllm.v1.attention.ops.rabit_kv2": {
+      "exclude_open_k_padding": true
+     },
+     "vllm.v1.attention.ops.rabit_kv2_batched_prefill_bp2": {
+      "impl": "batched_v2",
+      "dot": "bf16x3",
+      "closed_cfg": {
+       "BLOCK_M": 64,
+       "BLOCK_N": 32,
+       "num_warps": 8,
+       "num_stages": 3
+      }
+     },
+     "vllm.v1.attention.ops.rabit_kv2_decode_opt": {
+      "d1": true,
+      "d2": true,
+      "m1": true
+     },
+     "vllm.v1.attention.ops.rabit_kv2_t1": {
+      "t1": true
+     },
+     "vllm.v1.kv_cache_interface": {
+      "kmin_bf16": true
+     }
+    }
+   },
+   "kv_pool_tokens": 4587616,
+   "nvml_device_confirmed": true,
+   "c64": {
+    "output_tok_per_s": 85.3009,
+    "req_per_s": 2.6657,
+    "ttft_median_s": 45.4553,
+    "tpot_median_ms": 717.0926,
+    "in_flight_mid80": 62.0245,
+    "in_flight_mean": 57.2052,
+    "in_flight_max": 64,
+    "nvml_peak_mib": 68424,
+    "cpu_mhz_engine_child": 4000.0,
+    "cpu_mhz_all": 800.0,
+    "wall_s": 96.0365
+   }
+  },
+  "N": {
+   "arm": "lc-no-t1",
+   "label": "lc-no-t1 (T1 off, recommended Qwen)",
+   "verdict": "valid_verified",
+   "reasons": [],
+   "selected_pass": "M",
+   "passes": [
+    {
+     "pass": "M",
+     "new_jit_files": 0,
+     "reading_valid": true
+    }
+   ],
+   "path_evidence": {
+    "applicable": true,
+    "complete": true,
+    "missing": [],
+    "bp2": "ok",
+    "m1": "observed",
+    "t1": "none_expected",
+    "source": {
+     "m1": "stats_line"
+    },
+    "counter_mapping": "proven",
+    "counter_delta": {
+     "d1_generic": 222208,
+     "d2_fast": 222208,
+     "m1_bp2": 3444,
+     "m1_bulk": 7168
+    }
+   },
+   "effective_configuration": {
+    "confirmed": true,
+    "engine_config": {
+     "cache_dtype": "rabit_kv2",
+     "block_size": 32,
+     "num_gpu_blocks": 143363,
+     "enable_prefix_caching": false,
+     "gpu_memory_utilization": 0.82,
+     "max_num_seqs": 64,
+     "max_num_batched_tokens": 16384,
+     "enable_chunked_prefill": true,
+     "max_model_len": 32768,
+     "dtype": "torch.bfloat16",
+     "enforce_eager": true
+    },
+    "module_switches": {
+     "vllm.v1.attention.backends.triton_attn": {
+      "t1_forward_bound": false,
+      "t1_forward_absent_name": false
+     },
+     "vllm.v1.attention.ops.rabit_kv2": {
+      "exclude_open_k_padding": true
+     },
+     "vllm.v1.attention.ops.rabit_kv2_batched_prefill_bp2": {
+      "impl": "batched_v2",
+      "dot": "bf16x3",
+      "closed_cfg": {
+       "BLOCK_M": 64,
+       "BLOCK_N": 32,
+       "num_warps": 8,
+       "num_stages": 3
+      }
+     },
+     "vllm.v1.attention.ops.rabit_kv2_decode_opt": {
+      "d1": true,
+      "d2": true,
+      "m1": true
+     },
+     "vllm.v1.attention.ops.rabit_kv2_t1": {
+      "t1": false
+     },
+     "vllm.v1.kv_cache_interface": {
+      "kmin_bf16": true
+     }
+    }
+   },
+   "kv_pool_tokens": 4587616,
+   "nvml_device_confirmed": true,
+   "c64": {
+    "output_tok_per_s": 73.2904,
+    "req_per_s": 2.2903,
+    "ttft_median_s": 51.0537,
+    "tpot_median_ms": 807.8417,
+    "in_flight_mid80": 62.3324,
+    "in_flight_mean": 56.9737,
+    "in_flight_max": 64,
+    "nvml_peak_mib": 67840,
+    "cpu_mhz_engine_child": 4000.0,
+    "cpu_mhz_all": 800.0,
+    "wall_s": 111.7745
+   },
+   "t1_off": {
+    "confirmed": true,
+    "why": [],
+    "opt_lines": 77,
+    "keys": [
+     "d1_generic",
+     "d2_fast",
+     "d2_startup_reference",
+     "m1_bp2",
+     "m1_bulk"
+    ]
+   }
+  }
+ },
+ "single_requests": {
+  "B": {
+   "8192": {
+    "verdict": "valid_verified",
+    "unverified": [],
+    "failure": [],
+    "ttft_ms": 375.1109,
+    "tpot_ms": 10.5161,
+    "cpu_mhz_engine_child": 4000.0,
+    "used_reps": [
+     1,
+     2,
+     3
+    ]
+   },
+   "17408": {
+    "verdict": "valid_verified",
+    "unverified": [],
+    "failure": [],
+    "ttft_ms": 1298.8913,
+    "tpot_ms": 10.4511,
+    "cpu_mhz_engine_child": 4000.0,
+    "used_reps": [
+     1,
+     2,
+     3
+    ]
+   },
+   "32608": {
+    "verdict": "valid_verified",
+    "unverified": [],
+    "failure": [],
+    "ttft_ms": 3958.9946,
+    "tpot_ms": 10.5209,
+    "cpu_mhz_engine_child": 4000.0,
+    "used_reps": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "T": {
+   "8192": {
+    "verdict": "valid_unverified",
+    "unverified": [
+     "rep1:m1_not_observed",
+     "rep2:m1_not_observed",
+     "rep2:t1_not_observed",
+     "rep3:m1_not_observed",
+     "rep3:t1_not_observed"
+    ],
+    "failure": [],
+    "ttft_ms": 252.6491,
+    "tpot_ms": 14.5016,
+    "cpu_mhz_engine_child": 3999.98,
+    "used_reps": [
+     1,
+     2,
+     3
+    ]
+   },
+   "17408": {
+    "verdict": "valid_unverified",
+    "unverified": [
+     "rep1:m1_not_observed",
+     "rep1:t1_not_observed",
+     "rep2:m1_not_observed",
+     "rep3:m1_not_observed",
+     "rep3:t1_not_observed"
+    ],
+    "failure": [],
+    "ttft_ms": 838.4488,
+    "tpot_ms": 14.8449,
+    "cpu_mhz_engine_child": 4000.0,
+    "used_reps": [
+     1,
+     2,
+     3
+    ]
+   },
+   "32608": {
+    "verdict": "valid_unverified",
+    "unverified": [
+     "rep1:m1_not_observed",
+     "rep1:t1_not_observed",
+     "rep2:m1_not_observed",
+     "rep2:t1_not_observed",
+     "rep3:m1_not_observed",
+     "rep3:t1_not_observed"
+    ],
+    "failure": [],
+    "ttft_ms": 4879.9443,
+    "tpot_ms": 19.3374,
+    "cpu_mhz_engine_child": 4000.0,
+    "used_reps": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "N": {
+   "8192": {
+    "verdict": "valid_unverified",
+    "unverified": [
+     "rep1:m1_not_observed",
+     "rep2:m1_not_observed",
+     "rep3:m1_not_observed"
+    ],
+    "failure": [],
+    "ttft_ms": 258.3115,
+    "tpot_ms": 16.5946,
+    "cpu_mhz_engine_child": 4000.0,
+    "used_reps": [
+     1,
+     2,
+     3
+    ]
+   },
+   "17408": {
+    "verdict": "valid_unverified",
+    "unverified": [
+     "rep1:m1_not_observed",
+     "rep2:m1_not_observed",
+     "rep3:m1_not_observed"
+    ],
+    "failure": [],
+    "ttft_ms": 844.4688,
+    "tpot_ms": 16.5052,
+    "cpu_mhz_engine_child": 4000.0,
+    "used_reps": [
+     1,
+     2,
+     3
+    ]
+   },
+   "32608": {
+    "verdict": "valid_unverified",
+    "unverified": [
+     "rep1:m1_not_observed",
+     "rep2:m1_not_observed",
+     "rep3:m1_not_observed"
+    ],
+    "failure": [],
+    "ttft_ms": 4887.8732,
+    "tpot_ms": 18.2602,
+    "cpu_mhz_engine_child": 4000.0,
+    "used_reps": [
+     1,
+     2,
+     3
+    ]
+   }
+  }
+ },
+ "cross_arm": {
+  "c64": [
+   {
+    "pair": "T vs B",
+    "label": "LC with T1 vs BF16",
+    "decision": "compared",
+    "why": [],
+    "cpu_ratio": 1.0,
+    "output_tok_per_s_ratio": 1.0087,
+    "ttft_ratio": 0.9386,
+    "tpot_ratio": 1.0005,
+    "in_flight_mid80": [
+     62.0245465032557,
+     61.02162382111458
+    ]
+   },
+   {
+    "pair": "N vs B",
+    "label": "LC without T1 vs BF16",
+    "decision": "compared",
+    "why": [],
+    "cpu_ratio": 1.0,
+    "output_tok_per_s_ratio": 0.8667,
+    "ttft_ratio": 1.0542,
+    "tpot_ratio": 1.1271,
+    "in_flight_mid80": [
+     62.33243042409738,
+     61.02162382111458
+    ]
+   },
+   {
+    "pair": "T vs N",
+    "label": "T1 on vs off (both LC)",
+    "decision": "compared",
+    "why": [],
+    "cpu_ratio": 1.0,
+    "output_tok_per_s_ratio": 1.1639,
+    "ttft_ratio": 0.8903,
+    "tpot_ratio": 0.8877,
+    "in_flight_mid80": [
+     62.0245465032557,
+     62.33243042409738
+    ]
+   }
+  ],
+  "single": [
+   {
+    "pair": "T vs B",
+    "prompt_tokens": 8192,
+    "decision": "raw_only",
+    "why": [
+     "cells not both valid_verified (valid_unverified, valid_verified)"
+    ],
+    "cpu_ratio": 1.0
+   },
+   {
+    "pair": "T vs B",
+    "prompt_tokens": 17408,
+    "decision": "raw_only",
+    "why": [
+     "cells not both valid_verified (valid_unverified, valid_verified)"
+    ],
+    "cpu_ratio": 1.0
+   },
+   {
+    "pair": "T vs B",
+    "prompt_tokens": 32608,
+    "decision": "raw_only",
+    "why": [
+     "cells not both valid_verified (valid_unverified, valid_verified)"
+    ],
+    "cpu_ratio": 1.0
+   },
+   {
+    "pair": "N vs B",
+    "prompt_tokens": 8192,
+    "decision": "raw_only",
+    "why": [
+     "cells not both valid_verified (valid_unverified, valid_verified)"
+    ],
+    "cpu_ratio": 1.0
+   },
+   {
+    "pair": "N vs B",
+    "prompt_tokens": 17408,
+    "decision": "raw_only",
+    "why": [
+     "cells not both valid_verified (valid_unverified, valid_verified)"
+    ],
+    "cpu_ratio": 1.0
+   },
+   {
+    "pair": "N vs B",
+    "prompt_tokens": 32608,
+    "decision": "raw_only",
+    "why": [
+     "cells not both valid_verified (valid_unverified, valid_verified)"
+    ],
+    "cpu_ratio": 1.0
+   },
+   {
+    "pair": "T vs N",
+    "prompt_tokens": 8192,
+    "decision": "raw_only",
+    "why": [
+     "cells not both valid_verified (valid_unverified, valid_unverified)"
+    ],
+    "cpu_ratio": 1.0
+   },
+   {
+    "pair": "T vs N",
+    "prompt_tokens": 17408,
+    "decision": "raw_only",
+    "why": [
+     "cells not both valid_verified (valid_unverified, valid_unverified)"
+    ],
+    "cpu_ratio": 1.0
+   },
+   {
+    "pair": "T vs N",
+    "prompt_tokens": 32608,
+    "decision": "raw_only",
+    "why": [
+     "cells not both valid_verified (valid_unverified, valid_unverified)"
+    ],
+    "cpu_ratio": 1.0
+   }
+  ],
+  "cpu_ratio_all_three_c64": 1.0,
+  "note": "descriptive: one run per arm, fixed order B -> T -> N, no interval"
+ },
+ "redaction": "Derived from the run decision record by whitelist. Process IDs, file paths, environment values, GPU UUID, instance and account identifiers and the raw archive are not published."
+}

@@ -101,6 +101,41 @@ so the change relative to HO1 is not attributed to BP2 or to any single componen
 
 [Per-item scores, frozen analysis and recomputation](../results/experiments/qwen_hotpotqa_lc1_2026_12/README.md)
 
+### Qwen T1 on and off at C64 (December 2026)
+
+This is a separate run from FUV, and FUV's records above stand unchanged. It used one H100 80GB HBM3, with all three arms
+on the same GPU. Each arm ran **once**, in the fixed order **B → T → N**. The public `benchmarks/public/lc_measure.py`
+(commit `c9b6260`) ran with `--concurrency 64`: 256 requests of 8,192 prompt tokens and 32 output tokens, up to 64 in
+flight. The script itself was not modified; the run added an external, observation-only hook that recorded the engine's
+effective configuration and decode counters. The engine files matched the FUV manifest. Arm N, LC with T1 off, is the recommended Qwen configuration.
+
+| Arm | Output tok/s | Median TTFT | Median TPOT | In flight, middle 80% | KV pool tokens | Verdict |
+|---|---:|---:|---:|---:|---:|---|
+| B: BF16 | 84.56 | 48.43 s | 716.7 ms | 61.0 | 902,720 | valid, verified |
+| T: LC, T1 on | 85.30 | 45.46 s | 717.1 ms | 62.0 | 4,587,616 (5.08×) | valid, verified |
+| N: LC, T1 off (recommended) | 73.29 | 51.05 s | 807.8 ms | 62.3 | 4,587,616 (5.08×) | valid, verified |
+
+| Comparison | Output tok/s | TTFT | TPOT |
+|---|---:|---:|---:|
+| T / B | 1.009 | 0.939 | 1.001 |
+| N / B | 0.867 | 1.054 | 1.127 |
+| T / N (T1 on vs off) | 1.164 | 0.890 | 0.888 |
+
+**How to read these tables:**
+- **Descriptive only.** Each arm ran once in a fixed order, so these ratios have no interval.
+- **Comparison conditions.** Every pair was compared only after three checks passed: verified path evidence in both arms,
+  the same GPU UUID, and an engine-process CPU clock within 5%. The clock was 4,000 MHz in all three arms.
+- **Evidence for T1 off.** For the N arm, T1 off was confirmed from the engine's effective configuration, together with
+  positive M1 evidence and no T1 counter anywhere in the run.
+- **Difference from FUV.** FUV's Qwen T1-on C64 ratio was 0.93, at a CPU clock of 2,100 MHz. This run's T1-on ratio was
+  1.009, on a different instance. The difference is not explained, and neither result replaces the other.
+
+**Single requests.** The script also timed single requests at 8,192, 17,408 and 32,608 tokens. The LC cells are marked
+unverified, because the sampled decode counters missed M1 or T1 lines in some repetitions. Their raw readings are given in
+the results folder, and no performance conclusion is drawn from them.
+
+[Run details, single-request raw readings and redacted decision record](../results/experiments/qwen_t1_perf_2026_12/README.md)
+
 ## Original configuration and historical studies
 
 The sections below document the original K3/V2/G32/R4/META8g64 serving configuration, the logical evaluator, and the diagnostics that preceded LC. Earlier runs and their acceptance decisions are retained. The [research map](research/README.md) connects them to the current configuration without pooling measurements across runs.
