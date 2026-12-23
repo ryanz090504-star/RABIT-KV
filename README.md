@@ -29,6 +29,8 @@ The client could keep up to 64 requests outstanding, each with 8,192 input token
 
 **Question answering (separate Qwen test, T1 off).** The recommended Qwen LC setup scored **46.65 vs 46.36 F1** on the same 100 questions from an earlier HotpotQA holdout. The paired difference of **+0.29 F1** (95% CI **−2.45 to +3.39**) met the prespecified noninferiority margin of −3 F1 points. The 39 questions whose prompts required two chunks had an inconclusive result. [Quality results and recomputation](results/experiments/qwen_hotpotqa_lc1_2026_12/README.md).
 
+**Recommended Qwen setting (T1 off), separate C64 test.** In this single H100 run at up to 64 requests in flight, the recommended Qwen configuration with T1 off kept the **5.08×** KV pool capacity and delivered **86.7%** of BF16 output throughput. [Three-arm results](docs/RESULTS.md#qwen-t1-on-and-off-at-c64-december-2026).
+
 <a id="the-design-3-bit-keys-2-bit-values"></a>
 <a id="what-changed-when-i-tested-qwen"></a>
 <a id="latest-experiments-december-2026"></a>
@@ -50,7 +52,7 @@ The client could keep up to 64 requests outstanding, each with 8,192 input token
 - The matched LC performance tests cover two models on one GPU type, an 80 GB H100. The longest prompt used in that comparison had 32,608 tokens. Pooled token capacity does not establish the maximum context for a single request.
 - At the 64-request setting, Llama delivered **75%** of BF16 throughput and Qwen delivered **93%**. Time to first token at 32,608 tokens was higher for LC on both models.
 - Final LC prefill perplexity has not been compared directly against BF16. Llama question answering with final LC has not been measured; the Qwen result reuses the earlier 100 questions and establishes noninferiority only for the tested set and margin.
-- LC requires manual activation. The recommended Qwen settings leave T1 off; the Qwen performance figures above apply to T1 on.
+- LC requires manual activation. The recommended Qwen settings leave T1 off. The Qwen column in the main performance table shows the FUV run with T1 on. The separate Qwen C64 comparison above includes both T1 on and T1 off.
 
 ## Try it
 
