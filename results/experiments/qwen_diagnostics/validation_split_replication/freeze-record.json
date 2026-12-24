@@ -60,7 +60,7 @@
   },
   "local_image": {
     "tag": "runpod-qwen-h001r:local",
-    "image_id": "sha256:e0eedf6e0f1d6215b13adb20eed0f1c0a0b59a63960d7e4a1f887f626b1448da",
+    "image_id": "(redacted)",
     "container_offline_gates_passed": true,
     "pushed": false
   },
