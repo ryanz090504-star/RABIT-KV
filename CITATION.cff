@@ -24,8 +24,9 @@ abstract: >-
   model-dependent and is evaluated separately from physical serving.
   Version 0.2.0 adds an opt-in long-context configuration (LC) for serving:
   on one H100 it holds 5.08 times as many cached tokens as BF16 for
-  Llama-3.1-8B and Qwen2.5-7B, with lower throughput and higher time to first
-  token. Its measured quality covers prompt perplexity against BF16 on
+  Llama-3.1-8B and Qwen2.5-7B. Its throughput relative to BF16 depends on
+  model and load, and at 32,608 tokens its time to first token was higher than
+  BF16 for both models. Its measured quality covers prompt perplexity against BF16 on
   WikiText-2 windows up to 32,608 tokens and one Qwen question-answering test;
   equivalence to BF16 is not established.
   Apache-2.0 applies to Ryan Zhang's original software code only, subject to
