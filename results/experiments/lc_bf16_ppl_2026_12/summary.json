@@ -1,0 +1,435 @@
+{
+ "experiment": "Final LC vs BF16 KV prefill perplexity (December 2026)",
+ "data": "WikiText-2 train; the 88 formal windows per model of the BP2 bf16x3 vs IEEE study (36 x 32,608 and 52 x 17,408 tokens, article-aligned, disjoint); window token IDs pinned by ids_sha256",
+ "engine": {
+  "served_files": 12,
+  "served_manifest_sha256": "f28d85e7ab60c80e3e1b940d7deead97571b889c560621b52fdebeedc0562cda",
+  "settings_source": "benchmarks/public/lc_measure.py at c9b6260 (ENGINE, LC_ENV, ARMS)",
+  "added": {
+   "max_num_seqs": 1,
+   "logprobs_mode": "raw_logprobs"
+  }
+ },
+ "scoring": "one request per window: temperature 0, max_tokens 1, prompt_logprobs 1; NLL of each prompt token p >= 1 given tokens 0..p-1",
+ "statistics": {
+  "per_window": "d_w = mean NLL(LC) - mean NLL(BF16) over the position range",
+  "ppl": "exp(mean of window mean NLLs); windows of a cell have equal length",
+  "relative_difference": "100 (exp(mean d_w) - 1) % = PPL_LC / PPL_BF16 - 1",
+  "ci95_bootstrap": "paired percentile bootstrap over windows, B 20,000, seed 20261224",
+  "ci95_t": "paired t interval on d_w (descriptive)",
+  "margin": null,
+  "verdict": null
+ },
+ "legs": {
+  "QL": {
+   "model": "Qwen2.5-7B-Instruct",
+   "arm": "LC",
+   "lc_measure_arm": "lc-no-t1",
+   "kv_cache_dtype": "rabit_kv2",
+   "block_size": 32,
+   "prefix_caching": false,
+   "chunked_prefill": true,
+   "max_num_batched_tokens": 16384,
+   "max_num_seqs": 1,
+   "max_model_len": 32768,
+   "enforce_eager": true,
+   "dtype": "torch.bfloat16",
+   "logprobs_mode": "raw_logprobs",
+   "rabit_switches": [
+    "VLLM_RABIT2_BP2_CFG",
+    "VLLM_RABIT2_BP2_DOT",
+    "VLLM_RABIT2_DECODE_D1",
+    "VLLM_RABIT2_DECODE_D2",
+    "VLLM_RABIT2_EXCLUDE_OPEN_K_PADDING",
+    "VLLM_RABIT2_KMIN_BF16",
+    "VLLM_RABIT2_PREFILL_IMPL",
+    "VLLM_RABIT2_PREFILL_M1"
+   ],
+   "windows_valid": 88,
+   "engine_process": {
+    "pad": true,
+    "kmin_bf16": true,
+    "d1": true,
+    "d2": true,
+    "m1": true,
+    "t1": false,
+    "bp2_impl": "batched_v2",
+    "bp2_dot": "bf16x3",
+    "bp2_cfg": {
+     "BLOCK_M": 64,
+     "BLOCK_N": 32,
+     "num_stages": 3,
+     "num_warps": 8
+    }
+   },
+   "batched_prefill_layer_calls": 2464
+  },
+  "QB": {
+   "model": "Qwen2.5-7B-Instruct",
+   "arm": "BF16",
+   "lc_measure_arm": "bf16",
+   "kv_cache_dtype": "bfloat16",
+   "block_size": 32,
+   "prefix_caching": false,
+   "chunked_prefill": true,
+   "max_num_batched_tokens": 16384,
+   "max_num_seqs": 1,
+   "max_model_len": 32768,
+   "enforce_eager": true,
+   "dtype": "torch.bfloat16",
+   "logprobs_mode": "raw_logprobs",
+   "rabit_switches": [],
+   "windows_valid": 88
+  },
+  "LL": {
+   "model": "Llama-3.1-8B-Instruct",
+   "arm": "LC",
+   "lc_measure_arm": "lc",
+   "kv_cache_dtype": "rabit_kv2",
+   "block_size": 32,
+   "prefix_caching": false,
+   "chunked_prefill": true,
+   "max_num_batched_tokens": 16384,
+   "max_num_seqs": 1,
+   "max_model_len": 32768,
+   "enforce_eager": true,
+   "dtype": "torch.bfloat16",
+   "logprobs_mode": "raw_logprobs",
+   "rabit_switches": [
+    "VLLM_RABIT2_BP2_CFG",
+    "VLLM_RABIT2_BP2_DOT",
+    "VLLM_RABIT2_DECODE_D1",
+    "VLLM_RABIT2_DECODE_D2",
+    "VLLM_RABIT2_DECODE_T1",
+    "VLLM_RABIT2_EXCLUDE_OPEN_K_PADDING",
+    "VLLM_RABIT2_KMIN_BF16",
+    "VLLM_RABIT2_PREFILL_IMPL",
+    "VLLM_RABIT2_PREFILL_M1"
+   ],
+   "windows_valid": 88,
+   "engine_process": {
+    "pad": true,
+    "kmin_bf16": true,
+    "d1": true,
+    "d2": true,
+    "m1": true,
+    "t1": true,
+    "bp2_impl": "batched_v2",
+    "bp2_dot": "bf16x3",
+    "bp2_cfg": {
+     "BLOCK_M": 64,
+     "BLOCK_N": 32,
+     "num_stages": 3,
+     "num_warps": 8
+    }
+   },
+   "batched_prefill_layer_calls": 2816
+  },
+  "LB": {
+   "model": "Llama-3.1-8B-Instruct",
+   "arm": "BF16",
+   "lc_measure_arm": "bf16",
+   "kv_cache_dtype": "bfloat16",
+   "block_size": 32,
+   "prefix_caching": false,
+   "chunked_prefill": true,
+   "max_num_batched_tokens": 16384,
+   "max_num_seqs": 1,
+   "max_model_len": 32768,
+   "enforce_eager": true,
+   "dtype": "torch.bfloat16",
+   "logprobs_mode": "raw_logprobs",
+   "rabit_switches": [],
+   "windows_valid": 88
+  }
+ },
+ "cells": {
+  "qwen-32608": {
+   "model": "qwen",
+   "length": 32608,
+   "windows": 36,
+   "status": "COMPLETE",
+   "positions": {
+    "all": {
+     "first": 1,
+     "last": 32607,
+     "count": 32607,
+     "figures": {
+      "windows": 36,
+      "ppl_lc": 6.457957076689098,
+      "ppl_bf16": 6.391156534543183,
+      "rel_diff_pct": 1.0452027232453087,
+      "ci95_bootstrap_pct": [
+       0.918073176765577,
+       1.2224980745890068
+      ],
+      "ci95_t_pct": [
+       0.8817203393592044,
+       1.208950036097245
+      ],
+      "windows_lc_higher": 36
+     }
+    },
+    "chunk1": {
+     "first": 1,
+     "last": 16384,
+     "count": 16384,
+     "figures": {
+      "windows": 36,
+      "ppl_lc": 6.595687809611689,
+      "ppl_bf16": 6.595944420143724,
+      "rel_diff_pct": -0.0038904289619168253,
+      "ci95_bootstrap_pct": [
+       -0.012819152502407949,
+       0.0048480177634591115
+      ],
+      "ci95_t_pct": [
+       -0.01331289697286131,
+       0.005532926996276721
+      ],
+      "windows_lc_higher": 17
+     }
+    },
+    "chunk2": {
+     "first": 16385,
+     "last": 32607,
+     "count": 16223,
+     "second_chunk_prompt_tokens": 16224,
+     "figures": {
+      "windows": 36,
+      "ppl_lc": 6.3217783164547665,
+      "ppl_bf16": 6.190788752470154,
+      "rel_diff_pct": 2.1158784320066903,
+      "ci95_bootstrap_pct": [
+       1.856499159181202,
+       2.4783474476385736
+      ],
+      "ci95_t_pct": [
+       1.7825584232886271,
+       2.4502900052318033
+      ],
+      "windows_lc_higher": 36
+     }
+    }
+   }
+  },
+  "qwen-17408": {
+   "model": "qwen",
+   "length": 17408,
+   "windows": 52,
+   "status": "COMPLETE",
+   "positions": {
+    "all": {
+     "first": 1,
+     "last": 17407,
+     "count": 17407,
+     "figures": {
+      "windows": 52,
+      "ppl_lc": 6.527745253831217,
+      "ppl_bf16": 6.521380152219314,
+      "rel_diff_pct": 0.09760359714245936,
+      "ci95_bootstrap_pct": [
+       0.07395353097034985,
+       0.1277550724787524
+      ],
+      "ci95_t_pct": [
+       0.07002389825530031,
+       0.12519089710496534
+      ],
+      "windows_lc_higher": 47
+     }
+    },
+    "chunk1": {
+     "first": 1,
+     "last": 16384,
+     "count": 16384,
+     "figures": {
+      "windows": 52,
+      "ppl_lc": 6.5162837015080886,
+      "ppl_bf16": 6.5163309625978405,
+      "rel_diff_pct": -0.0007252714759764523,
+      "ci95_bootstrap_pct": [
+       -0.00903565416142671,
+       0.00774444592959167
+      ],
+      "ci95_t_pct": [
+       -0.009518818817189079,
+       0.008069049203607292
+      ],
+      "windows_lc_higher": 23
+     }
+    },
+    "chunk2": {
+     "first": 16385,
+     "last": 17407,
+     "count": 1023,
+     "second_chunk_prompt_tokens": 1024,
+     "figures": {
+      "windows": 52,
+      "ppl_lc": 6.714080627936215,
+      "ppl_bf16": 6.602781322808023,
+      "rel_diff_pct": 1.6856427569959198,
+      "ci95_bootstrap_pct": [
+       1.2835875505387895,
+       2.2103073908754878
+      ],
+      "ci95_t_pct": [
+       1.210760728539717,
+       2.1627529372743703
+      ],
+      "windows_lc_higher": 49
+     }
+    }
+   }
+  },
+  "llama-32608": {
+   "model": "llama",
+   "length": 32608,
+   "windows": 36,
+   "status": "COMPLETE",
+   "positions": {
+    "all": {
+     "first": 1,
+     "last": 32607,
+     "count": 32607,
+     "figures": {
+      "windows": 36,
+      "ppl_lc": 6.790323997490566,
+      "ppl_bf16": 6.713423890664139,
+      "rel_diff_pct": 1.145467768441777,
+      "ci95_bootstrap_pct": [
+       1.0541855722591364,
+       1.2794233638093733
+      ],
+      "ci95_t_pct": [
+       1.0240904166125775,
+       1.2669909514432698
+      ],
+      "windows_lc_higher": 36
+     }
+    },
+    "chunk1": {
+     "first": 1,
+     "last": 16384,
+     "count": 16384,
+     "figures": {
+      "windows": 36,
+      "ppl_lc": 6.675949657343068,
+      "ppl_bf16": 6.675523396057892,
+      "rel_diff_pct": 0.006385436165645686,
+      "ci95_bootstrap_pct": [
+       -0.0012800445774008296,
+       0.014308027857046213
+      ],
+      "ci95_t_pct": [
+       -0.0018115456498102311,
+       0.014583089898367874
+      ],
+      "windows_lc_higher": 24
+     }
+    },
+    "chunk2": {
+     "first": 16385,
+     "last": 32607,
+     "count": 16223,
+     "second_chunk_prompt_tokens": 16224,
+     "figures": {
+      "windows": 36,
+      "ppl_lc": 6.9078222826385005,
+      "ppl_bf16": 6.751918915858812,
+      "rel_diff_pct": 2.309023089917539,
+      "ci95_bootstrap_pct": [
+       2.122794784189974,
+       2.5803140731392116
+      ],
+      "ci95_t_pct": [
+       2.062544893175433,
+       2.556096524624074
+      ],
+      "windows_lc_higher": 36
+     }
+    }
+   }
+  },
+  "llama-17408": {
+   "model": "llama",
+   "length": 17408,
+   "windows": 52,
+   "status": "COMPLETE",
+   "positions": {
+    "all": {
+     "first": 1,
+     "last": 17407,
+     "count": 17407,
+     "figures": {
+      "windows": 52,
+      "ppl_lc": 6.418849296867973,
+      "ppl_bf16": 6.411194631968416,
+      "rel_diff_pct": 0.11939529742845956,
+      "ci95_bootstrap_pct": [
+       0.10154526327141866,
+       0.13849884592711525
+      ],
+      "ci95_t_pct": [
+       0.10045532694842318,
+       0.13833885153338166
+      ],
+      "windows_lc_higher": 52
+     }
+    },
+    "chunk1": {
+     "first": 1,
+     "last": 16384,
+     "count": 16384,
+     "figures": {
+      "windows": 52,
+      "ppl_lc": 6.425549757618485,
+      "ppl_bf16": 6.425252185130876,
+      "rel_diff_pct": 0.004631296625157155,
+      "ci95_bootstrap_pct": [
+       -0.001931463433968439,
+       0.011552410706339167
+      ],
+      "ci95_t_pct": [
+       -0.002347941409452936,
+       0.011611021768853647
+      ],
+      "windows_lc_higher": 28
+     }
+    },
+    "chunk2": {
+     "first": 16385,
+     "last": 17407,
+     "count": 1023,
+     "second_chunk_prompt_tokens": 1024,
+     "figures": {
+      "windows": 52,
+      "ppl_lc": 6.312484230964792,
+      "ppl_bf16": 6.190199126893602,
+      "rel_diff_pct": 1.9754631727421534,
+      "ci95_bootstrap_pct": [
+       1.677739454549032,
+       2.3009174638075613
+      ],
+      "ci95_t_pct": [
+       1.6578862431858798,
+       2.2940322054191498
+      ],
+      "windows_lc_higher": 51
+     }
+    }
+   }
+  }
+ },
+ "stageb_consistency": {
+  "scope": "chunk-2 positions only (the positions whose log-probs both runs saved)",
+  "lc_windows_bitwise_equal": {
+   "qwen": 88,
+   "llama": 88
+  },
+  "windows": {
+   "qwen": 88,
+   "llama": 88
+  }
+ }
+}

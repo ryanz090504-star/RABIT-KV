@@ -12,7 +12,7 @@ configuration ("LC"):
 - batched prefill BP2 with the bf16x3 dot;
 - decode optimisations D1 / D2 / M1 / T1.
 
-FUV measured capacity and performance with T1 on for both models. The recommended Qwen profile leaves T1 off (T1 has no GPU numerical check on Qwen); FUV did not measure its performance. A separate Qwen quality study of that profile appears below.
+FUV measured capacity and performance with T1 on for both models. The recommended Qwen profile leaves T1 off; FUV did not measure its performance. T1 on Qwen has since passed a GPU bitwise check in the final LC C64 case; the C16 case was not decided ([below](#qwen-t1-bitwise-check-on-the-final-lc-december-2026)). A separate Qwen quality study of that profile appears below.
 
 Its switches, reproduction and consistency check are in the [release notes](RELEASE_NOTES_v0.2.0-rc.1.md).
 One H100 80GB HBM3, eager execution, both arms in the same instance, engine CPU clock 2,100 MHz at every point below.
@@ -55,14 +55,19 @@ At C64, BF16 Llama held about 46 requests in flight (its pool limit), against 62
   - BP2 against the original path: Qwen, 17,408 tokens.
 - **Bitwise:**
   - D1 / D2 / M1 on GPU for Qwen; T1 on GPU for Llama;
+  - T1 on GPU for Qwen, final LC, C64 case only (C16 not decided; [below](#qwen-t1-bitwise-check-on-the-final-lc-december-2026));
   - the validation's 8 anchors reproduced earlier results.
 - **Perplexity against BF16, where measured** (WikiText-2):
+  - Final LC, both models, 17,408 / 32,608 tokens, all positions: Qwen +0.10 % / +1.05 %, Llama +0.12 % / +1.15 %;
+    chunk-2 positions: Qwen +1.69 % / +2.12 %, Llama +1.98 % / +2.31 %
+    ([below](#final-lc-prefill-perplexity-against-bf16-december-2026));
   - Qwen, padding fix + K-min + BP2 (IEEE dot), 17,408-token two-chunk windows: +1.98 %. This is an earlier IEEE-dot
     configuration, not the final LC (bf16x3);
   - padding fix + K-min on the original prefill path, 1,152-token windows, one- / two-chunk: Qwen +1.87 % / +2.23 %, Llama
     +1.79 % / +1.97 %.
-  - LC with the bf16x3 dot, and Llama at 17,408 / 32,608 tokens, were not measured against BF16.
-- **Not established:** equivalence to BF16, downstream quality beyond the single Qwen HotpotQA re-test below, T1 on GPU for Qwen, and context above 32,608 tokens.
+  - Until the December 2026 run below, LC with the bf16x3 dot, and Llama at 17,408 / 32,608 tokens, had not been measured
+    against BF16 (the state at the [release candidate](RELEASE_NOTES_v0.2.0-rc.1.md#quality-scope)).
+- **Not established:** equivalence to BF16, downstream quality beyond the single Qwen HotpotQA re-test below, T1 on GPU for Qwen outside the final LC C64 case, and context above 32,608 tokens.
 - **FUV measured no downstream quality.** The one downstream test of LC is the HotpotQA re-test below.
 
 ### Qwen HotpotQA re-test of the recommended LC (December 2026)
@@ -135,6 +140,69 @@ unverified, because the sampled decode counters missed M1 or T1 lines in some re
 the results folder, and no performance conclusion is drawn from them.
 
 [Run details, single-request raw readings and redacted decision record](../results/experiments/qwen_t1_perf_2026_12/README.md)
+
+### Qwen T1 bitwise check on the final LC (December 2026)
+
+This separate run compared T1 on with T1 off on the final LC (padding fix, K-min, BP2 bf16x3 `64,32,8,3`, D1 / D2 / M1),
+with T1 as the only difference. It used one H100 80GB HBM3, 8,192-token prompts from the pinned Exp6 set, and 32 greedy output
+tokens with top-20 logprobs. Calls were compared only when they had the same schedule. Equal means bitwise equal output
+tokens, top-20 logprobs, and per-layer state and closed-page digests at 8,193 / 8,196 / 8,208 / 8,223 total tokens.
+
+| Case | Calls (OF × T1) | Verdict | Evidence |
+|---|---|---|---|
+| C64: 64 requests per call | 4 × 4 | **T1_CORRECT** | 16 of 16 same-schedule pairs equal (every call counts under the frozen rules; 9 of 9 with call 0 excluded, descriptive); OF–OF 6 / 6 and T1–T1 6 / 6 equal; every T1 call decoded up to **61 rows through T1 in one engine step** (15 steps ≥ 48), all 1,984 decode rows through T1 |
+| C16: 8 requests per call, `max_num_seqs=16` | 3 × 3 | **NOT_DECIDABLE** | Registered path rule (exactly n × 31 decode rows) not met; no comparable valid pair |
+
+- **C16, post-hoc (descriptive; does not change the verdict).** The extra decode row in the invalid C16 calls was a
+  1-token prefill tail. Both arms counted it. The registered rule had not allowed for it. On the same schedule, the one
+  OF call with this tail was bitwise equal to all three T1 calls.
+- **No change to recommendations or performance results.** The recommended Qwen configuration still leaves T1 off. This
+  run measured no performance.
+
+[Comparison scope, coverage rule, C16 post-hoc analysis and redacted decision record](../results/experiments/qwen_t1_bitwise_2026_12/README.md)
+
+### Final LC prefill perplexity against BF16 (December 2026)
+
+This separate run scored prompt perplexity with the final LC and with a BF16 KV cache on one H100 80GB HBM3: Qwen with
+`lc-no-t1` (recommended), Llama with `lc` (T1 on), each against `bf16`. Engine settings are those of `lc_measure.py` at
+`c9b6260`, with `max_num_seqs=1`. Within a model the two arms used the same weights, prompt token IDs, chunking (16,384-token
+budget) and scored positions. Data: WikiText-2 train, 36 windows of 32,608 tokens and 52 of 17,408 per model, the windows of
+the bf16x3 against IEEE study. All four cells are complete. No margin was set; the figures are descriptive.
+
+**Scored positions.** Position *p* is the NLL of prompt token *p* given tokens 0 … *p*−1. The second chunk starts at token
+16,384, so its first scored position is 16,385.
+
+| Window | All | Chunk 1 | Chunk 2 | Second-chunk prompt tokens |
+|---|---|---|---|---:|
+| 32,608 | 1 … 32,607 (32,607) | 1 … 16,384 (16,384) | 16,385 … 32,607 (16,223) | 16,224 |
+| 17,408 | 1 … 17,407 (17,407) | 1 … 16,384 (16,384) | 16,385 … 17,407 (1,023) | 1,024 |
+
+**Results.** Relative difference = PPL(LC) / PPL(BF16) − 1; 95 % paired bootstrap interval over windows.
+
+| Model | Window (n) | Positions | PPL LC | PPL BF16 | Relative difference | 95 % CI |
+|---|---|---|---:|---:|---:|---|
+| Qwen | 32,608 (36) | all | 6.458 | 6.391 | **+1.05 %** | +0.92 to +1.22 |
+| | | chunk 1 | 6.596 | 6.596 | −0.00 % | −0.01 to +0.00 |
+| | | chunk 2 | 6.322 | 6.191 | **+2.12 %** | +1.86 to +2.48 |
+| Qwen | 17,408 (52) | all | 6.528 | 6.521 | **+0.10 %** | +0.07 to +0.13 |
+| | | chunk 1 | 6.516 | 6.516 | −0.00 % | −0.01 to +0.01 |
+| | | chunk 2 | 6.714 | 6.603 | **+1.69 %** | +1.28 to +2.21 |
+| Llama | 32,608 (36) | all | 6.790 | 6.713 | **+1.15 %** | +1.05 to +1.28 |
+| | | chunk 1 | 6.676 | 6.676 | +0.01 % | −0.00 to +0.01 |
+| | | chunk 2 | 6.908 | 6.752 | **+2.31 %** | +2.12 to +2.58 |
+| Llama | 17,408 (52) | all | 6.419 | 6.411 | **+0.12 %** | +0.10 to +0.14 |
+| | | chunk 1 | 6.426 | 6.425 | +0.00 % | −0.00 to +0.01 |
+| | | chunk 2 | 6.312 | 6.190 | **+1.98 %** | +1.68 to +2.30 |
+
+- **Where the difference is.** Chunk 1 is within ±0.01 % of BF16. Chunk 2, whose attention reads the packed cache, is
+  +1.7 % to +2.3 %. The all-position figure follows the chunk-2 share (16,223 of 32,607 positions vs 1,023 of 17,407).
+- **Earlier Qwen figure, for reference only.** The IEEE-dot configuration's +1.98 % (128 other windows of 17,408 tokens,
+  90 % CI) is a different configuration and window set; it is listed beside the +1.69 % above, not as a reproduction.
+- **Consistency check.** On the chunk-2 positions, whose log-probs both runs saved, the LC log-probs were bitwise equal to
+  the bf16x3 run of the bf16x3 against IEEE study for 88 of 88 windows per model.
+- **Not shown:** equivalence to BF16, downstream quality, other data, contexts above 32,608 tokens, concurrent requests.
+
+[Run settings, per-window values and recomputation](../results/experiments/lc_bf16_ppl_2026_12/README.md)
 
 ## Original configuration and historical studies
 
