@@ -111,7 +111,7 @@
     "tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "51b7eabb104f46c1c50b486520555715457ae833d5aee9ff6ae853d1130506ff",
     "transformers-4.48.2-py3-none-any.whl": "493bc5b0268b116eff305edf6656367fc89cf570e7a9d5891369e04751db698a"
   },
-  "image_id": "im-wmzxMt1NV5d3jsopdKlrFj",
+  "image_id": "(redacted)",
   "cache_volume": "modelscope-llama31-cache",
   "cache_model_path": "models/LLM-Research--Meta-Llama-3.1-8B-Instruct/snapshots/359efdbb8af05b788a4ad4185215c6b8caa9052c",
   "cache_read_only": true,

@@ -26,7 +26,7 @@
   "timeout_s": 900,
   "gpu": "H100!:1",
   "retries": 0,
-  "image": "im-HuxOhBSvQGDiM2LySuwUTJ",
+  "image": "(redacted)",
   "arms": [
     "bf16",
     "passthrough",

@@ -5,7 +5,7 @@ This is a post-hoc diagnostic run with the **fixed FLASH_ATTENTION backend**. It
 ## Execution and provenance
 
 - **Pod:** one H100 SXM Pod at $3.99/h (Pod ID, name and data centre redacted). One create request, no retry.
-- **Image:** a private registry image, `@sha256:ec63d6daf8a0832b954270183e3d29427855ba743dda98648f8299cfbaccd0e0`.
+- **Image:** a private registry image (name and digest redacted).
 - **Hardware and software (preflight record):** NVIDIA H100 80GB HBM3 with driver 595.91.07; torch 2.11.0+cu130 on CUDA 13.0, Python 3.11.12.
 - **Preflight checks:** 1,024 GPU oracle-state checks passed. Explicit fp32 attention RMSE was 1.16e-4.
 - **Volume:** an existing network volume (ID redacted), mounted over `nfs4`; the volume ID was confirmed inside the Pod.

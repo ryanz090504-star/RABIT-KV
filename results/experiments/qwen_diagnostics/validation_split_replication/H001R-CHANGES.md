@@ -31,7 +31,7 @@
 | Image context (30 files) | 23 identical | 7 changed: `stage/registration.json`, `stage/gpu_diag.py` `ddbf6109…`, `gpu_preflight.py` `6a9ef612…`, `runtime.py` `a4e0f07e…`, `prereg_analysis.py` `bbf30e3b…`, `audit.py` `18609e74…`, `stage-sha256.json` `111ee156…` |
 | Validation text / Qwen pool / Llama pool | `f0737ed3…` / `32cc9e1c…` / `7b1140d7…` | identical |
 | `preregistration-manifest.json` | `7c942d4a…` | `52a97953…` |
-| Local image | `runpod-qwen-h001:local`, `sha256:371818f1…` | `runpod-qwen-h001r:local`, `sha256:e0eedf6e0f1d6215b13adb20eed0f1c0a0b59a63960d7e4a1f887f626b1448da` |
+| Local image | `runpod-qwen-h001:local` (ID redacted) | `runpod-qwen-h001r:local` (ID redacted) |
 
 ## Gates
 

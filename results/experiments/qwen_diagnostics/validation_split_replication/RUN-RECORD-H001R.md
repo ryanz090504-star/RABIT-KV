@@ -6,9 +6,9 @@
 
 | Step | Result |
 |---|---|
-| Pre-launch, local | Freeze gate passed. Offline gates 33/33. Registration `d2708660…` and image `sha256:e0eedf6e…` unchanged |
+| Pre-launch, local | Freeze gate passed. Offline gates 33/33. Registration `d2708660…` and image ID (redacted) unchanged |
 | Provider check, 03:35Z | Balance sufficient. Volume present (150 GB; ID and data centre redacted). Only the 2 known Pods, both EXITED. H100 SXM available (stock Low) at $3.99/h |
-| Image | Pushed to a private registry (anonymous access refused; name redacted). Digest `sha256:e0eedf6e0f1d6215b13adb20eed0f1c0a0b59a63960d7e4a1f887f626b1448da`. Independently verified three ways: recomputed index hash, by-digest fetch and tag resolution, all equal to the local image ID |
+| Image | Pushed to a private registry (anonymous access refused; name redacted). Digest redacted. Independently verified three ways: recomputed index hash, by-digest fetch and tag resolution, all equal to the local image ID |
 | Quote gates, 03:36:37Z | 15/15 passed, including `private_freeze_record_verified`. Worst case $6.98 |
 | Pod | Exactly one create request at 03:36:47Z, with no retry. Pod (ID, name and data centre redacted): H100 80GB HBM3, cap 6,000 s |
 | In the Pod | Offline gates passed at 55 s. Model snapshots hash-verified at 183 s. GPU preflight passed at 232 s. Science finished at 2,566 s. Audit passed at 2,567 s |

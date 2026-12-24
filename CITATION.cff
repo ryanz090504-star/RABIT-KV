@@ -7,9 +7,9 @@ type: software
 license: Apache-2.0
 title: "RABIT-KV"
 version: "0.2.0"
-# Concept DOI (all versions). v0.1.0: 10.5281/zenodo.23352595. The v0.2.0 version DOI is assigned on archiving.
-doi: "10.5281/zenodo.23352594"
-# Planned release date; set to the actual GitHub release date before tagging.
+# No doi field: the v0.2.0 version DOI is assigned when Zenodo archives the release.
+# Concept DOI for all versions: 10.5281/zenodo.23352594. v0.1.0: 10.5281/zenodo.23352595.
+# Planned date: check against the actual GitHub release date before tagging.
 date-released: "2026-12-24"
 authors:
   - family-names: "Zhang"

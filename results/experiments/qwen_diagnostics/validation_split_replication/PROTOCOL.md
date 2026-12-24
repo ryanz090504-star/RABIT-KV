@@ -68,7 +68,7 @@ Do two post-hoc findings replicate on the WikiText-2 validation split, whose win
 | Gate set | Result |
 |---|---|
 | `tools/offline_gates.py` → `offline-gates.json` (local CPU) | **33 of 33 pass** (the 29 H001 gates, renamed where they said "held-out", plus 4 new relabel gates) |
-| Image `runpod-qwen-h001r:local` (`sha256:e0eedf6e…`), built from the same hash-locked wheels → `container-offline-gates.log` | **pass**: Python 3.11.12, torch 2.11.0+cu130, transformers 4.48.2. Stage hashes match. 2,000 aging states and 1,270 HF updates agree with the independent oracle, including the frozen arm |
+| Image `runpod-qwen-h001r:local` (ID redacted), built from the same hash-locked wheels → `container-offline-gates.log` | **pass**: Python 3.11.12, torch 2.11.0+cu130, transformers 4.48.2. Stage hashes match. 2,000 aging states and 1,270 HF updates agree with the independent oracle, including the frozen arm |
 
 The 4 new gates check that:
 - the registration's science (data, windows, arms, controls, anchors, models, analysis settings and thresholds) equals the superseded H001 registration;

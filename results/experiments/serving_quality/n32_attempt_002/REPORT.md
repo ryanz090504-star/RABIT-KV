@@ -1,6 +1,6 @@
 # N32 attempt-002: completed and independently audited
 
-Final status: complete, valid, frozen analysis finished. No new attempt was launched during recovery. App `ap-NYwbdORspbtIXZlHsNLdqJ`, call `fc-01M5FAN0WNZ4C4EBHPF735D1V2`, volume `vo-iMNdVWWdzMq8Pl7PctpL62`. One successful call, one container, zero failures/timeouts. Modal stopped at 2026-10-21 10:38:41 America/New_York. Explicit stop confirmed already stopped; final usage shows zero runners, active inputs, and backlog. Persistent evidence retained.
+Final status: complete, valid, frozen analysis finished. No new attempt was launched during recovery. App, call and volume IDs redacted. One successful call, one container, zero failures/timeouts. Modal stopped at 2026-10-21 10:38:41 America/New_York. Explicit stop confirmed already stopped; final usage shows zero runners, active inputs, and backlog. Persistent evidence retained.
 
 ## Scope and exposure
 
