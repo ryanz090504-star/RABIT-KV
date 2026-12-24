@@ -1,0 +1,1624 @@
+{
+ "job": "QSP-QT1",
+ "model": "Qwen2.5-7B-Instruct",
+ "gpu": "one H100 80GB HBM3",
+ "arms": {
+  "OF": "final LC, T1 off (lc_measure.py c9b6260 lc-no-t1 switches)",
+  "T1": "the same plus VLLM_RABIT2_DECODE_T1=1"
+ },
+ "workload": {
+  "prompt_tokens": 8192,
+  "output_tokens": 32,
+  "greedy": true,
+  "top_logprobs": 20,
+  "digest_total_tokens": [
+   8193,
+   8196,
+   8208,
+   8223
+  ],
+  "C16": "8 prompts per call, max_num_seqs 16, 3 calls per arm",
+  "C64": "64 prompts per call, max_num_seqs 64, 4 calls per arm",
+  "coverage_min_rows_one_step": 48,
+  "measured_set_sha256": "e0738fb8369bcc61e26284d69032cabb9e954873aa36068e89e4377c273ff160"
+ },
+ "served_tree_manifest_sha256_prefix": "f28d85e7",
+ "decision_rules": "analysis/qt1_check.py docstring (registered before the run)",
+ "status": "completed",
+ "legs": {
+  "VO16": "done",
+  "VT16": "done",
+  "CO64": "done",
+  "CT64": "done"
+ },
+ "cases": {
+  "C16": {
+   "verdict": "NOT_DECIDABLE",
+   "reasons": [
+    "VO16 invalid",
+    "VT16 invalid",
+    "no comparable OF-T1 pair"
+   ],
+   "control_ok": true,
+   "deciding_pairs": 0,
+   "comparable_t1_t1": 0,
+   "coverage_gate_rows_one_step": null,
+   "first_observed_divergence": {
+    "pair": "VO16.1 vs VT16.0",
+    "deciding": false,
+    "comparable": false,
+    "decides_verdict": false,
+    "request": 2,
+    "step": 0,
+    "source": "logprob",
+    "detail": "top-20 ids / logprob bits / ranks differ at this position"
+   },
+   "legs": {
+    "VO16": {
+     "valid": false,
+     "why_not_valid": [
+      "call 0 invalid"
+     ],
+     "calls": [
+      {
+       "rep": 0,
+       "valid": false,
+       "why_not_valid": [
+        "d1_generic delta 6972 != 6944",
+        "d2_fast delta 6972 != 6944"
+       ],
+       "counter_delta": {
+        "d1_generic": 6972,
+        "d2_fast": 6972,
+        "m1_bp2": 56,
+        "m1_bulk": 224
+       },
+       "plan_hist": {},
+       "coverage": {
+        "max_rows_one_step": 0,
+        "steps_ge_48": 0,
+        "plan_steps": 0,
+        "in_flight_max_descriptive": 8,
+        "ok": false
+       },
+       "bp2_lines": 56,
+       "checkpoints": null
+      },
+      {
+       "rep": 1,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "d1_generic": 6944,
+        "d2_fast": 6944,
+        "m1_bp2": 84,
+        "m1_bulk": 224
+       },
+       "plan_hist": {},
+       "coverage": {
+        "max_rows_one_step": 0,
+        "steps_ge_48": 0,
+        "plan_steps": 0,
+        "in_flight_max_descriptive": 8,
+        "ok": false
+       },
+       "bp2_lines": 84,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (224/224 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      },
+      {
+       "rep": 2,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "d1_generic": 6944,
+        "d2_fast": 6944,
+        "m1_bp2": 84,
+        "m1_bulk": 224
+       },
+       "plan_hist": {},
+       "coverage": {
+        "max_rows_one_step": 0,
+        "steps_ge_48": 0,
+        "plan_steps": 0,
+        "in_flight_max_descriptive": 8,
+        "ok": false
+       },
+       "bp2_lines": 84,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (224/224 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      }
+     ]
+    },
+    "VT16": {
+     "valid": false,
+     "why_not_valid": [
+      "call 0 invalid",
+      "call 1 invalid",
+      "call 2 invalid"
+     ],
+     "calls": [
+      {
+       "rep": 0,
+       "valid": false,
+       "why_not_valid": [
+        "T1 rows 249 != n x 31 = 248"
+       ],
+       "counter_delta": {
+        "m1_bp2": 56,
+        "m1_bulk": 224,
+        "t1_adopt": 224,
+        "t1_flush": 140,
+        "t1_layer": 980,
+        "t1_plan": 35
+       },
+       "plan_hist": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "6": 2,
+        "7": 1,
+        "8": 27
+       },
+       "coverage": {
+        "max_rows_one_step": 8,
+        "steps_ge_48": 0,
+        "plan_steps": 35,
+        "in_flight_max_descriptive": 8,
+        "ok": false
+       },
+       "bp2_lines": 56,
+       "checkpoints": null
+      },
+      {
+       "rep": 1,
+       "valid": false,
+       "why_not_valid": [
+        "T1 rows 249 != n x 31 = 248"
+       ],
+       "counter_delta": {
+        "m1_bp2": 56,
+        "m1_bulk": 224,
+        "t1_adopt": 224,
+        "t1_flush": 140,
+        "t1_layer": 980,
+        "t1_plan": 35
+       },
+       "plan_hist": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "6": 2,
+        "7": 1,
+        "8": 27
+       },
+       "coverage": {
+        "max_rows_one_step": 8,
+        "steps_ge_48": 0,
+        "plan_steps": 35,
+        "in_flight_max_descriptive": 8,
+        "ok": false
+       },
+       "bp2_lines": 56,
+       "checkpoints": null
+      },
+      {
+       "rep": 2,
+       "valid": false,
+       "why_not_valid": [
+        "T1 rows 249 != n x 31 = 248"
+       ],
+       "counter_delta": {
+        "m1_bp2": 56,
+        "m1_bulk": 224,
+        "t1_adopt": 224,
+        "t1_flush": 140,
+        "t1_layer": 980,
+        "t1_plan": 35
+       },
+       "plan_hist": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "6": 2,
+        "7": 1,
+        "8": 27
+       },
+       "coverage": {
+        "max_rows_one_step": 8,
+        "steps_ge_48": 0,
+        "plan_steps": 35,
+        "in_flight_max_descriptive": 8,
+        "ok": false
+       },
+       "bp2_lines": 56,
+       "checkpoints": null
+      }
+     ]
+    }
+   },
+   "control_pairs": [
+    {
+     "a": "VO16.0",
+     "b": "VO16.1",
+     "comparable": false,
+     "tokens": false,
+     "logprobs": false,
+     "digests": false,
+     "equal": false,
+     "first_divergence": {
+      "request": 2,
+      "step": 0,
+      "source": "logprob",
+      "detail": "top-20 ids / logprob bits / ranks differ at this position"
+     },
+     "divergent_requests": 8
+    },
+    {
+     "a": "VO16.0",
+     "b": "VO16.2",
+     "comparable": false,
+     "tokens": false,
+     "logprobs": false,
+     "digests": false,
+     "equal": false,
+     "first_divergence": {
+      "request": 2,
+      "step": 0,
+      "source": "logprob",
+      "detail": "top-20 ids / logprob bits / ranks differ at this position"
+     },
+     "divergent_requests": 8
+    },
+    {
+     "a": "VO16.1",
+     "b": "VO16.2",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    }
+   ],
+   "of_t1_pairs": [
+    {
+     "a": "VO16.0",
+     "b": "VT16.0",
+     "comparable": false,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": false,
+     "t1_call_coverage_ok": false
+    },
+    {
+     "a": "VO16.0",
+     "b": "VT16.1",
+     "comparable": false,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": false,
+     "t1_call_coverage_ok": false
+    },
+    {
+     "a": "VO16.0",
+     "b": "VT16.2",
+     "comparable": false,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": false,
+     "t1_call_coverage_ok": false
+    },
+    {
+     "a": "VO16.1",
+     "b": "VT16.0",
+     "comparable": false,
+     "tokens": false,
+     "logprobs": false,
+     "digests": false,
+     "equal": false,
+     "first_divergence": {
+      "request": 2,
+      "step": 0,
+      "source": "logprob",
+      "detail": "top-20 ids / logprob bits / ranks differ at this position"
+     },
+     "divergent_requests": 8,
+     "deciding": false,
+     "t1_call_coverage_ok": false
+    },
+    {
+     "a": "VO16.1",
+     "b": "VT16.1",
+     "comparable": false,
+     "tokens": false,
+     "logprobs": false,
+     "digests": false,
+     "equal": false,
+     "first_divergence": {
+      "request": 2,
+      "step": 0,
+      "source": "logprob",
+      "detail": "top-20 ids / logprob bits / ranks differ at this position"
+     },
+     "divergent_requests": 8,
+     "deciding": false,
+     "t1_call_coverage_ok": false
+    },
+    {
+     "a": "VO16.1",
+     "b": "VT16.2",
+     "comparable": false,
+     "tokens": false,
+     "logprobs": false,
+     "digests": false,
+     "equal": false,
+     "first_divergence": {
+      "request": 2,
+      "step": 0,
+      "source": "logprob",
+      "detail": "top-20 ids / logprob bits / ranks differ at this position"
+     },
+     "divergent_requests": 8,
+     "deciding": false,
+     "t1_call_coverage_ok": false
+    },
+    {
+     "a": "VO16.2",
+     "b": "VT16.0",
+     "comparable": false,
+     "tokens": false,
+     "logprobs": false,
+     "digests": false,
+     "equal": false,
+     "first_divergence": {
+      "request": 2,
+      "step": 0,
+      "source": "logprob",
+      "detail": "top-20 ids / logprob bits / ranks differ at this position"
+     },
+     "divergent_requests": 8,
+     "deciding": false,
+     "t1_call_coverage_ok": false
+    },
+    {
+     "a": "VO16.2",
+     "b": "VT16.1",
+     "comparable": false,
+     "tokens": false,
+     "logprobs": false,
+     "digests": false,
+     "equal": false,
+     "first_divergence": {
+      "request": 2,
+      "step": 0,
+      "source": "logprob",
+      "detail": "top-20 ids / logprob bits / ranks differ at this position"
+     },
+     "divergent_requests": 8,
+     "deciding": false,
+     "t1_call_coverage_ok": false
+    },
+    {
+     "a": "VO16.2",
+     "b": "VT16.2",
+     "comparable": false,
+     "tokens": false,
+     "logprobs": false,
+     "digests": false,
+     "equal": false,
+     "first_divergence": {
+      "request": 2,
+      "step": 0,
+      "source": "logprob",
+      "detail": "top-20 ids / logprob bits / ranks differ at this position"
+     },
+     "divergent_requests": 8,
+     "deciding": false,
+     "t1_call_coverage_ok": false
+    }
+   ],
+   "t1_t1_pairs": [
+    {
+     "a": "VT16.0",
+     "b": "VT16.1",
+     "comparable": false,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "VT16.0",
+     "b": "VT16.2",
+     "comparable": false,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "VT16.1",
+     "b": "VT16.2",
+     "comparable": false,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    }
+   ],
+   "signature_sha256": {
+    "VO16.0": null,
+    "VO16.1": "32f873733ca4ccbbaaaa8a75d6bfe03d3ae3305719d7fb5933b19a2211045d14",
+    "VO16.2": "32f873733ca4ccbbaaaa8a75d6bfe03d3ae3305719d7fb5933b19a2211045d14",
+    "VT16.0": null,
+    "VT16.1": null,
+    "VT16.2": null
+   }
+  },
+  "C64": {
+   "verdict": "T1_CORRECT",
+   "reasons": [],
+   "control_ok": true,
+   "deciding_pairs": 16,
+   "comparable_t1_t1": 6,
+   "coverage_gate_rows_one_step": 48,
+   "first_observed_divergence": null,
+   "legs": {
+    "CO64": {
+     "valid": true,
+     "why_not_valid": [],
+     "calls": [
+      {
+       "rep": 0,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "d1_generic": 55552,
+        "d2_fast": 55552,
+        "m1_bp2": 868,
+        "m1_bulk": 1792
+       },
+       "plan_hist": {},
+       "coverage": {
+        "max_rows_one_step": 0,
+        "steps_ge_48": 0,
+        "plan_steps": 0,
+        "in_flight_max_descriptive": 64,
+        "ok": false
+       },
+       "bp2_lines": 868,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (1792/1792 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      },
+      {
+       "rep": 1,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "d1_generic": 55552,
+        "d2_fast": 55552,
+        "m1_bp2": 868,
+        "m1_bulk": 1792
+       },
+       "plan_hist": {},
+       "coverage": {
+        "max_rows_one_step": 0,
+        "steps_ge_48": 0,
+        "plan_steps": 0,
+        "in_flight_max_descriptive": 64,
+        "ok": false
+       },
+       "bp2_lines": 868,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (1792/1792 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      },
+      {
+       "rep": 2,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "d1_generic": 55552,
+        "d2_fast": 55552,
+        "m1_bp2": 868,
+        "m1_bulk": 1792
+       },
+       "plan_hist": {},
+       "coverage": {
+        "max_rows_one_step": 0,
+        "steps_ge_48": 0,
+        "plan_steps": 0,
+        "in_flight_max_descriptive": 64,
+        "ok": false
+       },
+       "bp2_lines": 868,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (1792/1792 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      },
+      {
+       "rep": 3,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "d1_generic": 55552,
+        "d2_fast": 55552,
+        "m1_bp2": 868,
+        "m1_bulk": 1792
+       },
+       "plan_hist": {},
+       "coverage": {
+        "max_rows_one_step": 0,
+        "steps_ge_48": 0,
+        "plan_steps": 0,
+        "in_flight_max_descriptive": 64,
+        "ok": false
+       },
+       "bp2_lines": 868,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (1792/1792 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      }
+     ]
+    },
+    "CT64": {
+     "valid": true,
+     "why_not_valid": [],
+     "calls": [
+      {
+       "rep": 0,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "m1_bp2": 868,
+        "m1_bulk": 1792,
+        "t1_adopt": 1792,
+        "t1_flush": 924,
+        "t1_layer": 1764,
+        "t1_plan": 63,
+        "t1_pool_grow": 56
+       },
+       "plan_hist": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "5": 2,
+        "7": 2,
+        "9": 2,
+        "11": 2,
+        "13": 2,
+        "15": 2,
+        "17": 2,
+        "19": 2,
+        "21": 2,
+        "23": 2,
+        "25": 2,
+        "27": 2,
+        "29": 2,
+        "31": 2,
+        "33": 2,
+        "35": 2,
+        "37": 2,
+        "39": 2,
+        "41": 2,
+        "43": 2,
+        "45": 2,
+        "47": 2,
+        "49": 2,
+        "51": 2,
+        "53": 2,
+        "55": 2,
+        "57": 2,
+        "59": 2,
+        "61": 3
+       },
+       "coverage": {
+        "max_rows_one_step": 61,
+        "steps_ge_48": 15,
+        "plan_steps": 63,
+        "in_flight_max_descriptive": 64,
+        "ok": true
+       },
+       "bp2_lines": 868,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (1792/1792 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      },
+      {
+       "rep": 1,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "m1_bp2": 868,
+        "m1_bulk": 1792,
+        "t1_adopt": 1792,
+        "t1_flush": 924,
+        "t1_layer": 1764,
+        "t1_plan": 63
+       },
+       "plan_hist": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "5": 2,
+        "7": 2,
+        "9": 2,
+        "11": 2,
+        "13": 2,
+        "15": 2,
+        "17": 2,
+        "19": 2,
+        "21": 2,
+        "23": 2,
+        "25": 2,
+        "27": 2,
+        "29": 2,
+        "31": 2,
+        "33": 2,
+        "35": 2,
+        "37": 2,
+        "39": 2,
+        "41": 2,
+        "43": 2,
+        "45": 2,
+        "47": 2,
+        "49": 2,
+        "51": 2,
+        "53": 2,
+        "55": 2,
+        "57": 2,
+        "59": 2,
+        "61": 3
+       },
+       "coverage": {
+        "max_rows_one_step": 61,
+        "steps_ge_48": 15,
+        "plan_steps": 63,
+        "in_flight_max_descriptive": 64,
+        "ok": true
+       },
+       "bp2_lines": 868,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (1792/1792 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      },
+      {
+       "rep": 2,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "m1_bp2": 868,
+        "m1_bulk": 1792,
+        "t1_adopt": 1792,
+        "t1_flush": 924,
+        "t1_layer": 1764,
+        "t1_plan": 63
+       },
+       "plan_hist": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "5": 2,
+        "7": 2,
+        "9": 2,
+        "11": 2,
+        "13": 2,
+        "15": 2,
+        "17": 2,
+        "19": 2,
+        "21": 2,
+        "23": 2,
+        "25": 2,
+        "27": 2,
+        "29": 2,
+        "31": 2,
+        "33": 2,
+        "35": 2,
+        "37": 2,
+        "39": 2,
+        "41": 2,
+        "43": 2,
+        "45": 2,
+        "47": 2,
+        "49": 2,
+        "51": 2,
+        "53": 2,
+        "55": 2,
+        "57": 2,
+        "59": 2,
+        "61": 3
+       },
+       "coverage": {
+        "max_rows_one_step": 61,
+        "steps_ge_48": 15,
+        "plan_steps": 63,
+        "in_flight_max_descriptive": 64,
+        "ok": true
+       },
+       "bp2_lines": 868,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (1792/1792 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      },
+      {
+       "rep": 3,
+       "valid": true,
+       "why_not_valid": [],
+       "counter_delta": {
+        "m1_bp2": 868,
+        "m1_bulk": 1792,
+        "t1_adopt": 1792,
+        "t1_flush": 924,
+        "t1_layer": 1764,
+        "t1_plan": 63
+       },
+       "plan_hist": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "5": 2,
+        "7": 2,
+        "9": 2,
+        "11": 2,
+        "13": 2,
+        "15": 2,
+        "17": 2,
+        "19": 2,
+        "21": 2,
+        "23": 2,
+        "25": 2,
+        "27": 2,
+        "29": 2,
+        "31": 2,
+        "33": 2,
+        "35": 2,
+        "37": 2,
+        "39": 2,
+        "41": 2,
+        "43": 2,
+        "45": 2,
+        "47": 2,
+        "49": 2,
+        "51": 2,
+        "53": 2,
+        "55": 2,
+        "57": 2,
+        "59": 2,
+        "61": 3
+       },
+       "coverage": {
+        "max_rows_one_step": 61,
+        "steps_ge_48": 15,
+        "plan_steps": 63,
+        "in_flight_max_descriptive": 64,
+        "ok": true
+       },
+       "bp2_lines": 868,
+       "checkpoints": {
+        "8193": "state checkpoint",
+        "8196": "flush observed (1792/1792 records, inferred)",
+        "8208": "state checkpoint",
+        "8223": "state checkpoint"
+       }
+      }
+     ]
+    }
+   },
+   "control_pairs": [
+    {
+     "a": "CO64.0",
+     "b": "CO64.1",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CO64.0",
+     "b": "CO64.2",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CO64.0",
+     "b": "CO64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CO64.1",
+     "b": "CO64.2",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CO64.1",
+     "b": "CO64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CO64.2",
+     "b": "CO64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    }
+   ],
+   "of_t1_pairs": [
+    {
+     "a": "CO64.0",
+     "b": "CT64.0",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.0",
+     "b": "CT64.1",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.0",
+     "b": "CT64.2",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.0",
+     "b": "CT64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.1",
+     "b": "CT64.0",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.1",
+     "b": "CT64.1",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.1",
+     "b": "CT64.2",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.1",
+     "b": "CT64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.2",
+     "b": "CT64.0",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.2",
+     "b": "CT64.1",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.2",
+     "b": "CT64.2",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.2",
+     "b": "CT64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.3",
+     "b": "CT64.0",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.3",
+     "b": "CT64.1",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.3",
+     "b": "CT64.2",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    },
+    {
+     "a": "CO64.3",
+     "b": "CT64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0,
+     "deciding": true,
+     "t1_call_coverage_ok": true
+    }
+   ],
+   "t1_t1_pairs": [
+    {
+     "a": "CT64.0",
+     "b": "CT64.1",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CT64.0",
+     "b": "CT64.2",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CT64.0",
+     "b": "CT64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CT64.1",
+     "b": "CT64.2",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CT64.1",
+     "b": "CT64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    },
+    {
+     "a": "CT64.2",
+     "b": "CT64.3",
+     "comparable": true,
+     "tokens": true,
+     "logprobs": true,
+     "digests": true,
+     "equal": true,
+     "first_divergence": null,
+     "divergent_requests": 0
+    }
+   ],
+   "signature_sha256": {
+    "CO64.0": "5f315883a237952d3a6700e62ca64418f72b895fd1c29df9197c3d1c968880f8",
+    "CO64.1": "5f315883a237952d3a6700e62ca64418f72b895fd1c29df9197c3d1c968880f8",
+    "CO64.2": "5f315883a237952d3a6700e62ca64418f72b895fd1c29df9197c3d1c968880f8",
+    "CO64.3": "5f315883a237952d3a6700e62ca64418f72b895fd1c29df9197c3d1c968880f8",
+    "CT64.0": "5f315883a237952d3a6700e62ca64418f72b895fd1c29df9197c3d1c968880f8",
+    "CT64.1": "5f315883a237952d3a6700e62ca64418f72b895fd1c29df9197c3d1c968880f8",
+    "CT64.2": "5f315883a237952d3a6700e62ca64418f72b895fd1c29df9197c3d1c968880f8",
+    "CT64.3": "5f315883a237952d3a6700e62ca64418f72b895fd1c29df9197c3d1c968880f8"
+   }
+  }
+ },
+ "c16_posthoc": {
+  "note": "POST-HOC, descriptive only; does not change the registered C16 verdict (NOT_DECIDABLE). Signatures computed for every call regardless of call validity; same comparison code as the registered rule.",
+  "calls": {
+   "VO16.0": {
+    "scheduled_groups": [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7
+     ]
+    ],
+    "first_token_groups": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "signature_sha256": "8948918d05d35dbae39b4a2354713391768c1e8f255a0bf099d11f43f6b88dfa"
+   },
+   "VO16.1": {
+    "scheduled_groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "first_token_groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7
+     ]
+    ],
+    "signature_sha256": "32f873733ca4ccbbaaaa8a75d6bfe03d3ae3305719d7fb5933b19a2211045d14"
+   },
+   "VO16.2": {
+    "scheduled_groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "first_token_groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7
+     ]
+    ],
+    "signature_sha256": "32f873733ca4ccbbaaaa8a75d6bfe03d3ae3305719d7fb5933b19a2211045d14"
+   },
+   "VT16.0": {
+    "scheduled_groups": [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7
+     ]
+    ],
+    "first_token_groups": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "signature_sha256": "8948918d05d35dbae39b4a2354713391768c1e8f255a0bf099d11f43f6b88dfa"
+   },
+   "VT16.1": {
+    "scheduled_groups": [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7
+     ]
+    ],
+    "first_token_groups": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "signature_sha256": "8948918d05d35dbae39b4a2354713391768c1e8f255a0bf099d11f43f6b88dfa"
+   },
+   "VT16.2": {
+    "scheduled_groups": [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7
+     ]
+    ],
+    "first_token_groups": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "signature_sha256": "8948918d05d35dbae39b4a2354713391768c1e8f255a0bf099d11f43f6b88dfa"
+   }
+  },
+  "pairs": [
+   {
+    "a": "VO16.0",
+    "b": "VO16.1",
+    "same_signature": false,
+    "bitwise_equal": false,
+    "first_divergence": {
+     "request": 2,
+     "step": 0,
+     "source": "logprob",
+     "detail": "top-20 ids / logprob bits / ranks differ at this position"
+    }
+   },
+   {
+    "a": "VO16.0",
+    "b": "VO16.2",
+    "same_signature": false,
+    "bitwise_equal": false,
+    "first_divergence": {
+     "request": 2,
+     "step": 0,
+     "source": "logprob",
+     "detail": "top-20 ids / logprob bits / ranks differ at this position"
+    }
+   },
+   {
+    "a": "VO16.0",
+    "b": "VT16.0",
+    "same_signature": true,
+    "bitwise_equal": true,
+    "first_divergence": null
+   },
+   {
+    "a": "VO16.0",
+    "b": "VT16.1",
+    "same_signature": true,
+    "bitwise_equal": true,
+    "first_divergence": null
+   },
+   {
+    "a": "VO16.0",
+    "b": "VT16.2",
+    "same_signature": true,
+    "bitwise_equal": true,
+    "first_divergence": null
+   },
+   {
+    "a": "VO16.1",
+    "b": "VO16.2",
+    "same_signature": true,
+    "bitwise_equal": true,
+    "first_divergence": null
+   },
+   {
+    "a": "VO16.1",
+    "b": "VT16.0",
+    "same_signature": false,
+    "bitwise_equal": false,
+    "first_divergence": {
+     "request": 2,
+     "step": 0,
+     "source": "logprob",
+     "detail": "top-20 ids / logprob bits / ranks differ at this position"
+    }
+   },
+   {
+    "a": "VO16.1",
+    "b": "VT16.1",
+    "same_signature": false,
+    "bitwise_equal": false,
+    "first_divergence": {
+     "request": 2,
+     "step": 0,
+     "source": "logprob",
+     "detail": "top-20 ids / logprob bits / ranks differ at this position"
+    }
+   },
+   {
+    "a": "VO16.1",
+    "b": "VT16.2",
+    "same_signature": false,
+    "bitwise_equal": false,
+    "first_divergence": {
+     "request": 2,
+     "step": 0,
+     "source": "logprob",
+     "detail": "top-20 ids / logprob bits / ranks differ at this position"
+    }
+   },
+   {
+    "a": "VO16.2",
+    "b": "VT16.0",
+    "same_signature": false,
+    "bitwise_equal": false,
+    "first_divergence": {
+     "request": 2,
+     "step": 0,
+     "source": "logprob",
+     "detail": "top-20 ids / logprob bits / ranks differ at this position"
+    }
+   },
+   {
+    "a": "VO16.2",
+    "b": "VT16.1",
+    "same_signature": false,
+    "bitwise_equal": false,
+    "first_divergence": {
+     "request": 2,
+     "step": 0,
+     "source": "logprob",
+     "detail": "top-20 ids / logprob bits / ranks differ at this position"
+    }
+   },
+   {
+    "a": "VO16.2",
+    "b": "VT16.2",
+    "same_signature": false,
+    "bitwise_equal": false,
+    "first_divergence": {
+     "request": 2,
+     "step": 0,
+     "source": "logprob",
+     "detail": "top-20 ids / logprob bits / ranks differ at this position"
+    }
+   },
+   {
+    "a": "VT16.0",
+    "b": "VT16.1",
+    "same_signature": true,
+    "bitwise_equal": true,
+    "first_divergence": null
+   },
+   {
+    "a": "VT16.0",
+    "b": "VT16.2",
+    "same_signature": true,
+    "bitwise_equal": true,
+    "first_divergence": null
+   },
+   {
+    "a": "VT16.1",
+    "b": "VT16.2",
+    "same_signature": true,
+    "bitwise_equal": true,
+    "first_divergence": null
+   }
+  ]
+ }
+}

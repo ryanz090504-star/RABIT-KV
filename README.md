@@ -51,7 +51,8 @@ The client could keep up to 64 requests outstanding, each with 8,192 input token
 
 - The matched LC performance tests cover two models on one GPU type, an 80 GB H100. The longest prompt used in that comparison had 32,608 tokens. Pooled token capacity does not establish the maximum context for a single request.
 - At the 64-request setting, Llama delivered **75%** of BF16 throughput and Qwen delivered **93%**. Time to first token at 32,608 tokens was higher for LC on both models.
-- Final LC prefill perplexity has not been compared directly against BF16. Llama question answering with final LC has not been measured; the Qwen result reuses the earlier 100 questions and establishes noninferiority only for the tested set and margin.
+- Final LC prefill perplexity against BF16 KV was measured in December 2026 for both models on WikiText-2 windows of 17,408 and 32,608 tokens. Over all scored positions, LC was **+0.10% / +1.05%** (Qwen) and **+0.12% / +1.15%** (Llama). On the second-chunk positions, which read the packed cache, it was **+1.69% / +2.12%** and **+1.98% / +2.31%**. These are descriptive prompt-perplexity figures with no equivalence margin. [Perplexity results](docs/RESULTS.md#final-lc-prefill-perplexity-against-bf16-december-2026)
+- Llama question answering with final LC has not been measured; the Qwen result reuses the earlier 100 questions and establishes noninferiority only for the tested set and margin.
 - LC requires manual activation. The recommended Qwen settings leave T1 off. The Qwen column in the main performance table shows the FUV run with T1 on. The separate Qwen C64 comparison above includes both T1 on and T1 off.
 
 ## Try it

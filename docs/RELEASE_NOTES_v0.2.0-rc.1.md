@@ -27,8 +27,8 @@ v0.2.0-rc.1 adds an **opt-in** long-context configuration ("LC") to the RABIT-KV
 | Name | KV cache | Switches | Status |
 |---|---|---|---|
 | **Llama LC** | `rabit_kv2` | LC base + `VLLM_RABIT2_DECODE_T1=1` | Measured in FUV. T1 has a GPU bitwise check on Llama |
-| **Qwen LC as measured** | `rabit_kv2` | LC base + `VLLM_RABIT2_DECODE_T1=1` | Measured in FUV. All published Qwen LC figures are for this configuration |
-| **Qwen LC recommended** | `rabit_kv2` | LC base only (**T1 off**) | Recommended for everyday use because T1 has no GPU numerical check on Qwen. **Not measured in FUV.** Its decode path is the one with a GPU bitwise check on Qwen (D1 / D2 / M1, IEEE prefill dot) |
+| **Qwen LC as measured** | `rabit_kv2` | LC base + `VLLM_RABIT2_DECODE_T1=1` | Measured in FUV. FUV's Qwen LC performance figures use T1 on. |
+| **Qwen LC recommended** | `rabit_kv2` | LC base only (**T1 off**) | Recommended for everyday use. T1 on Qwen has passed a GPU bitwise check against T1 off in the final LC C64 case; the C16 case was not decided ([results](../results/experiments/qwen_t1_bitwise_2026_12/README.md)). **Not measured in FUV.** Its decode path is the one with a GPU bitwise check on Qwen (D1 / D2 / M1, IEEE prefill dot) |
 | BF16 comparison | `bfloat16` | none (every `VLLM_RABIT2_*` unset) | Measured in FUV |
 
 **LC base switches:**
@@ -194,10 +194,16 @@ The full rules for this route are in [benchmarks/README.md](../benchmarks/README
 | Padding fix + K-min, original per-request prefill | Qwen | 32 validation-split windows of 1,152 tokens, one- / two-chunk | +1.87 % / +2.23 % |
 | Padding fix + K-min, original per-request prefill | Llama | the same design, Llama's own windows | +1.79 % / +1.97 % |
 
-**Not measured against BF16:**
+**Not measured against BF16** (at this release candidate):
 * LC itself, with the bf16x3 dot;
 * Llama with batched prefill;
 * Llama at 17,408 or 32,608 tokens.
+
+*Measured after this release candidate (December 2026):* the final LC against BF16 KV, prompt perplexity, both models at
+17,408 and 32,608 tokens (Qwen `lc-no-t1`, Llama `lc`, both with batched prefill bf16x3). All positions: Qwen +0.10 % /
++1.05 %, Llama +0.12 % / +1.15 %; chunk-2 positions: Qwen +1.69 % / +2.12 %, Llama +1.98 % / +2.31 % (95 % paired
+intervals, no margin; [results](../results/experiments/lc_bf16_ppl_2026_12/README.md)). Llama with batched prefill and the
+IEEE dot remains unmeasured against BF16.
 
 **Equivalence results (each against its own baseline, not against BF16):**
 1. **bf16x3 against the IEEE dot.** Prefill perplexity equivalent within **±0.2 %** (90 % CI, two one-sided tests) for both
@@ -207,12 +213,15 @@ The full rules for this route are in [benchmarks/README.md](../benchmarks/README
 **Bitwise checks on the H100:**
 * D1 / D2 / M1 against the base decode path for Qwen (IEEE prefill dot; 17,408 and 32,608 tokens);
 * T1 against the per-request path for Llama (IEEE prefill dot; a 16-request workload);
+* T1 against T1 off for Qwen on the final LC (BP2 bf16x3), C64 case: 16 of 16 same-schedule pairs equal, up to 61 rows
+  decoded through T1 in one step. The C16 case was not decided. This check ran after this release candidate, in December 2026
+  ([results](../results/experiments/qwen_t1_bitwise_2026_12/README.md));
 * FUV reproduced the 8 anchor log-prob sets of result 1 bitwise. This is a reproduction check.
 
 **Not established:**
 * K-min on Llama: no benefit was shown, and a two-chunk increase above 0.5 % was not excluded (+0.40 %, upper bound
   +0.86 %);
-* T1 numerics on GPU for Qwen;
+* T1 numerics on GPU for Qwen outside the final LC C64 case (the C16 case was not decided);
 * generated-text or downstream-task quality in FUV. A separate Qwen HotpotQA re-test of the recommended LC (T1 off) on the
   same 100 questions as HO1 met a −3 F1 non-inferiority margin (+0.29 F1, 95% CI −2.45 to +3.39). On the 39 two-chunk
   questions the result was not determined (+1.76, 95% CI −4.96 to +9.52). It is not an equivalence result and not a new
