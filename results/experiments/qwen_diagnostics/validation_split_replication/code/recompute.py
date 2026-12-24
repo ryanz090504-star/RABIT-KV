@@ -8,7 +8,7 @@
 3. Tests the numerical cause: each differing field's input is recomputed and passed through a correctly rounded
    (50-digit Decimal) expm1, to see which platform's libm result is the correctly rounded one.
 Retrieved files are opened read-only; output goes to argv[1] (must not exist).
-argv: <output dir>"""
+argv: <output dir> [<result directory name>]   (the run's local result directory under results/; redacted in this copy)"""
 import hashlib, json, math, struct, sys
 from decimal import Decimal, getcontext
 from pathlib import Path
@@ -16,8 +16,9 @@ import numpy as np
 
 getcontext().prec = 50
 H = Path(__file__).resolve().parents[1]
-RUN = H / 'results/b3l0x0iilue1ic/extracted/RUNPOD-QWEN-H001R/run-gpu'
-LOCAL = H / 'results/b3l0x0iilue1ic/independent-audit/run-gpu-copy/audit.json'
+POD_DIR = sys.argv[2] if len(sys.argv) > 2 else '<pod>'
+RUN = H / f'results/{POD_DIR}/extracted/RUNPOD-QWEN-H001R/run-gpu'
+LOCAL = H / f'results/{POD_DIR}/independent-audit/run-gpu-copy/audit.json'
 out = Path(sys.argv[1]).resolve(); out.mkdir(parents=True, exist_ok=False)
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 inputs = [RUN / 'audit.json', LOCAL, H / 'image/stage/registration.json'] + [RUN / 'artifacts' / f'{m}-scores.json' for m in ('qwen2_5_7b', 'llama3_1_8b')]

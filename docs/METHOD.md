@@ -37,13 +37,15 @@ Qwen serves with the same representation through untuned fallback kernels, but s
 
 This is a different finding from the serving engine. There, Qwen's packed-cache perplexity (120.86 against 7.78 for BF16 on 32 development windows) was traced to a located defect: zeros in the unused slots of the open key group set the range used for its real keys. The fix is the opt-in switch `VLLM_RABIT2_EXCLUDE_OPEN_K_PADDING` (8.63 with the fix; 7.88 with BF16 key minima as well). The canonical evaluator has no such switch. Its padding-exclusion diagnostics are a separate implementation, not an evaluation of the serving fix. No canonical Qwen long-context, Qasper, multilingual, or ablation measurements exist. Legacy evaluator results cannot support canonical quality claims or isolate causes of the legacy-to-canonical differences. See [reproducibility and provenance](REPRODUCIBILITY.md).
 
-## Optional long-context configuration (v0.2.0-rc.1)
+<a id="optional-long-context-configuration-v020-rc1"></a>
 
-The **default configuration** is the operating point above with every `VLLM_RABIT2_*` switch unset. The opt-in long-context configuration ("LC") changes the following; each part has its own switch ([release notes](RELEASE_NOTES_v0.2.0-rc.1.md#configurations)):
+## Optional long-context configuration (v0.2.0)
+
+The **default configuration** is the operating point above with every `VLLM_RABIT2_*` switch unset. The opt-in long-context configuration ("LC") changes the following; each part has its own switch ([release notes](RELEASE_NOTES_v0.2.0.md#configurations)):
 
 - **Padding fix:** the open key group's range comes from its real tokens only (`VLLM_RABIT2_EXCLUDE_OPEN_K_PADDING=1`).
 - **BF16 key minima:** key-group minima are stored in BF16 instead of META8 codes, keys stay at 3 bits (`VLLM_RABIT2_KMIN_BF16=1`). A Llama page grows from 24,832 to 25,792 bytes, so pool capacity is 5.08× BF16 instead of 5.28×.
 - **Batched prefill of later chunks (BP2):** the queries of a non-initial prefill chunk are processed together instead of one at a time (`VLLM_RABIT2_PREFILL_IMPL=batched_v2`, dot `bf16x3`, configuration `64,32,8,3`). An earlier variant used an IEEE dot.
 - **Decode optimisations:** D1 (shared closed-page decode), D2 (fast append), M1 (prefill state compaction), and optionally T1 (all decode requests of a step in one set of launches per layer). T1 has a GPU bitwise check on Llama. On Qwen, T1 has passed a GPU bitwise check against T1 off in the final LC C64 case; the C16 case was not decided ([results](../results/experiments/qwen_t1_bitwise_2026_12/README.md)). The recommended Qwen configuration leaves T1 off.
 
-The representation, the 32-token groups, R4 and META8 value metadata are unchanged. The canonical evaluator implements none of these switches; LC evidence is physical serving evidence only ([results](RESULTS.md#v020-rc1-release-candidate-optional-long-context-configuration)).
+The representation, the 32-token groups, R4 and META8 value metadata are unchanged. The canonical evaluator implements none of these switches; LC evidence is physical serving evidence only ([results](RESULTS.md#v020-optional-long-context-configuration)).

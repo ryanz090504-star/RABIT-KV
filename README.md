@@ -6,7 +6,7 @@ A language model keeps a cache of information about earlier tokens so it can reu
 
 **With the optional long-context configuration (LC), 5.08× as many cached tokens as BF16 on one H100**, using the same GPU memory allocation setting. That extra capacity lets the engine keep more requests in flight when the cache is full.
 
-[Paper](paper/v2/main.pdf) · [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Configure](docs/RELEASE_NOTES_v0.2.0-rc.1.md#configurations) · [Reproduce](benchmarks/README.md)
+[Paper](paper/v2/main.pdf) · [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Configure](docs/RELEASE_NOTES_v0.2.0.md#configurations) · [Reproduce](benchmarks/README.md)
 
 ![Paged KV capacity per model on a shared scale: Llama 393,056 BF16 tokens vs 1,997,536 with RABIT-KV; Qwen 902,720 BF16 tokens vs 4,587,616 with RABIT-KV. Both are 5.08 times their own BF16 baseline.](docs/assets/lc-kv-capacity.svg)
 
@@ -16,7 +16,7 @@ A language model keeps a cache of information about earlier tokens so it can reu
 
 ## Results: the long-context configuration
 
-The optional long-context configuration (**LC**) in `v0.2.0-rc.1` was tested against BF16 on the same H100. Both model performance tests enabled **T1**, which batches decoding across requests.
+The optional long-context configuration (**LC**) in `v0.2.0` was tested against BF16 on the same H100. Both model performance tests enabled **T1**, which batches decoding across requests.
 
 | Measured on one H100, BF16 → LC | Llama-3.1-8B-Instruct | Qwen2.5-7B-Instruct |
 |---|---:|---:|
@@ -28,6 +28,8 @@ The optional long-context configuration (**LC**) in `v0.2.0-rc.1` was tested aga
 The client could keep up to 64 requests outstanding, each with 8,192 input tokens and 32 output tokens. The in-flight count averages how many requests the engine had started and not yet finished over the middle 80% of the run. On Llama, LC increased that count while producing fewer output tokens per second. [Full performance results](results/experiments/fuv_2026_12/README.md).
 
 **Question answering (separate Qwen test, T1 off).** The recommended Qwen LC setup scored **46.65 vs 46.36 F1** on the same 100 questions from an earlier HotpotQA holdout. The paired difference of **+0.29 F1** (95% CI **−2.45 to +3.39**) met the prespecified noninferiority margin of −3 F1 points. The 39 questions whose prompts required two chunks had an inconclusive result. [Quality results and recomputation](results/experiments/qwen_hotpotqa_lc1_2026_12/README.md).
+
+**Prompt perplexity against BF16 KV (separate test, both models).** On WikiText-2 windows of 17,408 and 32,608 tokens, final LC (Qwen `lc-no-t1`, Llama `lc`) raised perplexity over all scored positions by **+0.10% / +1.05%** for Qwen and **+0.12% / +1.15%** for Llama. On the second-chunk positions, which read the packed cache, the increases were **+1.69% / +2.12%** and **+1.98% / +2.31%**. [Perplexity results and recomputation](docs/RESULTS.md#final-lc-prefill-perplexity-against-bf16-december-2026).
 
 **Recommended Qwen setting (T1 off), separate C64 test.** In this single H100 run at up to 64 requests in flight, the recommended Qwen configuration with T1 off kept the **5.08×** KV pool capacity and delivered **86.7%** of BF16 output throughput. [Three-arm results](docs/RESULTS.md#qwen-t1-on-and-off-at-c64-december-2026).
 
@@ -51,18 +53,18 @@ The client could keep up to 64 requests outstanding, each with 8,192 input token
 
 - The matched LC performance tests cover two models on one GPU type, an 80 GB H100. The longest prompt used in that comparison had 32,608 tokens. Pooled token capacity does not establish the maximum context for a single request.
 - At the 64-request setting, Llama delivered **75%** of BF16 throughput and Qwen delivered **93%**. Time to first token at 32,608 tokens was higher for LC on both models.
-- Final LC prefill perplexity against BF16 KV was measured in December 2026 for both models on WikiText-2 windows of 17,408 and 32,608 tokens. Over all scored positions, LC was **+0.10% / +1.05%** (Qwen) and **+0.12% / +1.15%** (Llama). On the second-chunk positions, which read the packed cache, it was **+1.69% / +2.12%** and **+1.98% / +2.31%**. These are descriptive prompt-perplexity figures with no equivalence margin. [Perplexity results](docs/RESULTS.md#final-lc-prefill-perplexity-against-bf16-december-2026)
+- Prompt perplexity against BF16 KV was measured only on WikiText-2 windows of 17,408 and 32,608 tokens, one request at a time, for the two models. No equivalence margin was set, so these figures do not establish equivalence to BF16.
 - Llama question answering with final LC has not been measured; the Qwen result reuses the earlier 100 questions and establishes noninferiority only for the tested set and margin.
 - LC requires manual activation. The recommended Qwen settings leave T1 off. The Qwen column in the main performance table shows the FUV run with T1 on. The separate Qwen C64 comparison above includes both T1 on and T1 off.
 
 ## Try it
 
-Start with the [validated environment](docs/RELEASE_NOTES_v0.2.0-rc.1.md#reproduction) and [model-specific settings](docs/RELEASE_NOTES_v0.2.0-rc.1.md#configurations). The original layout remains the software default.
+Start with the [validated environment](docs/RELEASE_NOTES_v0.2.0.md#reproduction) and [model-specific settings](docs/RELEASE_NOTES_v0.2.0.md#configurations). The original layout remains the software default.
 
 Use the [reproduction guide](benchmarks/README.md) to choose between the public performance helper, the historical adapter, and offline recomputation. The public LC helper has offline checks; the reported GPU runs used separate runners.
 
 ## Paper and citation
 
-[Paper](paper/v2/main.pdf) · [Appendix](paper/v2/appendix.pdf) · [Software archive (v0.1.0)](https://doi.org/10.5281/zenodo.23352595) · [Citation](CITATION.cff)
+[Paper](paper/v2/main.pdf) · [Appendix](paper/v2/appendix.pdf) · [Software archive](https://doi.org/10.5281/zenodo.23352594) (all versions; v0.1.0: [10.5281/zenodo.23352595](https://doi.org/10.5281/zenodo.23352595)) · [Citation](CITATION.cff)
 
 Original RABIT-KV code by Ryan Zhang is licensed under [Apache-2.0](LICENSE). See [licensing scope](docs/LICENSING.md).

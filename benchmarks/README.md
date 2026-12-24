@@ -5,7 +5,7 @@
 | Goal | Starting point |
 |---|---|
 | Plan or reproduce an earlier registered experiment | [Public adapter](public/reproduce.py) and [pinned-source instructions](../docs/REPRODUCIBILITY.md#runnable-public-reproduction). |
-| Measure one performance point using the optional LC configuration | [LC performance helper](#lc-reproduction-v020-rc1). |
+| Measure one performance point using the optional LC configuration | [LC performance helper](#lc-reproduction-v020). |
 | Recalculate the Qwen HotpotQA LC1 scores from published per-item data | [LC1 offline recomputation](../results/experiments/qwen_hotpotqa_lc1_2026_12/README.md#files). No GPU required. |
 
 ## Frozen scientific sources
@@ -20,15 +20,17 @@ Frozen worker/protocol files retain their bytes and original path assumptions. T
 - [Legacy performance workers](legacy/performance/)
 - [Complete old/current path manifest](../docs/PATH_MIGRATION.json)
 
-## LC reproduction (v0.2.0-rc.1)
+<a id="lc-reproduction-v020-rc1"></a>
 
-This route applies only to the optional long-context configuration (LC) of v0.2.0-rc.1. The public adapter, its source pin
+## LC reproduction (v0.2.0)
+
+This route applies only to the optional long-context configuration (LC) of v0.2.0. The public adapter, its source pin
 (preserved commit `45fd03d8`) and the frozen files are unchanged and remain the only route for every earlier result. The
 pinned commit does not contain the LC code, so LC has its own script: [`lc_measure.py`](public/lc_measure.py).
 
 - **What it reproduces:** the FUV performance measurement procedure for one point (one model, one arm, one concurrency):
   shadow, warm-up and measured passes, a second measured pass if the first compiled kernels, and single requests at C64.
-  It uses the FUV prompts, engine settings and switches ([release notes](../docs/RELEASE_NOTES_v0.2.0-rc.1.md#reproduction)).
+  It uses the FUV prompts, engine settings and switches ([release notes](../docs/RELEASE_NOTES_v0.2.0.md#reproduction)).
 - **Frozen file:** it reuses [`exp6_workload.py`](experiments/exp6_workload.py) read-only, and only after its file hash and every
   prompt-set hash match the FUV pins. It launches no frozen worker and changes no frozen file.
 - **Engine check:** with `--execute`, before it creates anything or imports vLLM, it hashes the 12 engine files of the

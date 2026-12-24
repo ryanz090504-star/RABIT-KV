@@ -4,11 +4,11 @@ This is a post-hoc diagnostic run with the **fixed FLASH_ATTENTION backend**. It
 
 ## Execution and provenance
 
-- **Pod:** `rgq6afrneuel82` (`runpod-qwen-002-gpu`), H100 SXM in CA-MTL-1 at $3.99/h. One create request, no retry.
-- **Image:** `docker.io/ryanzxas/runpod-qwen-001@sha256:ec63d6daf8a0832b954270183e3d29427855ba743dda98648f8299cfbaccd0e0`.
+- **Pod:** one H100 SXM Pod at $3.99/h (Pod ID, name and data centre redacted). One create request, no retry.
+- **Image:** a private registry image, `@sha256:ec63d6daf8a0832b954270183e3d29427855ba743dda98648f8299cfbaccd0e0`.
 - **Hardware and software (preflight record):** NVIDIA H100 80GB HBM3 with driver 595.91.07; torch 2.11.0+cu130 on CUDA 13.0, Python 3.11.12.
 - **Preflight checks:** 1,024 GPU oracle-state checks passed. Explicit fp32 attention RMSE was 1.16e-4.
-- **Volume:** `u3t6e85stf`, mounted over `nfs4`; the volume ID was confirmed inside the Pod.
+- **Volume:** an existing network volume (ID redacted), mounted over `nfs4`; the volume ID was confirmed inside the Pod.
 - **Model resume:**
   - Llama: all 18 files re-hashed in full and kept.
   - Qwen: 7 verified files kept and the 2,575,302,656-byte partial shard **quarantined** to `/workspace/models-quarantine/RUNPOD-QWEN-002/`. The 8 missing files (15.24 GB) were downloaded.
@@ -70,12 +70,12 @@ For Llama the denominator crosses zero, so those fractions cannot be interpreted
 ## Cost, stop and cleanup
 
 - **Self-stop:** the Pod stopped itself 6 s after the verified acknowledgement ("Exited by user" 19:44:35Z), before the controller sent any stop. Its in-Pod key was refused by REST (403) and accepted by GraphQL.
-- **Cost:** balance $20.7893 → $17.6532 = **$3.14** for 2,824 s, matching $3.99/h.
+- **Cost:** **$3.14** debited for 2,824 s, matching $3.99/h.
 - **Running total:** RUNPOD-QWEN-001 ≈ $3.83 (settled) plus RUNPOD-QWEN-002 $3.14 = about **$6.97**, plus volume storage at $0.015/h.
-- **Pods:** `rgq6afrneuel82` and `zus4ccj0zwq38t` are both EXITED at $0/h. Neither was deleted (deletion was not authorized).
+- **Pods:** this Pod and the one earlier Pod (IDs redacted) are both EXITED at $0/h. Neither was deleted (deletion was not authorized).
 - **Volume contents:** both complete, verified, read-only model snapshots; the quarantined partial shard (2.58 GB); and run folders `RUNPOD-QWEN-001/` and `RUNPOD-QWEN-002/`.
 - **Local evidence:**
-  - `runpod-qwen-001-results/rgq6afrneuel82/`: archive SHA-256 `ee82ba78…`, 63 of 63 manifest files verified.
+  - `results/<pod>/`: archive SHA-256 `ee82ba78…`, 63 of 63 manifest files verified.
   - `launch-state-gpu-002/`
   - `independent-check-002.json`
   - `quote-gpu-002-20261023T185753Z.json`

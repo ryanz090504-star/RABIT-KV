@@ -6,9 +6,11 @@ message: "If you use RABIT-KV, please cite this software using these metadata."
 type: software
 license: Apache-2.0
 title: "RABIT-KV"
-version: "0.1.0"
-doi: "10.5281/zenodo.23352595"
-date-released: "2026-10-13"
+version: "0.2.0"
+# Concept DOI (all versions). v0.1.0: 10.5281/zenodo.23352595. The v0.2.0 version DOI is assigned on archiving.
+doi: "10.5281/zenodo.23352594"
+# Planned release date; set to the actual GitHub release date before tagging.
+date-released: "2026-12-24"
 authors:
   - family-names: "Zhang"
     given-names: "Ryan"
@@ -20,6 +22,12 @@ abstract: >-
   increases observed paged KV capacity on the evaluated H100 system, with
   higher latency and lower throughput. Canonical logical quality is
   model-dependent and is evaluated separately from physical serving.
+  Version 0.2.0 adds an opt-in long-context configuration (LC) for serving:
+  on one H100 it holds 5.08 times as many cached tokens as BF16 for
+  Llama-3.1-8B and Qwen2.5-7B, with lower throughput and higher time to first
+  token. Its measured quality covers prompt perplexity against BF16 on
+  WikiText-2 windows up to 32,608 tokens and one Qwen question-answering test;
+  equivalence to BF16 is not established.
   Apache-2.0 applies to Ryan Zhang's original software code only, subject to
   docs/LICENSING.md. Paper assets, research data, third-party materials, and
   non-code documentation are excluded from this grant; existing third-party
