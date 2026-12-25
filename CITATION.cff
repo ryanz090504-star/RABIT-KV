@@ -10,7 +10,7 @@ version: "0.2.0"
 # No doi field: the v0.2.0 version DOI is assigned when Zenodo archives the release.
 # Concept DOI for all versions: 10.5281/zenodo.23352594. v0.1.0: 10.5281/zenodo.23352595.
 # Planned date: check against the actual GitHub release date before tagging.
-date-released: "2026-12-24"
+date-released: "2026-12-25"
 authors:
   - family-names: "Zhang"
     given-names: "Ryan"
