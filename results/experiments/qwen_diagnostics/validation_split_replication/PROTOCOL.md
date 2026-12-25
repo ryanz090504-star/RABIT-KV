@@ -68,7 +68,7 @@ Do two post-hoc findings replicate on the WikiText-2 validation split, whose win
 | Gate set | Result |
 |---|---|
 | `tools/offline_gates.py` → `offline-gates.json` (local CPU) | **33 of 33 pass** (the 29 H001 gates, renamed where they said "held-out", plus 4 new relabel gates) |
-| Image `runpod-qwen-h001r:local` (`sha256:e0eedf6e…`), built from the same hash-locked wheels → `container-offline-gates.log` | **pass**: Python 3.11.12, torch 2.11.0+cu130, transformers 4.48.2. Stage hashes match. 2,000 aging states and 1,270 HF updates agree with the independent oracle, including the frozen arm |
+| Image `runpod-qwen-h001r:local` (ID redacted), built from the same hash-locked wheels → `container-offline-gates.log` | **pass**: Python 3.11.12, torch 2.11.0+cu130, transformers 4.48.2. Stage hashes match. 2,000 aging states and 1,270 HF updates agree with the independent oracle, including the frozen arm |
 
 The 4 new gates check that:
 - the registration's science (data, windows, arms, controls, anchors, models, analysis settings and thresholds) equals the superseded H001 registration;
@@ -96,9 +96,9 @@ The 4 new gates check that:
 # 0. Private freeze check (offline; already passes; must still pass at launch):
 python -B diagnostics/qwen-logical/holdout-001/launch/freeze_gate.py
 # 1. Push the locally gated image (outward; ~2.9 GB compressed):
-docker tag runpod-qwen-h001r:local docker.io/ryanzxas/runpod-qwen-001:h001r
-docker push docker.io/ryanzxas/runpod-qwen-001:h001r
-python -B diagnostics/qwen-logical/holdout-001/launch/verify_image.py docker.io/ryanzxas/runpod-qwen-001:h001r
+docker tag runpod-qwen-h001r:local <private-registry-image>:h001r
+docker push <private-registry-image>:h001r
+python -B diagnostics/qwen-logical/holdout-001/launch/verify_image.py <private-registry-image>:h001r
 # 2. Fresh gates, then the single GPU launch (within 10 minutes of the quote):
 cd diagnostics/qwen-logical/holdout-001/launch
 python -B quote_gpu.py
@@ -111,5 +111,5 @@ python -B ../tools/audit_holdout.py results/<pod-id>/extracted/RUNPOD-QWEN-H001R
 
 **What the launch does:**
 - **Controller:** identical to the rp-001 controller except for its docstring, the 6,000 s cap and the result folder.
-- **Pod:** creates exactly one Pod (`runpod-qwen-h001r-gpu`, H100 SXM, CA-MTL-1) on the existing volume `u3t6e85stf`, with no new volume.
+- **Pod:** creates exactly one Pod (H100 SXM; name and data centre redacted) on the existing volume (ID redacted), with no new volume.
 - **Stop:** the Pod self-stops after a verified acknowledgement, the watchdog stops it at the cap, and the controller stops it in `finally`. It is never deleted.

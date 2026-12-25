@@ -6,17 +6,17 @@
 
 | Step | Result |
 |---|---|
-| Pre-launch, local | Freeze gate passed. Offline gates 33/33. Registration `d2708660…` and image `sha256:e0eedf6e…` unchanged |
-| Provider check, 03:35Z | Balance $17.42. Volume `u3t6e85stf` (150 GB, CA-MTL-1). Only the 2 known Pods, both EXITED. H100 SXM available (stock Low) at $3.99/h |
-| Image | Pushed to the private `docker.io/ryanzxas/runpod-qwen-001:h001r` (anonymous access refused). Digest `sha256:e0eedf6e0f1d6215b13adb20eed0f1c0a0b59a63960d7e4a1f887f626b1448da`. Independently verified three ways: recomputed index hash, by-digest fetch and tag resolution, all equal to the local image ID |
+| Pre-launch, local | Freeze gate passed. Offline gates 33/33. Registration `d2708660…` and image ID (redacted) unchanged |
+| Provider check, 03:35Z | Balance sufficient. Volume present (150 GB; ID and data centre redacted). Only the 2 known Pods, both EXITED. H100 SXM available (stock Low) at $3.99/h |
+| Image | Pushed to a private registry (anonymous access refused; name redacted). Digest redacted. Independently verified three ways: recomputed index hash, by-digest fetch and tag resolution, all equal to the local image ID |
 | Quote gates, 03:36:37Z | 15/15 passed, including `private_freeze_record_verified`. Worst case $6.98 |
-| Pod | Exactly one create request at 03:36:47Z, with no retry. `b3l0x0iilue1ic` (`runpod-qwen-h001r-gpu`): H100 80GB HBM3, CA-MTL-1, cap 6,000 s |
+| Pod | Exactly one create request at 03:36:47Z, with no retry. Pod (ID, name and data centre redacted): H100 80GB HBM3, cap 6,000 s |
 | In the Pod | Offline gates passed at 55 s. Model snapshots hash-verified at 183 s. GPU preflight passed at 232 s. Science finished at 2,566 s. Audit passed at 2,567 s |
 | Transfer | 108,068,731 bytes. Archive SHA-256 `954d8262…` verified. 67/67 manifest files verified. Acknowledgement sent |
 | Stop | **The Pod stopped itself** at 04:21:46Z, after the acknowledgement and before any controller stop (`self-stop.json`). It was EXITED at 2,726 s; total wall time 2,732 s. The Pod was not deleted, and the earlier Pods are intact |
-| Cost | Balance $17.4198 → $14.5233, so **$2.90 was debited**. The wall-clock upper bound is $3.03 (2,732 s at $3.99/h); volume storage at $0.015/h is extra. RunPod running total ≈ $9.87 |
+| Cost | **$2.90 was debited**. The wall-clock upper bound is $3.03 (2,732 s at $3.99/h); volume storage at $0.015/h is extra. |
 
-## Independent local audit (`results/b3l0x0iilue1ic/independent-audit/`)
+## Independent local audit (`results/<pod>/independent-audit/`)
 
 **Every check passes.** The audit did not rely on any pool or hash the Pod reported:
 - Both validation token pools were rebuilt locally; they equal the registration and the Pod's pools.

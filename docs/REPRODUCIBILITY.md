@@ -62,7 +62,7 @@ The legacy evaluator flattened V metadata differently and did not age generated 
 
 Use the new [public adapter](../benchmarks/public/reproduce.py), not the preserved top-level research runners. Its default mode only prints a plan: no output directory is created and no Modal command or GPU job runs. Each invocation selects one experiment and pins its source to preserved commit `45fd03d8c10f2c14f96dcaedfcad25c4f56fe746`. The protocol bytes and regenerated protocol must agree before and after output mapping.
 
-**Exception for v0.2.0-rc.1.** Historical results are still reproduced only through this adapter, pinned to `45fd03d8`. Only the optional long-context configuration (LC) of v0.2.0-rc.1 uses [`lc_measure.py`](../benchmarks/public/lc_measure.py); see [LC reproduction (v0.2.0-rc.1)](#lc-reproduction-v020-rc1).
+**Exception for v0.2.0.** Historical results are still reproduced only through this adapter, pinned to `45fd03d8`. Only the optional long-context configuration (LC) of v0.2.0 uses [`lc_measure.py`](../benchmarks/public/lc_measure.py); see [LC reproduction (v0.2.0)](#lc-reproduction-v020).
 
 Requirements: Python 3.11 or newer for the local adapter, Git with the preserved history, and an existing external output parent. Execution additionally requires the frozen runners' static tests/dependencies, a configured Modal client/account, model access, and the recorded H100/container environment. The remote scientific runtimes remain pinned by the unchanged workers; the adapter does not install dependencies or relax runtime checks.
 
@@ -136,24 +136,28 @@ The published files are those needed to check the reported numbers.
 unchanged operating point. Quality from those arms must not be combined with the 5.28× capacity of the measured operating
 point.
 
-## Evidence added in December 2026 (v0.2.0-rc.1)
+<a id="evidence-added-in-december-2026-v020-rc1"></a>
+
+## Evidence added in December 2026 (v0.2.0)
 
 `results/experiments/fuv_2026_12/` holds the registered analysis output (`fuv-check.json`, verbatim), the tables derived
 from it, the hashes of the 12 engine files served in that run, and an erratum to the output's scope text.
 
 The switches, engine settings and file check are in
-[RELEASE_NOTES_v0.2.0-rc.1.md](RELEASE_NOTES_v0.2.0-rc.1.md#reproduction). The registered FUV harness, its cloud launcher
+[RELEASE_NOTES_v0.2.0.md](RELEASE_NOTES_v0.2.0.md#reproduction). The registered FUV harness, its cloud launcher
 and the raw per-request logs are not published, following the policy above.
 
-### LC reproduction (v0.2.0-rc.1)
+<a id="lc-reproduction-v020-rc1"></a>
 
-This route applies only to the optional long-context configuration (LC) of v0.2.0-rc.1. The public adapter, its source pin
+### LC reproduction (v0.2.0)
+
+This route applies only to the optional long-context configuration (LC) of v0.2.0. The public adapter, its source pin
 (preserved commit `45fd03d8`) and the frozen files are unchanged and remain the only route for every earlier result. The
 pinned commit does not contain the LC code, so LC has its own script: [`lc_measure.py`](../benchmarks/public/lc_measure.py).
 
 - **What it reproduces:** the FUV performance measurement procedure for one point (one model, one arm, one concurrency):
   shadow, warm-up and measured passes, a second measured pass if the first compiled kernels, and single requests at C64.
-  It uses the FUV prompts, engine settings and switches ([release notes](RELEASE_NOTES_v0.2.0-rc.1.md#reproduction)).
+  It uses the FUV prompts, engine settings and switches ([release notes](RELEASE_NOTES_v0.2.0.md#reproduction)).
 - **Frozen file:** it reuses [`exp6_workload.py`](../benchmarks/experiments/exp6_workload.py) read-only, and only after its file hash and every
   prompt-set hash match the FUV pins. It launches no frozen worker and changes no frozen file.
 - **Engine check:** with `--execute`, before it creates anything or imports vLLM, it hashes the 12 engine files of the

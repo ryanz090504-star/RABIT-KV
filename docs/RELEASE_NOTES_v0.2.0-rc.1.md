@@ -3,6 +3,7 @@
 **Status: release candidate for review.** It is not tagged and not released.
 * The planned final version is **v0.2.0**.
 * This document does not change the [v0.1.0 release record](RELEASE_DRAFT.md).
+* See the [v0.2.0 release notes](RELEASE_NOTES_v0.2.0.md).
 
 ## Summary
 

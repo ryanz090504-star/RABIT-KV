@@ -8,7 +8,7 @@
   "registration_sha256": "33a1c7e856f2f50325f1897af10a71904cbadd87f9fe4627efd282fe5542153a",
   "local_image": {
     "image_tag": "runpod-qwen-a001:local",
-    "image_id": "sha256:3c33d1aae4f3b8134c782306dc63f9a6e1af4a87c3f96146f78be20f6f12bc20",
+    "image_id": "(redacted)",
     "container_offline_gates_passed": true,
     "python_torch_transformers": "3.11.12 2.11.0+cu130 4.48.2",
     "build_log_sha256": "fa605f1a63c46696ed24cc24b4fb3ccb52228abfaae73f0715dfad8c48bdf19f"

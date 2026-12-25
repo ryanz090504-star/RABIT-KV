@@ -18,18 +18,18 @@ python scripts/recompute.py --out recomputed.json
 The script uses only the Python standard library. It runs 95 checks against the analysis outputs frozen at run time, and
 its exit status is 0 only if all of them pass.
 
-| # | Experiment | Model | Status | Run (RunPod Pod) | Cost bound |
+| # | Experiment | Model | Status | Run (RunPod Pod, ID redacted) | Cost bound |
 |---|---|---|---|---|---|
-| 1 | Formal prefill A/B: one chunk vs two chunks | Llama-3.1-8B | **valid**, complete | `u7q6x12x4gzry3`, 2026-12-07 | $1.44 |
-| 2 | a3: low-overhead timing of the two-chunk RABIT-KV cell | Llama-3.1-8B | **valid** | `m5eguqva0ytb5k`, 2026-12-07 | $0.92 |
-| — | a4: G2 timing, first attempt | Llama-3.1-8B | **NOT_VALID**, not used | `ycemhi5ipzg5jx`, 2026-12-07 | $1.57 |
-| 3 | a5: G2 timing, ABBA order | Llama-3.1-8B | **valid**, complete | `pfvej4t1q5ecf1`, 2026-12-07 | $1.32 |
-| 4 | Qwen HotpotQA holdout (HO1): padding fix vs BF16 | Qwen2.5-7B | **complete**; registered margin verdict **inconclusive** | `zvjghrthf9aydd`, 2026-12-03 | $1.60 |
+| 1 | Formal prefill A/B: one chunk vs two chunks | Llama-3.1-8B | **valid**, complete | (redacted), 2026-12-07 | $1.44 |
+| 2 | a3: low-overhead timing of the two-chunk RABIT-KV cell | Llama-3.1-8B | **valid** | (redacted), 2026-12-07 | $0.92 |
+| — | a4: G2 timing, first attempt | Llama-3.1-8B | **NOT_VALID**, not used | (redacted), 2026-12-07 | $1.57 |
+| 3 | a5: G2 timing, ABBA order | Llama-3.1-8B | **valid**, complete | (redacted), 2026-12-07 | $1.32 |
+| 4 | Qwen HotpotQA holdout (HO1): padding fix vs BF16 | Qwen2.5-7B | **complete**; registered margin verdict **inconclusive** | (redacted), 2026-12-03 | $1.60 |
 
 "Cost bound" is the upper bound on GPU spend from each run's ledger: wall time × $4.39/h.
 
 **Common setup.** Each run used one NVIDIA H100 80GB HBM3, on demand on RunPod. All runs used the same serving image,
-pinned by digest (`3aa9a973…`).
+pinned by digest (digest redacted).
 - The Llama runs (1–3 and a4) used the vLLM tree shipped in that image, which is this repository's tree at commit 9d4e3be.
   All 325 source files were hash-checked in the Pod before any timing.
 - HO1 ran the C4 research tree, which includes the unreleased padding-fix patch (Section 4).

@@ -4,7 +4,9 @@
 
 [Capacity](#allocated-cache-capacity) · [Throughput and latency](#throughput-and-latency) · [Quality](#quality-and-numerical-checks) · [Diagnostics and ablations](#qwen25-7b-diagnostics-replication-and-metadata-ablation) · [All evidence](../results/README.md)
 
-## v0.2.0-rc.1 (release candidate): optional long-context configuration
+<a id="v020-rc1-release-candidate-optional-long-context-configuration"></a>
+
+## v0.2.0: optional long-context configuration
 
 The current evidence covers an **opt-in**
 configuration ("LC"):
@@ -14,7 +16,7 @@ configuration ("LC"):
 
 FUV measured capacity and performance with T1 on for both models. The recommended Qwen profile leaves T1 off; FUV did not measure its performance. T1 on Qwen has since passed a GPU bitwise check in the final LC C64 case; the C16 case was not decided ([below](#qwen-t1-bitwise-check-on-the-final-lc-december-2026)). A separate Qwen quality study of that profile appears below.
 
-Its switches, reproduction and consistency check are in the [release notes](RELEASE_NOTES_v0.2.0-rc.1.md).
+Its switches, reproduction and consistency check are in the [release notes](RELEASE_NOTES_v0.2.0.md).
 One H100 80GB HBM3, eager execution, both arms in the same instance, engine CPU clock 2,100 MHz at every point below.
 
 ### Allocated cache capacity
@@ -287,9 +289,9 @@ No latency, throughput, or serving quality is known for either change.
 > change", describes the **October 2026 release in its default configuration** and is kept as written. It is not a
 > statement about the current opt-in configuration.
 >
-> **Current opt-in evidence (v0.2.0-rc.1, December 2026).**
+> **Current opt-in evidence (v0.2.0, December 2026).**
 > - **What was added.** The padding fix and BF16 key minima are now in the serving engine as **opt-in** switches, as part of
->   the [long-context configuration](#v020-rc1-release-candidate-optional-long-context-configuration). With these
+>   the [long-context configuration](#v020-optional-long-context-configuration). With these
 >   switches, keys stay at 3 bits and the pool holds 5.08× as many tokens as BF16, not 5.28×. The default configuration is
 >   unchanged.
 > - **What has been measured for LC:**
@@ -318,7 +320,7 @@ No latency, throughput, or serving quality is known for either change.
 - At 8,192-token prompts, RABIT sustained offered concurrency 64 while BF16 reached only 47 overlapping in-flight requests. RABIT throughput was lower at every tested concurrency. See [concurrency report](../results/experiments/concurrency_scaling/L8192/shadow_conditioned/combined_report.json).
 - At 32,736 prompt tokens plus 32 output tokens, median TTFT was **114.38 s** for RABIT versus **4.435 s** for BF16. This is the maximum tested model-limit point, not a demonstrated maximum feasible context. See [context scaling](../results/experiments/context_scaling/attempt_2/context_scaling_summary.json).
   - This is the historical default-configuration figure (Llama, October release).
-  - The opt-in long-context configuration later measured 6.38 s TTFT for a 32,608-token Llama prompt with 128 output tokens, in a separate session ([above](#v020-rc1-release-candidate-optional-long-context-configuration)).
+  - The opt-in long-context configuration later measured 6.38 s TTFT for a 32,608-token Llama prompt with 128 output tokens, in a separate session ([above](#v020-optional-long-context-configuration)).
   - The two measurements differ in prompt length, output length, engine version and session, so no speed-up ratio is claimed.
 - In the default configuration, execution serializes per-request/per-token work (the opt-in long-context configuration batches later prefill chunks). Profiling is diagnostic and materially perturbs timing; it does not replace accepted unprofiled results. Long-context prefill also has substantial closed-page device work. These costs have not been shown intrinsic to the representation.
 - Evaluation covers one GPU type and one frozen operating point. Eager latency comparisons need not transfer to CUDA graphs. The only component ablation is the post-hoc logical metadata ablation; there are no Qwen long-context, Qasper, or multilingual results. Retrieval saturation cannot resolve small effects.

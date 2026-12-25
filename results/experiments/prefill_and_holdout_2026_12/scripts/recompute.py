@@ -40,7 +40,7 @@ def check(label, got, want, tol=1e-9):
 
 R3, R4 = 0.5e-3 + 1e-9, 0.5e-4 + 1e-9
 
-# ---------------------------------------------------------------- formal timed A/B (u7q6x12x4gzry3)
+# ---------------------------------------------------------------- formal timed A/B (timed-ab)
 ta = load('timed-ab-local-analysis.json')
 S = [r for r in rows('timed-ab-samples.csv') if r['phase'] == 'measured']
 for metric, col in (('ttft_ms', 'ttft_ms'), ('tpot_ms', 'tpot_ms')):
@@ -61,7 +61,7 @@ for metric, col in (('ttft_ms', 'ttft_ms'), ('tpot_ms', 'tpot_ms')):
 check('timed.run_valid', ta['run_valid'], True)
 check('timed.verdict', load('timed-ab-local-verdict.json')['overall'], 'valid')
 
-# ---------------------------------------------------------------- a3 low-overhead timing (m5eguqva0ytb5k)
+# ---------------------------------------------------------------- a3 low-overhead timing (a3)
 r3 = load('a3-local-report.json')['summary_measured_reps']
 A = [r for r in rows('a3-requests.csv') if r['phase'] == 'measured']
 med = lambda k: statistics.median(float(r[k]) for r in A)
@@ -82,7 +82,7 @@ check('a4.verdict_not_valid', v4['overall'], 'not_valid')
 check('a4.failed', ','.join(v4['verdict']['failed']),
       'DCTLA:no_timed_jit,DCTLA:outputs,DCTLA:process,DCTLA:requests,DCTLB:not_run,DG2B:not_run')
 
-# ---------------------------------------------------------------- a5 G2 timing, ABBA (pfvej4t1q5ecf1)
+# ---------------------------------------------------------------- a5 G2 timing, ABBA (a5)
 r5 = load('a5-local-report.json')
 check('a5.verdict', load('a5-local-verdict.json')['overall'], 'valid')
 T5 = rows('a5-ttft-requests.csv')
@@ -110,7 +110,7 @@ for leg, m in r5['g2_legs_measured_medians'].items():
     check('a5.%s.no_double_count' % leg, all(abs(float(r['g2_naive_inclusive_sum_ms']) - float(r['g2_ms']) - float(r['g2_nested_counted_once_ms'])) <= 2e-3
                                               for r in L), True)
 
-# ---------------------------------------------------------------- Qwen HotpotQA holdout HO1 (zvjghrthf9aydd)
+# ---------------------------------------------------------------- Qwen HotpotQA holdout HO1 (ho1)
 ho = load('ho1-analysis.json')
 P = rows('ho1-per-item.csv')
 by = {(r['arm'], int(r['row'])): r for r in P}

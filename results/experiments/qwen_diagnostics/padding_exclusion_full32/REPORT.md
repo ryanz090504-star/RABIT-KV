@@ -57,11 +57,11 @@ This remains post-hoc, fixed-backend, fixed-input evidence. It does not validate
 
 ## Execution and provenance
 
-App `ap-89XqSGLS50czOGJh2NoWWj`; call `fc-01M5HWYS9HDVWFQPEJSDYYT12S`; volume `vo-jsAxCi6OzKvHZ0Rxr1gWcA`. Detached execution, one H100, max one container, retries=0, 1800-second function cap and 1740-second subprocess cap. Logs and intermediate scores were periodically committed to the persistent diagnostic volume. Runner elapsed: 1734.271943 seconds.
+App, call and volume IDs redacted. Detached execution, one H100, max one container, retries=0, 1800-second function cap and 1740-second subprocess cap. Logs and intermediate scores were periodically committed to the persistent diagnostic volume. Runner elapsed: 1734.271943 seconds.
 
 Before launching, all prior calls and 006/007 local logs, volume contents and output IDs were inspected. No active or completed job was duplicated. A CPU mounted-module preflight checked the staged script hash before the single GPU call. Output directories and IDs were fresh, and prior attempts were not reused.
 
-Hardware: NVIDIA H100 80GB HBM3, 81559, 610.57.04. Torch 2.11.0+cu130, CUDA 13.0, transformers 4.48.2; image `im-HuxOhBSvQGDiM2LySuwUTJ`. Current driver differs from the historical canonical run, as documented in the prior report.
+Hardware: NVIDIA H100 80GB HBM3, 81559, 610.57.04. Torch 2.11.0+cu130, CUDA 13.0, transformers 4.48.2; image ID redacted. Current driver differs from the historical canonical run, as documented in the prior report.
 
 Qwen: `Qwen/Qwen2.5-7B-Instruct@16c174980d8a1492910551634b4969e69cdc2444`; Llama: `LLM-Research/Meta-Llama-3.1-8B-Instruct@359efdbb8af05b788a4ad4185215c6b8caa9052c`. Model cache was read-only and offline; all pinned snapshot files were checked before load. The automatic-backend canonical scores and attempt 006 are not merged into this fixed-backend comparison.
 
